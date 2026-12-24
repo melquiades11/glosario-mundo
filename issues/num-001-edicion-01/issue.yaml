@@ -3,7 +3,7 @@ number: 1
 title: Glosario del mundo · Nº 01
 subtitle: Ochenta sopas de letras para leer despacio
 tagline: Para resolverse con calma, lápiz y café.
-status: en_formacion
+status: visto_bueno
 edition_date: '2026'
 isbn: ''
 sku: GLOS-001
@@ -69,7 +69,7 @@ themes:
     - remolino
     - alborada
     - rebalaje
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -96,7 +96,7 @@ themes:
     - humedad
     - pisada
     - lasca
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -123,7 +123,7 @@ themes:
     - liquen
     - salina
     - resabio
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -150,7 +150,7 @@ themes:
     - berberecho
     - madrépora
     - pecio
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -177,7 +177,7 @@ themes:
     - siroco
     - virazón
     - alisio
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -204,7 +204,7 @@ themes:
     - trasluz
     - plata
     - fulgor
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -231,7 +231,7 @@ themes:
     - quilla
     - babor
     - estribor
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -258,7 +258,7 @@ themes:
     - bahía
     - arenal
     - mirador
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -285,7 +285,7 @@ themes:
     - carmín
     - brumoso
     - silueta
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -312,7 +312,7 @@ themes:
     - infinito
     - linde
     - confín
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 2
@@ -347,7 +347,7 @@ themes:
     - follaje
     - cañaveral
     - espesura
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -374,7 +374,7 @@ themes:
     - astilla
     - madera
     - zócalo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -401,7 +401,7 @@ themes:
     - golpeteo
     - batir
     - corriente
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -428,7 +428,7 @@ themes:
     - tintineo
     - monotonía
     - ritmo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -455,7 +455,7 @@ themes:
     - estruendo
     - rodadura
     - periferia
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -482,7 +482,7 @@ themes:
     - recodo
     - bocacalle
     - noctámbulo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -509,7 +509,7 @@ themes:
     - chotacabras
     - mochuelo
     - nocturno
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -536,7 +536,7 @@ themes:
     - quietud
     - roce
     - musitar
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -563,7 +563,7 @@ themes:
     - sobremesa
     - arrullo
     - rasgueo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -590,7 +590,7 @@ themes:
     - umbral
     - latente
     - amanecer
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 3
@@ -624,7 +624,7 @@ themes:
     - vaharada
     - nimbo
     - ozono
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -651,7 +651,7 @@ themes:
     - marco
     - velo
     - hilillo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -678,7 +678,7 @@ themes:
     - chaparrón
     - estrépito
     - martilleo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -705,7 +705,7 @@ themes:
     - quiosco
     - chapoteo
     - imbornal
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -732,7 +732,7 @@ themes:
     - tronco
     - savia
     - umbría
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -759,7 +759,7 @@ themes:
     - cobijo
     - suela
     - dobladillo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -786,7 +786,7 @@ themes:
     - ramalazo
     - estallido
     - descarga
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -813,7 +813,7 @@ themes:
     - parsimonia
     - placidez
     - morriña
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -840,7 +840,7 @@ themes:
     - refugio
     - canela
     - sillón
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -867,7 +867,7 @@ themes:
     - prisma
     - cristalino
     - tersura
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 4
@@ -902,7 +902,7 @@ themes:
     - pendiente
     - rastro
     - andadura
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -929,7 +929,7 @@ themes:
     - castaño
     - fragancia
     - hayedo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -956,7 +956,7 @@ themes:
     - sorbo
     - regato
     - garganta
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -983,7 +983,7 @@ themes:
     - estrato
     - rocoso
     - cañón
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -1010,7 +1010,7 @@ themes:
     - níveo
     - cencellada
     - montaña
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -1037,7 +1037,7 @@ themes:
     - polaina
     - mosquetón
     - pañuelo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -1064,7 +1064,7 @@ themes:
     - contemplar
     - perspectiva
     - bocado
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -1091,7 +1091,7 @@ themes:
     - tallo
     - semilla
     - breña
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -1118,7 +1118,7 @@ themes:
     - repecho
     - músculo
     - constancia
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -1145,7 +1145,7 @@ themes:
     - bermejo
     - retorno
     - hazaña
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 5
@@ -1179,7 +1179,7 @@ themes:
     - vástago
     - reverdecer
     - lozanía
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -1206,7 +1206,7 @@ themes:
     - malva
     - prímula
     - alhelí
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -1233,7 +1233,7 @@ themes:
     - coro
     - gorgorito
     - mañanero
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -1260,7 +1260,7 @@ themes:
     - moteado
     - rasante
     - migración
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -1287,7 +1287,7 @@ themes:
     - polinizar
     - antera
     - capullo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -1314,7 +1314,7 @@ themes:
     - hiedra
     - emparrado
     - alberca
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -1341,7 +1341,7 @@ themes:
     - salvia
     - melisa
     - heliotropo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -1368,7 +1368,7 @@ themes:
     - soleado
     - primaveral
     - orear
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -1395,7 +1395,7 @@ themes:
     - incubación
     - pareja
     - entramado
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -1422,7 +1422,7 @@ themes:
     - manzano
     - primicia
     - soto
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 6
@@ -1458,7 +1458,7 @@ themes:
     - polar
     - Antares
     - cosmos
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -1485,7 +1485,7 @@ themes:
     - aguanieve
     - bóreas
     - aquilón
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -1512,7 +1512,7 @@ themes:
     - fieltro
     - rebozo
     - arropar
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -1539,7 +1539,7 @@ themes:
     - ceniciento
     - palidez
     - claror
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -1566,7 +1566,7 @@ themes:
     - hoguera
     - pavesa
     - castaña
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -1593,7 +1593,7 @@ themes:
     - sextante
     - estelar
     - prismático
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -1620,7 +1620,7 @@ themes:
     - rastrojo
     - velada
     - ensueño
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -1647,7 +1647,7 @@ themes:
     - clavo
     - anís
     - calidez
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -1674,7 +1674,7 @@ themes:
     - éter
     - prodigio
     - deseo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -1701,7 +1701,7 @@ themes:
     - somnolencia
     - pestaña
     - antesala
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 7
@@ -1736,7 +1736,7 @@ themes:
     - torrefacto
     - embudo
     - ebullición
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -1763,7 +1763,7 @@ themes:
     - trago
     - satinado
     - vidriado
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -1790,7 +1790,7 @@ themes:
     - tornamesa
     - gramófono
     - casete
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -1817,7 +1817,7 @@ themes:
     - vibrato
     - tecla
     - clarinete
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -1844,7 +1844,7 @@ themes:
     - espejo
     - biombo
     - tulipa
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -1871,7 +1871,7 @@ themes:
     - inmersión
     - deleite
     - devoción
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -1898,7 +1898,7 @@ themes:
     - sacapuntas
     - estilográfica
     - escritura
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -1925,7 +1925,7 @@ themes:
     - mermelada
     - crujiente
     - repostería
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -1952,7 +1952,7 @@ themes:
     - saludo
     - cordialidad
     - palique
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -1979,7 +1979,7 @@ themes:
     - viandante
     - vespertino
     - pereza
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 8
@@ -2014,7 +2014,7 @@ themes:
     - cuero
     - frontispicio
     - faja
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
@@ -2041,7 +2041,7 @@ themes:
     - desgaste
     - ajado
     - arruga
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
@@ -2068,7 +2068,7 @@ themes:
     - telegrama
     - estampa
     - vestigio
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
@@ -2095,7 +2095,7 @@ themes:
     - página
     - capitular
     - linotipia
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
@@ -2122,7 +2122,7 @@ themes:
     - crítica
     - monografía
     - enciclopedia
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
@@ -2149,7 +2149,7 @@ themes:
     - reseña
     - anotación
     - hallazgo
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
@@ -2176,7 +2176,7 @@ themes:
     - saga
     - serie
     - reimpresión
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
@@ -2203,7 +2203,7 @@ themes:
     - librería
     - trueque
     - almoneda
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
@@ -2230,7 +2230,7 @@ themes:
     - frontón
     - ménsula
     - travesaño
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
@@ -2257,8 +2257,8 @@ themes:
     - esmero
     - búsqueda
     - paciencia
-    status: aprobada
+    status: borrador
     reviewer_note: ''
     seed: null
 created_at: '2026-12-23T22:36:00+00:00'
-updated_at: '2026-12-24T05:03:38+00:00'
+updated_at: '2026-12-24T06:20:57+00:00'
