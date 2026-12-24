@@ -158,6 +158,7 @@ def export_issue_package(
                 "theme_number": f"{theme.index:02d}",
                 "theme_title": theme.title,
                 "epigraph": theme.epigraph,
+                "epigraph_author": theme.epigraph_author,
                 "sensory_brief": theme.sensory_brief,
                 "puzzle_range": f"{start_n:02d} — {end_n:02d}",
                 "section_cover_pdf_cmyk_path": str(sec_pdf.resolve()),

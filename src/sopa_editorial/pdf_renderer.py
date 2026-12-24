@@ -415,6 +415,11 @@ def _draw_section_cover(
         for line in _wrap_lines(c, epigraph, _FONT_SERIF_ITALIC, 10.5, w - 44 * mm)[:6]:
             c.drawString(22 * mm, y, line)
             y -= 5.8 * mm
+        if theme.epigraph_author:
+            y -= 2.5 * mm
+            c.setFont(_FONT_SANS, 8.2)
+            c.setFillColor(CMYK_MUTED)
+            c.drawString(22 * mm, y, f"— {theme.epigraph_author}")
 
     start_n = (theme.index - 1) * issue.specs.puzzles_per_theme + 1
     end_n = theme.index * issue.specs.puzzles_per_theme

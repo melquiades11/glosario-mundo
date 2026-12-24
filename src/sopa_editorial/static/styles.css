@@ -531,6 +531,11 @@ textarea:focus {
   line-height: 1.55;
   color: var(--ink);
 }
+.theme-read-author {
+  margin: 4px 0 0 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
 .theme-card-footer {
   display: flex;
   justify-content: space-between;
@@ -538,12 +543,125 @@ textarea:focus {
   gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
-  flex-wrap: wrap;
 }
-.theme-card-footer .btn-group {
+
+/* Popover de acciones estilo elementary OS (⋯) */
+.popover-wrap {
+  position: relative;
+}
+.btn-icon-more {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1;
+}
+.btn-icon-more:hover,
+.btn-icon-more.open {
+  background: var(--slate-bg);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.popover-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 215px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  z-index: 40;
   display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.popover-item {
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: left;
+}
+.popover-item:hover {
+  background: #e9f2fd;
+  color: #1659a8;
+}
+.popover-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+
+/* Selector de 6 epígrafes */
+.epigraph-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 14px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.epigraph-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.epigraph-option-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 0.14s, background 0.14s;
+}
+.epigraph-option-card:hover {
+  border-color: var(--accent);
+  background: #fafcff;
+}
+.epigraph-option-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+.epigraph-option-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.epigraph-option-meta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+@media (max-width: 720px) {
+  .epigraph-options-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Revisión de 80 listas */

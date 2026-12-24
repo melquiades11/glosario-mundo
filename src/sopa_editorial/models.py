@@ -114,6 +114,7 @@ class Theme(BaseModel):
     title: str = ""
     sensory_brief: str = ""
     epigraph: str = ""
+    epigraph_author: str = ""
     accent_color: str = ""
     lists: list[WordList] = Field(default_factory=list)
 

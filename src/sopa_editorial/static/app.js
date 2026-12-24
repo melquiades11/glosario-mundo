@@ -11,6 +11,8 @@ const state = {
   expandedTheme: 1,
   sidebarOnlyPending: false,
   editingThemes: new Set(),
+  openThemeMenu: null,
+  epigraphCtx: { themeIndex: 1, seed: 0 },
   promptContext: null, // { type: 'large' | 'small', themeIndex }
   viewerAsset: "cover-main",
 };
@@ -336,7 +338,40 @@ async function bootstrapApp() {
             }),
           });
           window.history.replaceState({}, "", "/");
-          await bootstrapApp();
+          await $("#btn-close-epigraphs").addEventListener("click", () => $("#modal-epigraphs").close());
+$("#chk-epigraph-wikiquote").addEventListener("change", loadEpigraphOptions);
+$("#btn-epigraph-shuffle").addEventListener("click", () => {
+  state.epigraphCtx.seed += 1;
+  loadEpigraphOptions();
+});
+$("#btn-epigraph-ai").addEventListener("click", async () => {
+  const btn = $("#btn-epigraph-ai");
+  btn.disabled = true;
+  btn.textContent = "Redactando con agy...";
+  try {
+    const data = await api(
+      `/api/issues/${state.currentIssueId}/themes/${state.epigraphCtx.themeIndex}/epigraph-ai`,
+      { method: "POST" }
+    );
+    renderEpigraphOptions(data.options || []);
+    toast("3 epígrafes originales generados con agy CLI");
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Redactar 3 con agy CLI";
+  }
+});
+
+// Cerrar popover ⋯ al hacer clic fuera
+document.addEventListener("click", () => {
+  if (state.openThemeMenu !== null) {
+    state.openThemeMenu = null;
+    if (state.activeTab === "themes" && state.issueData) renderThemesTab();
+  }
+});
+
+bootstrapApp();
           toast("Cuenta activada. ¡Bienvenido!");
         } catch (err) {
           toast(err.message);
@@ -471,12 +506,14 @@ async function saveMetaForm() {
 /* ---------- 1. Temas ---------- */
 function renderThemesTab() {
   const issue = state.issueData.issue;
+  const canEdit = state.user?.role === "admin" || state.user?.role === "editor";
   const container = $("#themes-list");
   container.innerHTML = issue.themes
     .map((t) => {
       const approved = t.lists.filter((l) => l.status === "aprobada").length;
       const curated = t.lists.filter((l) => l.words.length >= issue.specs.words_per_puzzle).length;
       const isEditing = state.editingThemes.has(t.index);
+      const isMenuOpen = state.openThemeMenu === t.index;
 
       if (isEditing) {
         return `
@@ -486,33 +523,59 @@ function renderThemesTab() {
               <button class="btn-subtle btn-sm" data-cancel-edit-theme="${t.index}">Cancelar</button>
             </div>
             <div>
-              <label>Título del tema
-                <input type="text" data-theme-field="title" value="${escapeHtml(t.title)}" />
+              <label>Título del tema (máx. 32 caracteres para 1 línea)
+                <input type="text" data-theme-field="title" maxlength="48" value="${escapeHtml(t.title)}" />
               </label>
               <label>Intención sensorial (referencia «Glosario del mundo»)
                 <textarea rows="3" data-theme-field="sensory_brief" placeholder="Sonidos, olores, texturas y gestos cotidianos...">${escapeHtml(t.sensory_brief)}</textarea>
               </label>
               <label>Epígrafe literario para la portada de sección
-                <textarea rows="4" data-theme-field="epigraph" placeholder="Breve frase ensayística o poética...">${escapeHtml(t.epigraph)}</textarea>
+                <textarea rows="3" data-theme-field="epigraph" placeholder="Breve frase ensayística o poética...">${escapeHtml(t.epigraph)}</textarea>
+              </label>
+              <label>Autor / obra del epígrafe (opcional; déjalo vacío si es original)
+                <input type="text" data-theme-field="epigraph_author" value="${escapeHtml(t.epigraph_author || "")}" placeholder="Ej. Antonio Machado · Campos de Castilla" />
               </label>
             </div>
             <div class="theme-card-footer">
-              <span class="muted" style="font-size:12px">${approved}/10 aprobadas</span>
-              <div class="btn-group">
+              <button class="btn-subtle btn-sm" data-open-epigraphs="${t.index}">Explorar 6 epígrafes</button>
+              <div style="display:flex; gap:6px">
                 <button class="btn-subtle btn-sm" data-cancel-edit-theme="${t.index}">Cancelar</button>
-                <button class="btn-primary btn-sm" data-save-theme="${t.index}">Guardar cambios</button>
+                <button class="btn-primary btn-sm" data-save-theme="${t.index}">Guardar</button>
               </div>
             </div>
           </article>
         `;
       }
 
+      const menuHtml = canEdit
+        ? `
+          <div class="popover-wrap">
+            <button class="btn-icon-more ${isMenuOpen ? "open" : ""}" data-toggle-theme-menu="${t.index}" aria-label="Acciones del tema" data-tip="Acciones del tema (editar, epígrafes, curación)">⋯</button>
+            ${
+              isMenuOpen
+                ? `<div class="popover-menu" role="menu">
+                    <button class="popover-item" data-open-epigraphs="${t.index}">Explorar epígrafes (6 opciones)</button>
+                    <button class="popover-item" data-edit-theme="${t.index}">Editar tema</button>
+                    <div class="popover-sep"></div>
+                    <button class="popover-item" data-run-agy="${t.index}">Curar listas con agy CLI</button>
+                    <button class="popover-item" data-open-large-prompt="${t.index}">Prompt / JSON (manual)</button>
+                  </div>`
+                : ""
+            }
+          </div>
+        `
+        : "";
+
+      const authorLine = t.epigraph_author
+        ? `<p class="theme-read-author">— ${escapeHtml(t.epigraph_author)}</p>`
+        : "";
+
       return `
         <article class="card theme-card" data-theme-card="${t.index}">
           <div class="stack" style="gap:10px">
             <div class="theme-card-head">
-              <span class="theme-badge">Tema ${String(t.index).padStart(2, "0")} · ${approved}/10 aprobadas (${curated} listas)</span>
-              <button class="btn-subtle btn-sm" data-edit-theme="${t.index}" data-tip="Editar título, intención sensorial y epígrafe de este tema">Editar</button>
+              <span class="theme-badge">Tema ${String(t.index).padStart(2, "0")} · ${approved}/10 aprobadas</span>
+              ${menuHtml}
             </div>
             <h3 class="theme-read-title">${escapeHtml(t.title)}</h3>
             <div class="theme-field-block">
@@ -520,15 +583,13 @@ function renderThemesTab() {
               <p class="theme-read-brief">${escapeHtml(t.sensory_brief || "Sin descripción sensorial todavía.")}</p>
             </div>
             <div class="theme-field-block">
-              <span class="theme-field-label">Epígrafe literario (portada de sección)</span>
+              <span class="theme-field-label">Epígrafe (portada de sección)</span>
               <blockquote class="theme-read-epigraph">${escapeHtml(t.epigraph || "Sin epígrafe asignado todavía.")}</blockquote>
+              ${authorLine}
             </div>
           </div>
           <div class="theme-card-footer">
-            <div class="btn-group">
-              <button class="btn-subtle btn-sm" data-run-agy="${t.index}" data-tip="Nivel 3: genera las 10 listas de 20 palabras y el epígrafe usando agy CLI en este equipo">Curar con agy CLI</button>
-              <button class="btn-subtle btn-sm" data-open-large-prompt="${t.index}" data-tip="Copia el prompt literario de Nivel 3 o pega el JSON resultante manualmente">Prompt / JSON</button>
-            </div>
+            <span class="muted" style="font-size:12px">${curated}/10 listas curadas</span>
             <button class="btn-subtle btn-sm" data-goto-theme-lists="${t.index}" data-tip="Abrir las 10 listas de este tema en la pestaña de visto bueno">Ver listas →</button>
           </div>
         </article>
@@ -536,8 +597,18 @@ function renderThemesTab() {
     })
     .join("");
 
+  $$("[data-toggle-theme-menu]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.toggleThemeMenu);
+      state.openThemeMenu = state.openThemeMenu === idx ? null : idx;
+      renderThemesTab();
+    });
+  });
+
   $$("[data-edit-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      state.openThemeMenu = null;
       state.editingThemes.add(Number(btn.dataset.editTheme));
       renderThemesTab();
     });
@@ -547,6 +618,13 @@ function renderThemesTab() {
     btn.addEventListener("click", () => {
       state.editingThemes.delete(Number(btn.dataset.cancelEditTheme));
       renderThemesTab();
+    });
+  });
+
+  $$("[data-open-epigraphs]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.openThemeMenu = null;
+      openEpigraphModal(Number(btn.dataset.openEpigraphs));
     });
   });
 
@@ -569,6 +647,7 @@ function renderThemesTab() {
         title: card.querySelector('[data-theme-field="title"]').value.trim(),
         sensory_brief: card.querySelector('[data-theme-field="sensory_brief"]').value.trim(),
         epigraph: card.querySelector('[data-theme-field="epigraph"]').value.trim(),
+        epigraph_author: card.querySelector('[data-theme-field="epigraph_author"]').value.trim(),
       };
       await api(`/api/issues/${state.currentIssueId}/themes/${idx}`, {
         method: "PATCH",
@@ -581,14 +660,18 @@ function renderThemesTab() {
   });
 
   $$("[data-open-large-prompt]").forEach((btn) => {
-    btn.addEventListener("click", () => openLargePromptModal(Number(btn.dataset.openLargePrompt)));
+    btn.addEventListener("click", () => {
+      state.openThemeMenu = null;
+      openLargePromptModal(Number(btn.dataset.openLargePrompt));
+    });
   });
 
   $$("[data-run-agy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const idx = Number(btn.dataset.runAgy);
-      btn.disabled = true;
-      btn.textContent = "Curando con agy...";
+      state.openThemeMenu = null;
+      renderThemesTab();
+      toast(`Curando Tema ${String(idx).padStart(2, "0")} con agy CLI...`);
       try {
         const r = await api(`/api/issues/${state.currentIssueId}/run/large-agy/${idx}`, {
           method: "POST",
@@ -597,10 +680,81 @@ function renderThemesTab() {
         await openIssue(state.currentIssueId, true);
       } catch (err) {
         toast(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Curar con agy CLI";
       }
+    });
+  });
+}
+
+async function openEpigraphModal(themeIndex, seed = 0) {
+  state.epigraphCtx = { themeIndex, seed };
+  const theme = state.issueData.issue.themes.find((t) => t.index === themeIndex);
+  $("#epigraph-modal-title").textContent = `Epígrafes · Tema ${String(themeIndex).padStart(2, "0")}: ${theme?.title || ""}`;
+  $("#epigraph-options-grid").innerHTML = `<p class="muted">Buscando citas y redactando propuestas...</p>`;
+  if (!$("#modal-epigraphs").open) $("#modal-epigraphs").showModal();
+  await loadEpigraphOptions();
+}
+
+async function loadEpigraphOptions() {
+  const { themeIndex, seed } = state.epigraphCtx;
+  const includeWq = $("#chk-epigraph-wikiquote").checked;
+  const data = await api(
+    `/api/issues/${state.currentIssueId}/themes/${themeIndex}/epigraph-options?seed=${seed}&include_wikiquote=${includeWq}`
+  );
+  renderEpigraphOptions(data.options || []);
+}
+
+function renderEpigraphOptions(options) {
+  const grid = $("#epigraph-options-grid");
+  grid.innerHTML = options
+    .map((opt, idx) => {
+      const isLit = opt.kind === "literary";
+      const badgeCls =
+        opt.rights?.includes("✓") ? "status-aprobada" : "status-revision";
+      const headerLabel = isLit
+        ? `Cita literaria`
+        : opt.style_label || "Original";
+      const authorLine = isLit
+        ? `<div class="epigraph-option-meta"><strong>${escapeHtml(opt.author)}</strong>${opt.work ? ` · ${escapeHtml(opt.work)}` : ""}${opt.year ? ` (${escapeHtml(opt.year)})` : ""}</div>`
+        : `<div class="epigraph-option-meta">Redacción editorial para «Glosario del mundo»</div>`;
+
+      return `
+        <article class="epigraph-option-card">
+          <div class="stack" style="gap:8px">
+            <div class="epigraph-option-head">
+              <span class="theme-badge">${escapeHtml(headerLabel)}</span>
+              <span class="status-badge ${badgeCls}">${escapeHtml(opt.rights || "")}</span>
+            </div>
+            <blockquote class="epigraph-option-text">«${escapeHtml(opt.text)}»</blockquote>
+            ${authorLine}
+          </div>
+          <div class="actions-end">
+            <button type="button" class="btn-subtle btn-sm" data-choose-epigraph="${idx}">Usar este epígrafe</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  $$("[data-choose-epigraph]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const opt = options[Number(btn.dataset.chooseEpigraph)];
+      const { themeIndex } = state.epigraphCtx;
+      const authorStr = opt.author
+        ? opt.work && opt.work !== "Wikiquote en español"
+          ? `${opt.author} · ${opt.work}`
+          : opt.author
+        : "";
+      await api(`/api/issues/${state.currentIssueId}/themes/${themeIndex}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          epigraph: opt.text,
+          epigraph_author: authorStr,
+        }),
+      });
+      $("#modal-epigraphs").close();
+      state.editingThemes.delete(themeIndex);
+      toast(`Epígrafe actualizado en Tema ${String(themeIndex).padStart(2, "0")}`);
+      await openIssue(state.currentIssueId, true);
     });
   });
 }
@@ -1155,7 +1309,40 @@ $("#form-login").addEventListener("submit", async (e) => {
       }),
     });
     window.history.replaceState({}, "", "/");
-    await bootstrapApp();
+    await $("#btn-close-epigraphs").addEventListener("click", () => $("#modal-epigraphs").close());
+$("#chk-epigraph-wikiquote").addEventListener("change", loadEpigraphOptions);
+$("#btn-epigraph-shuffle").addEventListener("click", () => {
+  state.epigraphCtx.seed += 1;
+  loadEpigraphOptions();
+});
+$("#btn-epigraph-ai").addEventListener("click", async () => {
+  const btn = $("#btn-epigraph-ai");
+  btn.disabled = true;
+  btn.textContent = "Redactando con agy...";
+  try {
+    const data = await api(
+      `/api/issues/${state.currentIssueId}/themes/${state.epigraphCtx.themeIndex}/epigraph-ai`,
+      { method: "POST" }
+    );
+    renderEpigraphOptions(data.options || []);
+    toast("3 epígrafes originales generados con agy CLI");
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Redactar 3 con agy CLI";
+  }
+});
+
+// Cerrar popover ⋯ al hacer clic fuera
+document.addEventListener("click", () => {
+  if (state.openThemeMenu !== null) {
+    state.openThemeMenu = null;
+    if (state.activeTab === "themes" && state.issueData) renderThemesTab();
+  }
+});
+
+bootstrapApp();
   } catch (err) {
     toast(err.message);
   }
@@ -1200,6 +1387,39 @@ $("#form-set-password").addEventListener("submit", async (e) => {
     toast("Contraseña guardada");
   } catch (err) {
     toast(err.message);
+  }
+});
+
+$("#btn-close-epigraphs").addEventListener("click", () => $("#modal-epigraphs").close());
+$("#chk-epigraph-wikiquote").addEventListener("change", loadEpigraphOptions);
+$("#btn-epigraph-shuffle").addEventListener("click", () => {
+  state.epigraphCtx.seed += 1;
+  loadEpigraphOptions();
+});
+$("#btn-epigraph-ai").addEventListener("click", async () => {
+  const btn = $("#btn-epigraph-ai");
+  btn.disabled = true;
+  btn.textContent = "Redactando con agy...";
+  try {
+    const data = await api(
+      `/api/issues/${state.currentIssueId}/themes/${state.epigraphCtx.themeIndex}/epigraph-ai`,
+      { method: "POST" }
+    );
+    renderEpigraphOptions(data.options || []);
+    toast("3 epígrafes originales generados con agy CLI");
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Redactar 3 con agy CLI";
+  }
+});
+
+// Cerrar popover ⋯ al hacer clic fuera
+document.addEventListener("click", () => {
+  if (state.openThemeMenu !== null) {
+    state.openThemeMenu = null;
+    if (state.activeTab === "themes" && state.issueData) renderThemesTab();
   }
 });
 

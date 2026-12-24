@@ -25,6 +25,7 @@ from .curation import (
     build_large_model_prompt,
     build_small_model_prompt,
 )
+from .epigraphs import generate_ai_epigraphs_via_agy, get_epigraph_options
 from .exporter import export_issue_formats, export_issue_package
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
 from .models import (
@@ -86,6 +87,7 @@ class UpdateThemeRequest(BaseModel):
     title: Optional[str] = None
     sensory_brief: Optional[str] = None
     epigraph: Optional[str] = None
+    epigraph_author: Optional[str] = None
     accent_color: Optional[str] = None
 
 
@@ -438,6 +440,37 @@ def api_update_theme(
         setattr(theme, key, value)
     store.save_issue(issue)
     return theme.model_dump(mode="json")
+
+
+@app.get("/api/issues/{issue_id}/themes/{theme_index}/epigraph-options")
+def api_epigraph_options(
+    issue_id: str,
+    theme_index: int,
+    seed: int = 0,
+    include_wikiquote: bool = False,
+    _: UserRecord = Depends(require_user),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    theme = next((t for t in issue.themes if t.index == theme_index), None)
+    if not theme:
+        raise HTTPException(status_code=404, detail="Tema no encontrado.")
+    return get_epigraph_options(theme, seed=seed, include_wikiquote=include_wikiquote)
+
+
+@app.post("/api/issues/{issue_id}/themes/{theme_index}/epigraph-ai")
+def api_epigraph_ai(
+    issue_id: str,
+    theme_index: int,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    theme = next((t for t in issue.themes if t.index == theme_index), None)
+    if not theme:
+        raise HTTPException(status_code=404, detail="Tema no encontrado.")
+    try:
+        return generate_ai_epigraphs_via_agy(issue, theme)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.patch("/api/issues/{issue_id}/themes/{theme_index}/lists/{list_index}")

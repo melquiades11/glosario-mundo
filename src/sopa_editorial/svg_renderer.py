@@ -357,6 +357,13 @@ def render_section_cover_svg(theme: Theme, issue: Issue) -> str:
         )
         ey += 6.0
 
+    if theme.epigraph_author:
+        els.append(
+            f'<text x="{margin:.1f}" y="{ey + 3.0:.1f}" font-family="{FONT_SANS}" '
+            f'font-size="2.9" letter-spacing="0.2" fill="{INK_MUTED}">'
+            f'— {escape(theme.epigraph_author)}</text>'
+        )
+
     els.append(
         f'<line x1="{margin:.1f}" y1="{page_h - 28:.1f}" x2="{page_w - margin:.1f}" y2="{page_h - 28:.1f}" '
         f'stroke="{HAIRLINE}" stroke-width="0.3" />'

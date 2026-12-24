@@ -248,6 +248,39 @@ def test_invitation_auth_and_rbac(tmp_path: Path, monkeypatch) -> None:
     assert rev_client.get("/api/admin/users").status_code == 403
 
 
+def test_epigraph_six_options_and_author_on_section_cover(tmp_path: Path, monkeypatch) -> None:
+    from sopa_editorial import web
+
+    test_store = IssueStore(tmp_path / "issues")
+    monkeypatch.setattr(web, "store", test_store)
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+    client = TestClient(app)
+
+    r = client.post(
+        "/api/issues",
+        json={"number": 1, "title": "Glosario", "themes": ["La orilla del mar"]},
+    )
+    issue_id = r.json()["id"]
+
+    r_opts = client.get(f"/api/issues/{issue_id}/themes/1/epigraph-options?seed=0")
+    assert r_opts.status_code == 200
+    opts = r_opts.json()["options"]
+    assert len(opts) == 6
+    assert sum(1 for o in opts if o["kind"] == "literary") == 3
+    assert sum(1 for o in opts if o["kind"] == "original") == 3
+
+    chosen = opts[0]
+    r_upd = client.patch(
+        f"/api/issues/{issue_id}/themes/1",
+        json={"epigraph": chosen["text"], "epigraph_author": chosen["author"]},
+    )
+    assert r_upd.status_code == 200
+    assert r_upd.json()["epigraph_author"] == chosen["author"]
+
+    svg = client.get(f"/api/issues/{issue_id}/svg/section/1").text
+    assert f"— {chosen['author']}" in svg
+
+
 def test_cloudflare_tunnel_requires_session_and_allows_direct_invite(
     tmp_path: Path, monkeypatch
 ) -> None:
