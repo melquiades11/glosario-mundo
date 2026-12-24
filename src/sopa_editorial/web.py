@@ -209,9 +209,9 @@ def _public_user_dict(user: UserRecord) -> dict:
     }
 
 
-@app.get("/", response_class=HTMLResponse)
-@app.get("/login", response_class=HTMLResponse)
-@app.get("/invite/{token}", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/login", methods=["GET", "HEAD"], response_class=HTMLResponse)
+@app.api_route("/invite/{token}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def index_page(token: str = "") -> HTMLResponse:
     return HTMLResponse((STATIC_DIR / "index.html").read_text(encoding="utf-8"))
 
@@ -233,12 +233,17 @@ def api_health() -> dict:
 def api_auth_me(request: Request) -> dict:
     user = _resolve_optional_user(request)
     cf_jwt_present = bool(request.headers.get("cf-access-jwt-assertion"))
+    cookie_token = request.cookies.get(SESSION_COOKIE_NAME, "")
+    has_session_cookie = bool(cookie_token and auth.verify_session_token(cookie_token))
+    via_cloudflare = bool(request.headers.get("cf-connecting-ip") or request.headers.get("cf-ray"))
     return {
         "authenticated": user is not None,
         "user": _public_user_dict(user) if user else None,
         "auth_required": auth.auth_required(),
         "cf_access_enabled": bool(auth.cf_team_domain() and auth.cf_access_aud()),
         "cf_jwt_present": cf_jwt_present,
+        "has_session_cookie": has_session_cookie,
+        "external_request": via_cloudflare,
     }
 
 

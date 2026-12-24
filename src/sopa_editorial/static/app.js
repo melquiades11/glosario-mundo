@@ -166,10 +166,18 @@ function applyRoleChrome() {
   const user = state.user;
   const isAdmin = user?.role === "admin";
   const canEdit = user?.role === "admin" || user?.role === "editor";
+  const showLogout =
+    Boolean(user) &&
+    Boolean(
+      state.authMeta?.auth_required ||
+        state.authMeta?.has_session_cookie ||
+        state.authMeta?.external_request ||
+        user?.has_password
+    );
   $("#btn-open-admin").classList.toggle("hidden", !isAdmin);
   $("#btn-new-issue").classList.toggle("hidden", !canEdit);
   $("#btn-reset-draft")?.classList.toggle("hidden", !canEdit);
-  $("#btn-logout").classList.toggle("hidden", !user || !state.authMeta?.auth_required);
+  $("#btn-logout").classList.toggle("hidden", !showLogout);
   if (user) {
     $("#user-pill").textContent = `${user.name} · ${roleLabel(user.role)}`;
     $("#user-pill").classList.remove("hidden");
@@ -196,15 +204,15 @@ async function refreshAdminData() {
   const sec = data.security;
   $("#adm-security-status").innerHTML = `
     <p style="margin:0 0 6px"><strong>Dominio público:</strong> <code>${escapeHtml(sec.public_url)}</code></p>
-    <p style="margin:0 0 6px"><strong>Cloudflare Access JWT:</strong> ${
+    <p style="margin:0 0 6px"><strong>Acceso externo:</strong> ${
       sec.cf_access_enabled
-        ? `<span class="status-badge status-aprobada">Verificado (${escapeHtml(sec.cf_team_domain)})</span>`
-        : `<span class="status-badge status-revision">Pendiente de CF_ACCESS_AUD</span>`
+        ? `<span class="status-badge status-aprobada">Cloudflare Access JWT (${escapeHtml(sec.cf_team_domain)}) + invitaciones</span>`
+        : `<span class="status-badge status-aprobada">Invitaciones privadas + sesiones firmadas (HTTPS Cloudflare Tunnel)</span>`
     }</p>
-    <p style="margin:0"><strong>Autenticación obligatoria:</strong> ${
+    <p style="margin:0"><strong>Modo local (127.0.0.1):</strong> ${
       sec.auth_required
-        ? `<span class="status-badge status-aprobada">Activa</span>`
-        : `<span class="status-badge status-borrador">Solo en proxy externo (local libre)</span>`
+        ? `<span class="status-badge status-aprobada">Exige contraseña también en local</span>`
+        : `<span class="status-badge status-borrador">Acceso directo local libre (externo siempre protegido)</span>`
     }</p>
   `;
 
@@ -1167,7 +1175,7 @@ $("#form-create-invite").addEventListener("submit", async (e) => {
     });
     const box = $("#adm-new-invite-box");
     box.classList.remove("hidden");
-    box.innerHTML = `<strong>Enlace creado para ${escapeHtml(inv.email)}:</strong><br><code>${escapeHtml(inv.invite_url)}</code><br><small>Recuerda agregar también <strong>${escapeHtml(inv.email)}</strong> a la política de Cloudflare Access para que pueda recibir su PIN por correo.</small>`;
+    box.innerHTML = `<strong>Enlace creado para ${escapeHtml(inv.email)}:</strong><br><code>${escapeHtml(inv.invite_url)}</code><br><small>Comparte este enlace directamente con tu colaborador: al abrirlo creará su contraseña y entrará al estudio de inmediato.</small>`;
     $("#adm-inv-email").value = "";
     $("#adm-inv-name").value = "";
     await refreshAdminData();
@@ -1185,6 +1193,10 @@ $("#form-set-password").addEventListener("submit", async (e) => {
       body: JSON.stringify({ password: $("#adm-my-password").value }),
     });
     $("#adm-my-password").value = "";
+    if (state.user) {
+      state.user.has_password = true;
+      applyRoleChrome();
+    }
     toast("Contraseña guardada");
   } catch (err) {
     toast(err.message);

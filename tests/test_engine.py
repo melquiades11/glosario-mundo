@@ -246,3 +246,57 @@ def test_invitation_auth_and_rbac(tmp_path: Path, monkeypatch) -> None:
     assert rev_client.get("/api/issues").status_code == 200
     assert rev_client.post("/api/issues", json={"number": 2, "title": "X"}).status_code == 403
     assert rev_client.get("/api/admin/users").status_code == 403
+
+
+def test_cloudflare_tunnel_requires_session_and_allows_direct_invite(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from sopa_editorial import web
+    from sopa_editorial.auth import AuthManager
+
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+    monkeypatch.setenv("CF_ACCESS_AUD", "")
+    monkeypatch.setenv("ADMIN_EMAIL", "admin@test.local")
+    test_auth = AuthManager(tmp_path / "auth")
+    test_store = IssueStore(tmp_path / "issues")
+    monkeypatch.setattr(web, "auth", test_auth)
+    monkeypatch.setattr(web, "store", test_store)
+
+    # Admin local directo (sin encabezados Cloudflare) puede crear invitación sin login
+    local_client = TestClient(app)
+    r_inv = local_client.post(
+        "/api/admin/invitations",
+        json={"email": "colab@test.local", "name": "Luis Colaborador", "role": "editor"},
+    )
+    assert r_inv.status_code == 200
+    token = r_inv.json()["token"]
+
+    # Cliente externo llegando vía Cloudflare Tunnel (Cf-Connecting-Ip) sin cookie -> 401
+    cf_headers = {"Cf-Connecting-Ip": "1.2.3.4", "X-Forwarded-Proto": "https"}
+    ext_client = TestClient(app, base_url="https://glosario-mundo.nativodigital-oi.com")
+    assert ext_client.get("/api/issues", headers=cf_headers).status_code == 401
+    r_me_unauth = ext_client.get("/api/auth/me", headers=cf_headers)
+    assert r_me_unauth.status_code == 200
+    assert r_me_unauth.json()["authenticated"] is False
+    assert r_me_unauth.json()["external_request"] is True
+
+    # El enlace de invitación público devuelve 200 vía Cloudflare Tunnel sin cookie previa
+    r_get_inv = ext_client.get(f"/api/auth/invite/{token}", headers=cf_headers)
+    assert r_get_inv.status_code == 200
+    assert r_get_inv.json()["email"] == "colab@test.local"
+
+    # Aceptar la invitación crea contraseña, fija cookie de sesión y permite entrar de inmediato
+    r_accept = ext_client.post(
+        "/api/auth/accept-invite",
+        json={"token": token, "name": "Luis Colaborador", "password": "clavemuysegura99"},
+        headers=cf_headers,
+    )
+    assert r_accept.status_code == 200
+    assert r_accept.json()["user"]["role"] == "editor"
+
+    # Ya con la cookie de sesión firmada, GET /api/issues devuelve 200 incluso tras Cloudflare Tunnel
+    assert ext_client.get("/api/issues", headers=cf_headers).status_code == 200
+    r_me_auth = ext_client.get("/api/auth/me", headers=cf_headers)
+    assert r_me_auth.status_code == 200
+    assert r_me_auth.json()["authenticated"] is True
+    assert r_me_auth.json()["has_session_cookie"] is True
