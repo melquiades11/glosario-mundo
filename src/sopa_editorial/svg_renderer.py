@@ -1,7 +1,7 @@
-"""Generador de SVGs vectoriales A5 limpios y compatibles con Affinity Publisher.
+"""Generador de SVGs vectoriales (A5 y Media Carta) compatibles con Affinity Publisher.
 
 Estética inspirada en elementary OS:
-- Retícula precisa en milímetros (A5: 148 x 210 mm).
+- Retícula precisa en milímetros (A5: 148 × 210 mm | Media Carta: 139.7 × 215.9 mm).
 - Amplio espacio en blanco y jerarquía tipográfica silenciosa.
 - Paleta casi monocroma pensada para impresión analógica sobre papel crema/ahuesado.
 """
@@ -13,9 +13,6 @@ from xml.sax.saxutils import escape
 
 from .models import GeneratedPuzzle, Issue, Theme
 
-A5_W = 148.0
-A5_H = 210.0
-
 INK_PRIMARY = "#1D1D1F"
 INK_SECONDARY = "#5C5C62"
 INK_MUTED = "#8A8A91"
@@ -26,6 +23,18 @@ SOLUTION_FILL = "#E5E7EB"
 
 FONT_SANS = "Noto Sans, Inter, Liberation Sans, sans-serif"
 FONT_SERIF = "Noto Serif, Liberation Serif, Georgia, serif"
+
+COVER_MOTIF = [
+    list("GLOSA"),
+    list("ELRIO"),
+    list("EALMA"),
+    list("PAUSA"),
+    list("MUNDO"),
+]
+
+
+def _page_dims(issue: Issue) -> tuple[float, float]:
+    return (float(issue.specs.page_width_mm), float(issue.specs.page_height_mm))
 
 
 def _wrap_text(text: str, max_chars: int) -> list[str]:
@@ -64,7 +73,6 @@ def _render_grid_elements(
             f'stroke="{HAIRLINE}" stroke-width="0.35" />'
         )
 
-    # Cápsulas de solución debajo de las letras para máxima legibilidad
     if show_solution:
         capsule_r = cell * 0.36
         els.append('<g id="solution-highlights">')
@@ -85,7 +93,6 @@ def _render_grid_elements(
             )
         els.append("</g>")
 
-    # Letras de la rejilla
     placed_coords: set[tuple[int, int]] = set()
     if show_solution:
         for p in puzzle.placements:
@@ -146,33 +153,31 @@ def render_full_puzzle_page_svg(
     issue: Issue,
     show_solution: bool = False,
 ) -> str:
-    """Página A5 completa (148 x 210 mm) lista para vista previa o colocación directa."""
-    margin_x = 18.0
-    grid_mm = A5_W - margin_x * 2  # 112 mm
+    """Página completa (A5 o Media Carta) lista para vista previa o colocación directa."""
+    page_w, page_h = _page_dims(issue)
+    grid_mm = 108.0 if page_w < 144.0 else 112.0
+    margin_x = (page_w - grid_mm) / 2.0
     grid_y = 40.0
 
     els: list[str] = [
-        f'<rect x="0" y="0" width="{A5_W}" height="{A5_H}" fill="#FFFFFF" />',
-        # Encabezado minimalista
-        f'<text x="{margin_x:.1f}" y="17.5" font-family="{FONT_SANS}" font-size="2.7" '
+        f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
+        f'<text x="{margin_x:.2f}" y="17.5" font-family="{FONT_SANS}" font-size="2.7" '
         f'letter-spacing="0.4" fill="{INK_MUTED}">'
         f'{escape(f"SECCIÓN {puzzle.theme_index:02d}  ·  {puzzle.theme_title.upper()}")}</text>',
-        f'<text x="{A5_W - margin_x:.1f}" y="17.5" text-anchor="end" font-family="{FONT_SANS}" '
+        f'<text x="{page_w - margin_x:.2f}" y="17.5" text-anchor="end" font-family="{FONT_SANS}" '
         f'font-size="2.7" letter-spacing="0.3" fill="{INK_MUTED}">'
         f'Nº {puzzle.global_index:02d}</text>',
-        f'<line x1="{margin_x:.1f}" y1="20.5" x2="{A5_W - margin_x:.1f}" y2="20.5" '
+        f'<line x1="{margin_x:.2f}" y1="20.5" x2="{page_w - margin_x:.2f}" y2="20.5" '
         f'stroke="{HAIRLINE}" stroke-width="0.3" />',
-        # Título editorial
-        f'<text x="{margin_x:.1f}" y="30.5" font-family="{FONT_SERIF}" font-size="6.0" '
+        f'<text x="{margin_x:.2f}" y="30.5" font-family="{FONT_SERIF}" font-size="5.8" '
         f'font-weight="600" fill="{INK_PRIMARY}">{escape(puzzle.puzzle_title)}</text>',
     ]
     if puzzle.puzzle_subtitle:
         els.append(
-            f'<text x="{margin_x:.1f}" y="35.8" font-family="{FONT_SANS}" font-size="2.9" '
+            f'<text x="{margin_x:.2f}" y="35.8" font-family="{FONT_SANS}" font-size="2.85" '
             f'fill="{INK_SECONDARY}">{escape(puzzle.puzzle_subtitle)}</text>'
         )
 
-    # Rejilla 15x15
     els.extend(
         _render_grid_elements(
             puzzle,
@@ -180,22 +185,21 @@ def render_full_puzzle_page_svg(
             origin_y=grid_y,
             grid_mm=grid_mm,
             show_solution=show_solution,
-            font_size_mm=4.25,
+            font_size_mm=grid_mm / puzzle.grid_size * 0.57,
             show_border=True,
         )
     )
 
-    # Banco de 15 palabras (3 columnas x 5 filas)
-    bank_y = grid_y + grid_mm + 8.5
+    bank_y = grid_y + grid_mm + 9.0
     els.append(
-        f'<line x1="{margin_x:.1f}" y1="{bank_y - 4.0:.1f}" '
-        f'x2="{A5_W - margin_x:.1f}" y2="{bank_y - 4.0:.1f}" '
+        f'<line x1="{margin_x:.2f}" y1="{bank_y - 4.0:.1f}" '
+        f'x2="{page_w - margin_x:.2f}" y2="{bank_y - 4.0:.1f}" '
         f'stroke="{HAIRLINE}" stroke-width="0.25" />'
     )
     cols = 3
     rows_per_col = math.ceil(len(puzzle.placements) / cols)
     col_w = grid_mm / cols
-    row_h = 6.2
+    row_h = 6.4 if page_h >= 215.0 else 6.2
 
     els.append('<g id="word-bank">')
     for idx, placement in enumerate(puzzle.placements):
@@ -203,20 +207,18 @@ def render_full_puzzle_page_svg(
         row_i = idx % rows_per_col
         wx = margin_x + col_i * col_w + 1.5
         wy = bank_y + row_i * row_h + 2.5
-        # Pequeña casilla analógica para tachar con lápiz
         els.append(
             f'  <circle cx="{wx:.2f}" cy="{wy - 1.1:.2f}" r="0.85" '
             f'fill="none" stroke="{INK_MUTED}" stroke-width="0.22" />'
         )
         els.append(
             f'  <text x="{wx + 3.0:.2f}" y="{wy:.2f}" font-family="{FONT_SANS}" '
-            f'font-size="3.15" fill="{INK_PRIMARY}">{escape(placement.display_word)}</text>'
+            f'font-size="3.1" fill="{INK_PRIMARY}">{escape(placement.display_word)}</text>'
         )
     els.append("</g>")
 
-    # Pie discreto
     els.append(
-        f'<text x="{A5_W / 2:.1f}" y="{A5_H - 9.5:.1f}" text-anchor="middle" '
+        f'<text x="{page_w / 2:.2f}" y="{page_h - 9.5:.1f}" text-anchor="middle" '
         f'font-family="{FONT_SANS}" font-size="2.4" fill="{INK_MUTED}">'
         f'{escape(issue.title)}  ·  {puzzle.global_index:02d}</text>'
     )
@@ -224,48 +226,40 @@ def render_full_puzzle_page_svg(
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{A5_W:.1f}mm" height="{A5_H:.1f}mm" '
-        f'viewBox="0 0 {A5_W:.1f} {A5_H:.1f}">\n'
+        f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+        f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
         + "\n".join(els)
         + "\n</svg>\n"
     )
 
 
 def render_main_cover_svg(issue: Issue) -> str:
-    """Portada principal A5 minimalista, estilo elementary OS + revista literaria."""
+    """Portada principal (A5 o Media Carta) minimalista, estilo elementary OS + revista literaria."""
+    page_w, page_h = _page_dims(issue)
     accent = issue.specs.accent_color or INK_PRIMARY
-    title_lines = _wrap_text(issue.title, 18)
-    subtitle_lines = _wrap_text(issue.subtitle, 36)
+    margin = 20.0 if page_w < 144.0 else 22.0
+    title_lines = _wrap_text(issue.title, 17 if page_w < 144.0 else 18)
+    subtitle_lines = _wrap_text(issue.subtitle, 34 if page_w < 144.0 else 36)
 
     els: list[str] = [
-        f'<rect x="0" y="0" width="{A5_W}" height="{A5_H}" fill="#FFFFFF" />',
-        # Marco fino interior
-        f'<rect x="12" y="12" width="{A5_W - 24}" height="{A5_H - 24}" '
+        f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
+        f'<rect x="11" y="11" width="{page_w - 22:.1f}" height="{page_h - 22:.1f}" '
         f'rx="2.0" ry="2.0" fill="none" stroke="{HAIRLINE}" stroke-width="0.35" />',
-        # Cabecera de edición
-        f'<text x="22" y="27" font-family="{FONT_SANS}" font-size="3.1" '
+        f'<text x="{margin:.1f}" y="27" font-family="{FONT_SANS}" font-size="3.1" '
         f'letter-spacing="0.7" fill="{INK_MUTED}">NÚMERO {issue.number:02d}</text>',
-        f'<text x="{A5_W - 22}" y="27" text-anchor="end" font-family="{FONT_SANS}" '
+        f'<text x="{page_w - margin:.1f}" y="27" text-anchor="end" font-family="{FONT_SANS}" '
         f'font-size="3.1" letter-spacing="0.5" fill="{INK_MUTED}">'
-        f'{escape(issue.edition_date or "EDICIÓN ANALÓGICA")}</text>',
-        f'<line x1="22" y1="32" x2="{A5_W - 22}" y2="32" stroke="{HAIRLINE}" stroke-width="0.3" />',
+        f'{escape(issue.edition_date or "SOPAS DE LETRAS EN CALMA")}</text>',
+        f'<line x1="{margin:.1f}" y1="32" x2="{page_w - margin:.1f}" y2="32" stroke="{HAIRLINE}" stroke-width="0.3" />',
     ]
 
-    # Motivo tipográfico mínimo: matriz 5x5 discreta evocando una sopa de letras serena
-    motif_letters = [
-        list("GLOSA"),
-        list("RICAF"),
-        list("EALMA"),
-        list("PAUSA"),
-        list("MUNDO"),
-    ]
-    mx0, my0, mstep = 22.0, 48.0, 7.2
+    mx0, my0, mstep = margin, 48.0, 7.2
     els.append('<g id="cover-motif">')
     for r in range(5):
         for c in range(5):
             cx = mx0 + c * mstep + 2.5
             cy = my0 + r * mstep + 2.5
-            highlight = (r == 4)  # "MUNDO" resaltado sutilmente
+            highlight = r == 4
             if highlight and c == 0:
                 els.append(
                     f'  <line x1="{cx:.1f}" y1="{cy - 1.1:.1f}" '
@@ -277,43 +271,41 @@ def render_main_cover_svg(issue: Issue) -> str:
             els.append(
                 f'  <text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" '
                 f'font-family="{FONT_SANS}" font-size="3.4" font-weight="{weight}" '
-                f'fill="{fill}">{motif_letters[r][c]}</text>'
+                f'fill="{fill}">{COVER_MOTIF[r][c]}</text>'
             )
     els.append("</g>")
 
-    # Título principal en serif
     ty = 108.0
     for line in title_lines:
         els.append(
-            f'<text x="22" y="{ty:.1f}" font-family="{FONT_SERIF}" font-size="11.0" '
+            f'<text x="{margin:.1f}" y="{ty:.1f}" font-family="{FONT_SERIF}" font-size="10.6" '
             f'font-weight="600" fill="{INK_PRIMARY}">{escape(line)}</text>'
         )
-        ty += 13.5
+        ty += 13.2
 
     els.append(
-        f'<line x1="22" y1="{ty - 5.0:.1f}" x2="46" y2="{ty - 5.0:.1f}" '
+        f'<line x1="{margin:.1f}" y1="{ty - 5.0:.1f}" x2="{margin + 24:.1f}" y2="{ty - 5.0:.1f}" '
         f'stroke="{accent}" stroke-width="0.7" />'
     )
 
     sy = ty + 4.0
     for line in subtitle_lines:
         els.append(
-            f'<text x="22" y="{sy:.1f}" font-family="{FONT_SANS}" font-size="3.9" '
+            f'<text x="{margin:.1f}" y="{sy:.1f}" font-family="{FONT_SANS}" font-size="3.8" '
             f'fill="{INK_SECONDARY}">{escape(line)}</text>'
         )
         sy += 5.8
 
-    # Colofón inferior
     els.append(
-        f'<line x1="22" y1="{A5_H - 34}" x2="{A5_W - 22}" y2="{A5_H - 34}" '
+        f'<line x1="{margin:.1f}" y1="{page_h - 34:.1f}" x2="{page_w - margin:.1f}" y2="{page_h - 34:.1f}" '
         f'stroke="{HAIRLINE}" stroke-width="0.3" />'
     )
     els.append(
-        f'<text x="22" y="{A5_H - 25}" font-family="{FONT_SANS}" font-size="3.0" '
+        f'<text x="{margin:.1f}" y="{page_h - 25:.1f}" font-family="{FONT_SANS}" font-size="3.0" '
         f'fill="{INK_SECONDARY}">{escape(issue.tagline)}</text>'
     )
     els.append(
-        f'<text x="22" y="{A5_H - 19}" font-family="{FONT_SANS}" font-size="2.6" '
+        f'<text x="{margin:.1f}" y="{page_h - 19:.1f}" font-family="{FONT_SANS}" font-size="2.5" '
         f'letter-spacing="0.4" fill="{INK_MUTED}">'
         f'{issue.specs.themes_count} TEMAS  ·  {issue.specs.themes_count * issue.specs.puzzles_per_theme} SOPAS DE LETRAS  ·  NOTAS PUNTEADAS</text>'
     )
@@ -321,59 +313,61 @@ def render_main_cover_svg(issue: Issue) -> str:
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{A5_W:.1f}mm" height="{A5_H:.1f}mm" '
-        f'viewBox="0 0 {A5_W:.1f} {A5_H:.1f}">\n'
+        f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+        f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
         + "\n".join(els)
         + "\n</svg>\n"
     )
 
 
 def render_section_cover_svg(theme: Theme, issue: Issue) -> str:
-    """Portada A5 de sección (para cada uno de los 8 temas)."""
+    """Portada de sección (A5 o Media Carta) para cada uno de los 8 temas."""
+    page_w, page_h = _page_dims(issue)
+    margin = 20.0 if page_w < 144.0 else 22.0
     start_num = (theme.index - 1) * issue.specs.puzzles_per_theme + 1
     end_num = theme.index * issue.specs.puzzles_per_theme
     accent = theme.accent_color or issue.specs.accent_color or INK_PRIMARY
 
-    title_lines = _wrap_text(theme.title, 20)
+    title_lines = _wrap_text(theme.title, 18 if page_w < 144.0 else 20)
     epigraph_text = theme.epigraph or theme.sensory_brief
-    epigraph_lines = _wrap_text(epigraph_text, 40)
+    epigraph_lines = _wrap_text(epigraph_text, 37 if page_w < 144.0 else 40)
 
     els: list[str] = [
-        f'<rect x="0" y="0" width="{A5_W}" height="{A5_H}" fill="#FFFFFF" />',
-        f'<text x="22" y="34" font-family="{FONT_SANS}" font-size="2.9" '
+        f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
+        f'<text x="{margin:.1f}" y="34" font-family="{FONT_SANS}" font-size="2.9" '
         f'letter-spacing="0.6" fill="{INK_MUTED}">SECCIÓN</text>',
-        f'<text x="22" y="54" font-family="{FONT_SANS}" font-size="18.0" '
+        f'<text x="{margin:.1f}" y="54" font-family="{FONT_SANS}" font-size="18.0" '
         f'font-weight="300" fill="{HAIRLINE}">{theme.index:02d}</text>',
-        f'<line x1="22" y1="62" x2="48" y2="62" stroke="{accent}" stroke-width="0.6" />',
+        f'<line x1="{margin:.1f}" y1="62" x2="{margin + 26:.1f}" y2="62" stroke="{accent}" stroke-width="0.6" />',
     ]
 
     ty = 80.0
     for line in title_lines:
         els.append(
-            f'<text x="22" y="{ty:.1f}" font-family="{FONT_SERIF}" font-size="9.5" '
+            f'<text x="{margin:.1f}" y="{ty:.1f}" font-family="{FONT_SERIF}" font-size="9.2" '
             f'font-weight="600" fill="{INK_PRIMARY}">{escape(line)}</text>'
         )
-        ty += 11.8
+        ty += 11.5
 
     ey = ty + 8.0
     for line in epigraph_lines[:6]:
         els.append(
-            f'<text x="22" y="{ey:.1f}" font-family="{FONT_SERIF}" font-style="italic" '
-            f'font-size="3.8" fill="{INK_SECONDARY}">{escape(line)}</text>'
+            f'<text x="{margin:.1f}" y="{ey:.1f}" font-family="{FONT_SERIF}" font-style="italic" '
+            f'font-size="3.7" fill="{INK_SECONDARY}">{escape(line)}</text>'
         )
         ey += 6.0
 
     els.append(
-        f'<line x1="22" y1="{A5_H - 28}" x2="{A5_W - 22}" y2="{A5_H - 28}" '
+        f'<line x1="{margin:.1f}" y1="{page_h - 28:.1f}" x2="{page_w - margin:.1f}" y2="{page_h - 28:.1f}" '
         f'stroke="{HAIRLINE}" stroke-width="0.3" />'
     )
     els.append(
-        f'<text x="22" y="{A5_H - 20}" font-family="{FONT_SANS}" font-size="2.8" '
+        f'<text x="{margin:.1f}" y="{page_h - 20:.1f}" font-family="{FONT_SANS}" font-size="2.8" '
         f'letter-spacing="0.4" fill="{INK_MUTED}">'
         f'SOPAS {start_num:02d} — {end_num:02d}</text>'
     )
     els.append(
-        f'<text x="{A5_W - 22}" y="{A5_H - 20}" text-anchor="end" '
+        f'<text x="{page_w - margin:.1f}" y="{page_h - 20:.1f}" text-anchor="end" '
         f'font-family="{FONT_SANS}" font-size="2.8" fill="{INK_MUTED}">'
         f'{escape(issue.title)}</text>'
     )
@@ -381,59 +375,63 @@ def render_section_cover_svg(theme: Theme, issue: Issue) -> str:
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{A5_W:.1f}mm" height="{A5_H:.1f}mm" '
-        f'viewBox="0 0 {A5_W:.1f} {A5_H:.1f}">\n'
+        f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+        f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
         + "\n".join(els)
         + "\n</svg>\n"
     )
 
 
 def render_solutions_cover_svg(issue: Issue) -> str:
-    """Portada A5 de la sección de respuestas."""
+    """Portada de la sección de respuestas (A5 o Media Carta)."""
+    page_w, page_h = _page_dims(issue)
+    margin = 20.0 if page_w < 144.0 else 22.0
     els: list[str] = [
-        f'<rect x="0" y="0" width="{A5_W}" height="{A5_H}" fill="#FFFFFF" />',
-        f'<text x="22" y="34" font-family="{FONT_SANS}" font-size="2.9" '
+        f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
+        f'<text x="{margin:.1f}" y="34" font-family="{FONT_SANS}" font-size="2.9" '
         f'letter-spacing="0.7" fill="{INK_MUTED}">APÉNDICE</text>',
-        f'<line x1="22" y1="62" x2="48" y2="62" stroke="{INK_PRIMARY}" stroke-width="0.6" />',
-        f'<text x="22" y="80" font-family="{FONT_SERIF}" font-size="10.0" '
+        f'<line x1="{margin:.1f}" y1="62" x2="{margin + 26:.1f}" y2="62" stroke="{INK_PRIMARY}" stroke-width="0.6" />',
+        f'<text x="{margin:.1f}" y="80" font-family="{FONT_SERIF}" font-size="10.0" '
         f'font-weight="600" fill="{INK_PRIMARY}">Respuestas</text>',
-        f'<text x="22" y="92" font-family="{FONT_SANS}" font-size="3.7" '
+        f'<text x="{margin:.1f}" y="92" font-family="{FONT_SANS}" font-size="3.6" '
         f'fill="{INK_SECONDARY}">Solucionario completo de las '
         f'{issue.specs.themes_count * issue.specs.puzzles_per_theme} sopas de letras.</text>',
-        f'<line x1="22" y1="{A5_H - 28}" x2="{A5_W - 22}" y2="{A5_H - 28}" '
+        f'<line x1="{margin:.1f}" y1="{page_h - 28:.1f}" x2="{page_w - margin:.1f}" y2="{page_h - 28:.1f}" '
         f'stroke="{HAIRLINE}" stroke-width="0.3" />',
-        f'<text x="22" y="{A5_H - 20}" font-family="{FONT_SANS}" font-size="2.8" '
+        f'<text x="{margin:.1f}" y="{page_h - 20:.1f}" font-family="{FONT_SANS}" font-size="2.8" '
         f'letter-spacing="0.4" fill="{INK_MUTED}">{escape(issue.title.upper())}</text>',
     ]
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{A5_W:.1f}mm" height="{A5_H:.1f}mm" '
-        f'viewBox="0 0 {A5_W:.1f} {A5_H:.1f}">\n'
+        f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+        f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
         + "\n".join(els)
         + "\n</svg>\n"
     )
 
 
 def render_dotted_notes_page_svg(
+    page_w: float = 148.0,
+    page_h: float = 210.0,
     spacing_mm: float = 5.0,
-    margin_x: float = 16.0,
+    margin_x: float = 15.0,
     margin_top: float = 24.0,
     margin_bottom: float = 18.0,
     header_label: str = "Notas",
 ) -> str:
-    """Hoja A5 punteada (dot grid 5 mm) minimalista para anotaciones al final de la revista."""
+    """Hoja punteada (dot grid 5 mm) minimalista para anotaciones al final de la revista."""
     els: list[str] = [
-        f'<rect x="0" y="0" width="{A5_W}" height="{A5_H}" fill="#FFFFFF" />',
+        f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
         f'<text x="{margin_x:.1f}" y="15.0" font-family="{FONT_SANS}" font-size="2.8" '
         f'letter-spacing="0.5" fill="{INK_MUTED}">{escape(header_label.upper())}</text>',
-        f'<line x1="{margin_x:.1f}" y1="18.0" x2="{A5_W - margin_x:.1f}" y2="18.0" '
+        f'<line x1="{margin_x:.1f}" y1="18.0" x2="{page_w - margin_x:.1f}" y2="18.0" '
         f'stroke="{HAIRLINE}" stroke-width="0.25" />',
     ]
 
-    cols = int((A5_W - 2 * margin_x) // spacing_mm) + 1
-    rows = int((A5_H - margin_top - margin_bottom) // spacing_mm) + 1
-    start_x = (A5_W - (cols - 1) * spacing_mm) / 2.0
+    cols = int((page_w - 2 * margin_x) // spacing_mm) + 1
+    rows = int((page_h - margin_top - margin_bottom) // spacing_mm) + 1
+    start_x = (page_w - (cols - 1) * spacing_mm) / 2.0
 
     els.append('<g id="dot-grid">')
     for r in range(rows):
@@ -446,8 +444,8 @@ def render_dotted_notes_page_svg(
     return (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" '
-        f'width="{A5_W:.1f}mm" height="{A5_H:.1f}mm" '
-        f'viewBox="0 0 {A5_W:.1f} {A5_H:.1f}">\n'
+        f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+        f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
         + "\n".join(els)
         + "\n</svg>\n"
     )

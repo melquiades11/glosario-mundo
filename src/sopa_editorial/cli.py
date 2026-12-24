@@ -12,7 +12,7 @@ from .curation import (
     build_large_model_prompt,
     build_small_model_prompt,
 )
-from .exporter import export_issue_package
+from .exporter import export_issue_formats
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
 from .models import IssueStatus, ListApprovalStatus, create_empty_issue
 from .prepress import check_image_prepress, inspect_pdf_prepress
@@ -91,10 +91,18 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     issue = store.load_issue(args.issue_id)
     bundle = generate_issue_puzzles(issue, only_approved=args.only_approved)
     store.save_puzzles(bundle)
-    result = export_issue_package(issue, bundle, store.output_dir(issue.id))
+    fmt_map = {
+        "both": ["MEDIA_CARTA", "A5"],
+        "media-carta": ["MEDIA_CARTA"],
+        "a5": ["A5"],
+    }
+    result = export_issue_formats(
+        issue, bundle, store.output_dir(issue.id), formats=fmt_map[args.format]
+    )
     print(f"Sopas generadas: {result['puzzles_exported']}")
-    print(f"Paquete Affinity Publisher: {result['affinity_csv']}")
-    print(f"PDF A5 de vista previa: {result['pdf_path']}")
+    for slug, info in result["formats"].items():
+        print(f"  [{info['format_label']}] Affinity CSV: {info['affinity_csv']}")
+        print(f"  [{info['format_label']}] PDF CMYK:     {info['pdf_path']}")
     return 0
 
 
@@ -218,9 +226,15 @@ def main() -> None:
     p_val.add_argument("issue_id")
     p_val.set_defaults(func=_cmd_validate)
 
-    p_gen = sub.add_parser("generate", help="Genera sopas 15x15 y exporta paquete Affinity Publisher + PDF A5")
+    p_gen = sub.add_parser("generate", help="Genera sopas 15x15 y exporta paquete Affinity Publisher + PDF CMYK")
     p_gen.add_argument("issue_id")
     p_gen.add_argument("--only-approved", action="store_true")
+    p_gen.add_argument(
+        "--format",
+        choices=["both", "media-carta", "a5"],
+        default="both",
+        help="Formato físico a exportar: both (Media Carta + A5), media-carta o a5",
+    )
     p_gen.set_defaults(func=_cmd_generate)
 
     p_pl = sub.add_parser("prompt-large", help="Genera el prompt de Nivel 3 (modelo grande) para un tema")

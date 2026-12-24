@@ -407,6 +407,7 @@ function renderMetaForm() {
   $("#meta-link-tiktok").value = i.links?.tiktok_shop || "";
   $("#meta-link-website").value = i.links?.website || "";
   $("#meta-link-other").value = i.links?.other || "";
+  $("#meta-pagesize").value = i.specs?.page_size || "A5";
   $("#meta-bleed").value = i.specs?.bleed_mm ?? 3.0;
   $("#meta-safety").value = i.specs?.safety_margin_mm ?? 5.0;
   $("#meta-cropmarks").checked = i.specs?.include_crop_marks ?? true;
@@ -438,6 +439,9 @@ async function saveMetaForm() {
     },
     specs: {
       ...i.specs,
+      page_size: $("#meta-pagesize").value,
+      page_width_mm: $("#meta-pagesize").value === "MEDIA_CARTA" ? 139.7 : 148.0,
+      page_height_mm: $("#meta-pagesize").value === "MEDIA_CARTA" ? 215.9 : 210.0,
       bleed_mm: Number($("#meta-bleed").value) || 3.0,
       safety_margin_mm: Number($("#meta-safety").value) || 5.0,
       include_crop_marks: $("#meta-cropmarks").checked,
@@ -853,16 +857,23 @@ async function previewCurrentList(showSolution = false, customSeed = null) {
   }
 }
 
-/* ---------- 3. Producción y visor A5 ---------- */
+/* ---------- 3. Producción y visor ---------- */
 function renderExportTab() {
-  const { issue, puzzles_count, output_dir, pdf_ready } = state.issueData;
-  $("#export-path-info").textContent = `Carpeta de salida: ${output_dir}`;
-  const pdfBtn = $("#btn-open-pdf");
-  if (pdf_ready) {
-    pdfBtn.href = `/api/issues/${issue.id}/pdf?t=${Date.now()}`;
-    pdfBtn.classList.remove("hidden");
+  const { issue, puzzles_count, output_dir, pdfs_ready } = state.issueData;
+  $("#export-path-info").textContent = `Carpeta de salida: ${output_dir} (subcarpetas media-carta/ y a5/)`;
+  const pdfMcBtn = $("#btn-open-pdf-mc");
+  const pdfA5Btn = $("#btn-open-pdf-a5");
+  if (pdfs_ready?.["media-carta"]) {
+    pdfMcBtn.href = `/api/issues/${issue.id}/pdf?page_format=media-carta&t=${Date.now()}`;
+    pdfMcBtn.classList.remove("hidden");
   } else {
-    pdfBtn.classList.add("hidden");
+    pdfMcBtn.classList.add("hidden");
+  }
+  if (pdfs_ready?.a5) {
+    pdfA5Btn.href = `/api/issues/${issue.id}/pdf?page_format=a5&t=${Date.now()}`;
+    pdfA5Btn.classList.remove("hidden");
+  } else {
+    pdfA5Btn.classList.add("hidden");
   }
 
   $("#viewer-sections").innerHTML = issue.themes
@@ -896,17 +907,18 @@ function renderExportTab() {
 async function loadSvgAsset(asset) {
   $$(".viewer-item").forEach((b) => b.classList.toggle("active", b.dataset.asset === asset));
   const id = state.currentIssueId;
+  const fmt = encodeURIComponent($("#viewer-format-select")?.value || "MEDIA_CARTA");
   let url = "";
-  if (asset === "cover-main") url = `/api/issues/${id}/svg/cover-main`;
-  else if (asset === "cover-solutions") url = `/api/issues/${id}/svg/cover-solutions`;
-  else if (asset === "dotted-page") url = `/api/issues/${id}/svg/dotted-page`;
+  if (asset === "cover-main") url = `/api/issues/${id}/svg/cover-main?page_format=${fmt}`;
+  else if (asset === "cover-solutions") url = `/api/issues/${id}/svg/cover-solutions?page_format=${fmt}`;
+  else if (asset === "dotted-page") url = `/api/issues/${id}/svg/dotted-page?page_format=${fmt}`;
   else if (asset.startsWith("section-")) {
-    url = `/api/issues/${id}/svg/section/${asset.split("-")[1]}`;
+    url = `/api/issues/${id}/svg/section/${asset.split("-")[1]}?page_format=${fmt}`;
   } else if (asset.startsWith("puzzle-")) {
     const n = asset.split("-")[1];
     const sol = $("#viewer-toggle-solution").checked;
     const go = $("#viewer-toggle-gridonly").checked;
-    url = `/api/issues/${id}/svg/puzzle/${n}?solution=${sol}&grid_only=${go}`;
+    url = `/api/issues/${id}/svg/puzzle/${n}?solution=${sol}&grid_only=${go}&page_format=${fmt}`;
   }
   if (!url) return;
   try {
@@ -1066,13 +1078,26 @@ $("#btn-apply-import").addEventListener("click", async () => {
 $("#btn-run-generate").addEventListener("click", async () => {
   const btn = $("#btn-run-generate");
   btn.disabled = true;
-  btn.textContent = "Generando paquete A5...";
+  btn.textContent = "Generando paquete...";
+  const fmtVal = $("#export-format-select")?.value || "both";
+  const formats =
+    fmtVal === "both"
+      ? ["MEDIA_CARTA", "A5"]
+      : fmtVal === "media-carta"
+        ? ["MEDIA_CARTA"]
+        : ["A5"];
   try {
     const res = await api(`/api/issues/${state.currentIssueId}/generate`, {
       method: "POST",
-      body: JSON.stringify({ only_approved: $("#chk-only-approved").checked }),
+      body: JSON.stringify({
+        only_approved: $("#chk-only-approved").checked,
+        formats,
+      }),
     });
-    toast(`Exportadas ${res.puzzles_exported} sopas + PDF A5 + Affinity Data Merge`);
+    const labels = Object.values(res.formats || {})
+      .map((f) => f.format_label)
+      .join(" + ");
+    toast(`Exportadas ${res.puzzles_exported} sopas (${labels})`);
     await openIssue(state.currentIssueId, true);
     state.viewerAsset = "puzzle-1";
     $("#viewer-puzzle-select").value = "puzzle-1";
@@ -1081,8 +1106,12 @@ $("#btn-run-generate").addEventListener("click", async () => {
     toast(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Generar y exportar paquete A5";
+    btn.textContent = "Generar y exportar paquete";
   }
+});
+
+$("#viewer-format-select").addEventListener("change", () => {
+  loadSvgAsset(state.viewerAsset);
 });
 
 $("#viewer-puzzle-select").addEventListener("change", (e) => {

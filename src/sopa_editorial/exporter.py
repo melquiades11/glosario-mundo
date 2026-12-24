@@ -1,4 +1,4 @@
-"""Exportador completo para Affinity Publisher (PDF DeviceCMYK sin ICC + SVGs + Data Merge)."""
+"""Exportador completo para Affinity Publisher en A5 y Media Carta (DeviceCMYK sin ICC + SVGs + Data Merge)."""
 
 from __future__ import annotations
 
@@ -6,8 +6,14 @@ import csv
 import json
 import math
 from pathlib import Path
+from typing import Optional
 
-from .models import GeneratedIssueBundle, Issue
+from .models import (
+    GeneratedIssueBundle,
+    Issue,
+    issue_with_page_format,
+    resolve_page_preset,
+)
 from .pdf_renderer import (
     build_a5_preview_pdf,
     export_single_cover_cmyk_pdf,
@@ -32,15 +38,21 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def _affinity_guide_markdown(issue: Issue) -> str:
+def _affinity_guide_markdown(issue: Issue, preset: dict) -> str:
     bleed = issue.specs.bleed_mm
     safety = issue.specs.safety_margin_mm
-    return f"""# Guía de formación y preprensa para `{issue.id}` en Affinity Publisher (A5)
+    w_mm = preset["width_mm"]
+    h_mm = preset["height_mm"]
+    grid_mm = preset["grid_mm"]
+    sol_mm = preset["solution_mm"]
+    slug = preset["slug"]
+    return f"""# Guía de formación y preprensa para `{issue.id}` en Affinity Publisher ({preset["label"]})
 
-Este paquete editorial cumple los lineamientos de imprenta para **Affinity Publisher** en formato **A5 (148 × 210 mm)**:
+Este paquete editorial cumple los lineamientos de imprenta para **Affinity Publisher** en formato **{preset["label"]}**:
 
 ## Checklist de preprensa aplicado
 
+- **Formato físico:** `{w_mm:.1f} × {h_mm:.1f} mm` ({preset["label"]}).
 - **Espacio de color CMYK puro (DeviceCMYK):** todos los activos en `pdf-cmyk/` y el PDF maestro están generados únicamente en CMYK (texto en negro puro `C0 M0 Y0 K100`, sin operadores RGB).
 - **Sin perfiles ICC:** ningún PDF incrusta perfiles ICC (`/ICCBased` ni `/OutputIntents`). En Affinity Publisher, al exportar el arte final, desmarca *Incrustar perfiles ICC*.
 - **Rebase (Bleed) y zona segura:** `{bleed:.1f} mm` de rebase exterior (con `/BleedBox` y `/TrimBox` exactos) y `{safety:.1f} mm` de margen interno mínimo de seguridad respecto al corte, más **guías de corte** en las 4 esquinas.
@@ -50,23 +62,23 @@ Este paquete editorial cumple los lineamientos de imprenta para **Affinity Publi
 ## Carpetas exportadas
 
 - `pdf-cmyk/` **(Recomendado para impresión en Affinity Publisher):**
-  - `pdf-cmyk/covers/` — Portada principal, 8 portadas de sección y portada de respuestas (A5 + rebase `{bleed:.1f} mm` + guías de corte).
-  - `pdf-cmyk/grids/` — 80 rejillas `15×15` (`112 × 112 mm`) en negro puro `100% K` para Marcos de Imagen + Data Merge.
-  - `pdf-cmyk/solutions/` — 80 soluciones (`56 × 56 mm`) en DeviceCMYK.
-  - `pdf-cmyk/notes/dotted-page.pdf` — Hoja A5 punteada (retícula 5 mm) con rebase y guías de corte.
-- `svg/` — Equivalentes vectoriales SVG (útiles para edición directa de nodos y vista previa web; recuerda convertir a CMYK / negro 100% K si usas SVG en lugar de `pdf-cmyk/`).
-- `affinity/` — CSVs en UTF-8 (con BOM) y JSON para **Fusión de Datos (Data Merge)**. Usa preferentemente las columnas `grid_pdf_cmyk_path` y `solution_pdf_cmyk_path`.
-- `preview/{issue.id}-a5-preview.pdf` — Maqueta A5 completa en **DeviceCMYK sin ICC**, con rebase `{bleed:.1f} mm` y guías de corte.
+  - `pdf-cmyk/covers/` — Portada principal, 8 portadas de sección y portada de respuestas ({preset["label"]} + rebase `{bleed:.1f} mm` + guías de corte).
+  - `pdf-cmyk/grids/` — 80 rejillas `15×15` (`{grid_mm:.0f} × {grid_mm:.0f} mm`) en negro puro `100% K` para Marcos de Imagen + Data Merge.
+  - `pdf-cmyk/solutions/` — 80 soluciones (`{sol_mm:.0f} × {sol_mm:.0f} mm`) en DeviceCMYK.
+  - `pdf-cmyk/notes/dotted-page.pdf` — Hoja punteada (retícula 5 mm) con rebase y guías de corte.
+- `svg/` — Equivalentes vectoriales SVG.
+- `affinity/` — CSVs en UTF-8 (con BOM) y JSON para **Fusión de Datos (Data Merge)**. Usa preferentemente `grid_pdf_cmyk_path` y `solution_pdf_cmyk_path`.
+- `preview/{issue.id}-{slug}-preview.pdf` — Maqueta completa en **DeviceCMYK sin ICC**, con rebase `{bleed:.1f} mm` y guías de corte.
 
 ## Flujo rápido en Affinity Publisher
 
-1. Crea un documento **A5 (148 × 210 mm)** en **CMYK/8**, **300 DPI**, rebase de **{bleed:.1f} mm** por lado y margen interior seguro de al menos **{safety:.1f} mm**.
+1. Crea un documento de **`{w_mm:.1f} × {h_mm:.1f} mm`** en **CMYK/8**, **300 DPI**, rebase de **{bleed:.1f} mm** por lado y margen interior seguro de al menos **{safety:.1f} mm**.
 2. En tu **Página Maestra** de sopas:
-   - Coloca un **Marco de Imagen** de `112 × 112 mm` vinculado a `grid_pdf_cmyk_path` (con modo *Passthrough* para respetar el CMYK puro sin ICC).
+   - Coloca un **Marco de Imagen** de `{grid_mm:.0f} × {grid_mm:.0f} mm` vinculado a `grid_pdf_cmyk_path` (modo *Passthrough*).
    - Vincula los marcos de texto a `theme_title`, `puzzle_number`, `puzzle_title`, `puzzle_subtitle`, `col1_words`, `col2_words`, `col3_words`.
 3. Abre **Documento → Administrador de Fusión de Datos** y carga `affinity/puzzles-data-merge.csv`.
-4. Para el solucionario (4 por página A5), carga `affinity/solutions-4up-data-merge.csv` usando `s1_pdf_cmyk_path` … `s4_pdf_cmyk_path`.
-5. Al exportar el PDF final de imprenta en Affinity Publisher: **CMYK**, **300 DPI**, **Incluir sangrado**, **Incluir marcas de corte**, **desmarcar Incrustar perfiles ICC** y verificar en preflight que no haya sobreimpresión sobre blancos/vectores.
+4. Para el solucionario (4 por página), carga `affinity/solutions-4up-data-merge.csv` usando `s1_pdf_cmyk_path` … `s4_pdf_cmyk_path` en cuadros de `{sol_mm:.0f} × {sol_mm:.0f} mm`.
+5. Al exportar el PDF final en Affinity Publisher: **CMYK**, **300 DPI**, **Incluir sangrado**, **Incluir marcas de corte**, **desmarcar Incrustar perfiles ICC** y verificar overprint en preflight.
 """
 
 
@@ -74,8 +86,16 @@ def export_issue_package(
     issue: Issue,
     bundle: GeneratedIssueBundle,
     output_dir: Path,
+    page_format: Optional[str] = None,
 ) -> dict:
-    """Exporta PDFs DeviceCMYK sin ICC, SVGs, CSVs de Data Merge para Affinity y PDF maestro A5."""
+    """Exporta un formato físico completo (A5 o Media Carta) en `output_dir`."""
+    fmt_key = page_format or issue.specs.page_size or "A5"
+    preset = resolve_page_preset(fmt_key)
+    sized_issue = issue_with_page_format(issue, preset["code"])
+    slug = preset["slug"]
+    grid_mm = float(preset["grid_mm"])
+    sol_mm = float(preset["solution_mm"])
+
     svg_covers = output_dir / "svg" / "covers"
     svg_grids = output_dir / "svg" / "grids"
     svg_pages = output_dir / "svg" / "pages"
@@ -105,29 +125,33 @@ def export_issue_package(
     ):
         d.mkdir(parents=True, exist_ok=True)
 
-    # 1. Portadas y hoja punteada (SVG + PDF DeviceCMYK con rebase y guías de corte)
+    # 1. Portadas y hoja punteada
     (svg_covers / "cover-main.svg").write_text(
-        render_main_cover_svg(issue), encoding="utf-8"
+        render_main_cover_svg(sized_issue), encoding="utf-8"
     )
     (svg_covers / "cover-solutions.svg").write_text(
-        render_solutions_cover_svg(issue), encoding="utf-8"
+        render_solutions_cover_svg(sized_issue), encoding="utf-8"
     )
     (svg_notes / "dotted-page.svg").write_text(
-        render_dotted_notes_page_svg(), encoding="utf-8"
+        render_dotted_notes_page_svg(
+            page_w=sized_issue.specs.page_width_mm,
+            page_h=sized_issue.specs.page_height_mm,
+        ),
+        encoding="utf-8",
     )
 
-    export_single_cover_cmyk_pdf(issue, pdf_covers / "cover-main.pdf", kind="main")
-    export_single_cover_cmyk_pdf(issue, pdf_covers / "cover-solutions.pdf", kind="solutions")
-    export_single_cover_cmyk_pdf(issue, pdf_notes / "dotted-page.pdf", kind="dotted")
+    export_single_cover_cmyk_pdf(sized_issue, pdf_covers / "cover-main.pdf", kind="main")
+    export_single_cover_cmyk_pdf(sized_issue, pdf_covers / "cover-solutions.pdf", kind="solutions")
+    export_single_cover_cmyk_pdf(sized_issue, pdf_notes / "dotted-page.pdf", kind="dotted")
 
     section_rows: list[dict] = []
-    for theme in issue.themes:
+    for theme in sized_issue.themes:
         sec_svg = svg_covers / f"section-{theme.index:02d}.svg"
         sec_pdf = pdf_covers / f"section-{theme.index:02d}.pdf"
-        sec_svg.write_text(render_section_cover_svg(theme, issue), encoding="utf-8")
-        export_single_cover_cmyk_pdf(issue, sec_pdf, kind="section", theme=theme)
-        start_n = (theme.index - 1) * issue.specs.puzzles_per_theme + 1
-        end_n = theme.index * issue.specs.puzzles_per_theme
+        sec_svg.write_text(render_section_cover_svg(theme, sized_issue), encoding="utf-8")
+        export_single_cover_cmyk_pdf(sized_issue, sec_pdf, kind="section", theme=theme)
+        start_n = (theme.index - 1) * sized_issue.specs.puzzles_per_theme + 1
+        end_n = theme.index * sized_issue.specs.puzzles_per_theme
         section_rows.append(
             {
                 "theme_index": theme.index,
@@ -143,7 +167,7 @@ def export_issue_package(
             }
         )
 
-    # 2. Sopas individuales (PDF DeviceCMYK + SVG)
+    # 2. Sopas individuales
     puzzles_sorted = sorted(bundle.puzzles, key=lambda p: p.global_index)
     puzzle_rows: list[dict] = []
     for puzzle in puzzles_sorted:
@@ -156,31 +180,31 @@ def export_issue_package(
         sol_pdf = pdf_solutions / f"solution-{idx_str}.pdf"
 
         grid_svg.write_text(
-            render_grid_only_svg(puzzle, size_mm=112.0, show_solution=False),
+            render_grid_only_svg(puzzle, size_mm=grid_mm, show_solution=False),
             encoding="utf-8",
         )
         page_svg.write_text(
-            render_full_puzzle_page_svg(puzzle, issue, show_solution=False),
+            render_full_puzzle_page_svg(puzzle, sized_issue, show_solution=False),
             encoding="utf-8",
         )
         sol_svg.write_text(
-            render_grid_only_svg(puzzle, size_mm=56.0, show_solution=True),
+            render_grid_only_svg(puzzle, size_mm=sol_mm, show_solution=True),
             encoding="utf-8",
         )
 
         export_single_grid_cmyk_pdf(
             puzzle,
             grid_pdf,
-            size_mm=112.0,
+            size_mm=grid_mm,
             show_solution=False,
-            overprint_black=issue.specs.overprint_black_text,
+            overprint_black=sized_issue.specs.overprint_black_text,
         )
         export_single_grid_cmyk_pdf(
             puzzle,
             sol_pdf,
-            size_mm=56.0,
+            size_mm=sol_mm,
             show_solution=True,
-            overprint_black=issue.specs.overprint_black_text,
+            overprint_black=sized_issue.specs.overprint_black_text,
         )
 
         words = [p.display_word for p in puzzle.placements]
@@ -267,19 +291,20 @@ def export_issue_package(
         json.dumps(
             {
                 "issue": {
-                    "id": issue.id,
-                    "number": issue.number,
-                    "title": issue.title,
-                    "subtitle": issue.subtitle,
-                    "edition_date": issue.edition_date,
+                    "id": sized_issue.id,
+                    "number": sized_issue.number,
+                    "title": sized_issue.title,
+                    "subtitle": sized_issue.subtitle,
+                    "edition_date": sized_issue.edition_date,
+                    "format": preset,
                     "prepress": {
-                        "color_mode": issue.specs.color_mode,
-                        "bleed_mm": issue.specs.bleed_mm,
-                        "safety_margin_mm": issue.specs.safety_margin_mm,
-                        "include_crop_marks": issue.specs.include_crop_marks,
-                        "target_dpi": issue.specs.target_dpi,
-                        "embed_icc_profile": issue.specs.embed_icc_profile,
-                        "overprint_black_text": issue.specs.overprint_black_text,
+                        "color_mode": sized_issue.specs.color_mode,
+                        "bleed_mm": sized_issue.specs.bleed_mm,
+                        "safety_margin_mm": sized_issue.specs.safety_margin_mm,
+                        "include_crop_marks": sized_issue.specs.include_crop_marks,
+                        "target_dpi": sized_issue.specs.target_dpi,
+                        "embed_icc_profile": sized_issue.specs.embed_icc_profile,
+                        "overprint_black_text": sized_issue.specs.overprint_black_text,
                     },
                 },
                 "sections": section_rows,
@@ -293,20 +318,49 @@ def export_issue_package(
     )
 
     (output_dir / "COMO-IMPORTAR-EN-AFFINITY-PUBLISHER.md").write_text(
-        _affinity_guide_markdown(issue), encoding="utf-8"
+        _affinity_guide_markdown(sized_issue, preset), encoding="utf-8"
     )
 
-    # 4. PDF maestro A5 en DeviceCMYK (sin ICC) con rebase y guías de corte
-    pdf_path = preview_dir / f"{issue.id}-a5-preview.pdf"
-    build_a5_preview_pdf(issue, bundle, pdf_path)
+    # 4. PDF maestro DeviceCMYK sin ICC con rebase y guías de corte
+    pdf_path = preview_dir / f"{sized_issue.id}-{slug}-preview.pdf"
+    build_a5_preview_pdf(sized_issue, bundle, pdf_path)
     prepress_check = inspect_pdf_prepress(pdf_path)
 
     return {
+        "format": preset["code"],
+        "format_slug": slug,
+        "format_label": preset["label"],
         "output_dir": str(output_dir.resolve()),
         "pdf_path": str(pdf_path.resolve()),
         "puzzles_exported": len(puzzles_sorted),
         "sections_exported": len(section_rows),
-        "dotted_pages": issue.specs.dotted_pages_count,
+        "dotted_pages": sized_issue.specs.dotted_pages_count,
         "affinity_csv": str((affinity_dir / "puzzles-data-merge.csv").resolve()),
         "prepress": prepress_check,
+    }
+
+
+def export_issue_formats(
+    issue: Issue,
+    bundle: GeneratedIssueBundle,
+    base_output_dir: Path,
+    formats: Optional[list[str]] = None,
+) -> dict:
+    """Exporta uno o ambos tamaños físicos (`A5` y `MEDIA_CARTA`) en subcarpetas limpias."""
+    requested = formats or ["MEDIA_CARTA", "A5"]
+    exports: dict[str, dict] = {}
+    for fmt in requested:
+        preset = resolve_page_preset(fmt)
+        sub_dir = base_output_dir / preset["slug"]
+        exports[preset["slug"]] = export_issue_package(
+            issue, bundle, sub_dir, page_format=preset["code"]
+        )
+
+    first = next(iter(exports.values()))
+    return {
+        "output_dir": str(base_output_dir.resolve()),
+        "puzzles_exported": first["puzzles_exported"],
+        "sections_exported": first["sections_exported"],
+        "dotted_pages": first["dotted_pages"],
+        "formats": exports,
     }

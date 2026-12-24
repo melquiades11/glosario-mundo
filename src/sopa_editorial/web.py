@@ -25,7 +25,7 @@ from .curation import (
     build_large_model_prompt,
     build_small_model_prompt,
 )
-from .exporter import export_issue_package
+from .exporter import export_issue_formats, export_issue_package
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
 from .models import (
     Issue,
@@ -34,6 +34,8 @@ from .models import (
     IssueStatus,
     ListApprovalStatus,
     create_empty_issue,
+    issue_with_page_format,
+    resolve_page_preset,
 )
 from .solver import generate_issue_puzzles, generate_puzzle
 from .spanish import clean_display_word, normalize_for_grid, slugify
@@ -102,6 +104,7 @@ class ImportJsonRequest(BaseModel):
 
 class GenerateRequest(BaseModel):
     only_approved: bool = False
+    formats: list[str] = ["MEDIA_CARTA", "A5"]
 
 
 class ResetListsStatusRequest(BaseModel):
@@ -375,14 +378,21 @@ def api_get_issue(issue_id: str, _: UserRecord = Depends(require_user)) -> dict:
     validation = validate_issue(issue)
     bundle = store.load_puzzles(issue_id)
     out_dir = store.output_dir(issue_id)
-    pdf_path = out_dir / "preview" / f"{issue_id}-a5-preview.pdf"
+    pdf_a5_path = out_dir / "a5" / "preview" / f"{issue_id}-a5-preview.pdf"
+    if not pdf_a5_path.exists():
+        pdf_a5_path = out_dir / "preview" / f"{issue_id}-a5-preview.pdf"
+    pdf_mc_path = out_dir / "media-carta" / "preview" / f"{issue_id}-media-carta-preview.pdf"
     return {
         "issue": issue.model_dump(mode="json"),
         "validation": validation,
         "puzzles_count": len(bundle.puzzles) if bundle else 0,
         "generated_at": bundle.generated_at if bundle else None,
         "output_dir": str(out_dir.resolve()),
-        "pdf_ready": pdf_path.exists(),
+        "pdf_ready": pdf_a5_path.exists() or pdf_mc_path.exists(),
+        "pdfs_ready": {
+            "a5": pdf_a5_path.exists(),
+            "media-carta": pdf_mc_path.exists(),
+        },
     }
 
 
@@ -665,24 +675,37 @@ def api_generate_issue(
     issue = _load_or_404(issue_id)
     try:
         bundle = generate_issue_puzzles(issue, only_approved=req.only_approved)
+        store.save_puzzles(bundle)
+        result = export_issue_formats(
+            issue, bundle, store.output_dir(issue.id), formats=req.formats
+        )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    store.save_puzzles(bundle)
-    result = export_issue_package(issue, bundle, store.output_dir(issue.id))
     return result
 
 
 @app.get("/api/issues/{issue_id}/svg/cover-main")
-def api_svg_cover_main(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
+def api_svg_cover_main(
+    issue_id: str,
+    page_format: Optional[str] = None,
+    _: UserRecord = Depends(require_user),
+) -> Response:
     issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
     return Response(content=render_main_cover_svg(issue), media_type="image/svg+xml")
 
 
 @app.get("/api/issues/{issue_id}/svg/section/{theme_index}")
 def api_svg_section_cover(
-    issue_id: str, theme_index: int, _: UserRecord = Depends(require_user)
+    issue_id: str,
+    theme_index: int,
+    page_format: Optional[str] = None,
+    _: UserRecord = Depends(require_user),
 ) -> Response:
     issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
         raise HTTPException(status_code=404, detail="Tema no encontrado.")
@@ -690,15 +713,33 @@ def api_svg_section_cover(
 
 
 @app.get("/api/issues/{issue_id}/svg/cover-solutions")
-def api_svg_solutions_cover(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
+def api_svg_solutions_cover(
+    issue_id: str,
+    page_format: Optional[str] = None,
+    _: UserRecord = Depends(require_user),
+) -> Response:
     issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
     return Response(content=render_solutions_cover_svg(issue), media_type="image/svg+xml")
 
 
 @app.get("/api/issues/{issue_id}/svg/dotted-page")
-def api_svg_dotted_page(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
-    _load_or_404(issue_id)
-    return Response(content=render_dotted_notes_page_svg(), media_type="image/svg+xml")
+def api_svg_dotted_page(
+    issue_id: str,
+    page_format: Optional[str] = None,
+    _: UserRecord = Depends(require_user),
+) -> Response:
+    issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
+    return Response(
+        content=render_dotted_notes_page_svg(
+            page_w=issue.specs.page_width_mm,
+            page_h=issue.specs.page_height_mm,
+        ),
+        media_type="image/svg+xml",
+    )
 
 
 @app.get("/api/issues/{issue_id}/svg/puzzle/{global_index}")
@@ -707,9 +748,13 @@ def api_svg_puzzle(
     global_index: int,
     solution: bool = False,
     grid_only: bool = False,
+    page_format: Optional[str] = None,
     _: UserRecord = Depends(require_user),
 ) -> Response:
     issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
+    preset = resolve_page_preset(issue.specs.page_size)
     bundle = store.load_puzzles(issue_id)
     if not bundle:
         raise HTTPException(status_code=404, detail="Aún no se han generado las sopas de este número.")
@@ -717,7 +762,7 @@ def api_svg_puzzle(
     if not puzzle:
         raise HTTPException(status_code=404, detail=f"No se encontró la sopa #{global_index}.")
     svg = (
-        render_grid_only_svg(puzzle, show_solution=solution)
+        render_grid_only_svg(puzzle, size_mm=float(preset["grid_mm"]), show_solution=solution)
         if grid_only
         else render_full_puzzle_page_svg(puzzle, issue, show_solution=solution)
     )
@@ -725,13 +770,24 @@ def api_svg_puzzle(
 
 
 @app.get("/api/issues/{issue_id}/pdf")
-def api_download_pdf(issue_id: str, _: UserRecord = Depends(require_user)) -> FileResponse:
+def api_download_pdf(
+    issue_id: str,
+    page_format: str = "a5",
+    _: UserRecord = Depends(require_user),
+) -> FileResponse:
     _load_or_404(issue_id)
-    pdf_path = store.output_dir(issue_id) / "preview" / f"{issue_id}-a5-preview.pdf"
+    preset = resolve_page_preset(page_format)
+    slug = preset["slug"]
+    pdf_path = store.output_dir(issue_id) / slug / "preview" / f"{issue_id}-{slug}-preview.pdf"
+    if not pdf_path.exists() and slug == "a5":
+        pdf_path = store.output_dir(issue_id) / "preview" / f"{issue_id}-a5-preview.pdf"
     if not pdf_path.exists():
-        raise HTTPException(status_code=404, detail="Aún no existe el PDF. Genera el paquete primero.")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Aún no existe el PDF en formato {preset['label']}. Genera el paquete primero.",
+        )
     return FileResponse(
         path=str(pdf_path),
         media_type="application/pdf",
-        filename=f"{issue_id}-a5-preview.pdf",
+        filename=f"{issue_id}-{slug}-preview.pdf",
     )

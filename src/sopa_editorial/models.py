@@ -32,6 +32,50 @@ class IssueLinks(BaseModel):
     other: str = ""
 
 
+# Presets oficiales de formato físico (en mm):
+# - A5: 148.0 x 210.0 mm (estándar internacional)
+# - MEDIA_CARTA: 139.7 x 215.9 mm (5.5 x 8.5 in, estándar en México)
+PAGE_SIZE_PRESETS: dict[str, dict] = {
+    "A5": {
+        "code": "A5",
+        "slug": "a5",
+        "label": "A5 (148 × 210 mm)",
+        "width_mm": 148.0,
+        "height_mm": 210.0,
+        "grid_mm": 112.0,
+        "solution_mm": 56.0,
+    },
+    "MEDIA_CARTA": {
+        "code": "MEDIA_CARTA",
+        "slug": "media-carta",
+        "label": "Media Carta (139.7 × 215.9 mm)",
+        "width_mm": 139.7,
+        "height_mm": 215.9,
+        "grid_mm": 108.0,
+        "solution_mm": 52.0,
+    },
+}
+
+
+def resolve_page_preset(format_key: str) -> dict:
+    norm = format_key.strip().upper().replace("-", "_").replace(" ", "_")
+    if norm in ("A5",):
+        return PAGE_SIZE_PRESETS["A5"]
+    if norm in ("MEDIA_CARTA", "MEDIACARTA", "HALF_LETTER", "HALFLETTER"):
+        return PAGE_SIZE_PRESETS["MEDIA_CARTA"]
+    raise ValueError(f"Formato no soportado: '{format_key}'. Usa 'A5' o 'MEDIA_CARTA'.")
+
+
+def issue_with_page_format(issue: "Issue", format_key: str) -> "Issue":
+    """Devuelve una copia del número ajustada al formato físico indicado sin mutar el original."""
+    preset = resolve_page_preset(format_key)
+    copy = issue.model_copy(deep=True)
+    copy.specs.page_size = preset["code"]
+    copy.specs.page_width_mm = preset["width_mm"]
+    copy.specs.page_height_mm = preset["height_mm"]
+    return copy
+
+
 class IssueSpecs(BaseModel):
     page_size: str = "A5"
     page_width_mm: float = 148.0

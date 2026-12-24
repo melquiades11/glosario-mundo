@@ -60,7 +60,12 @@ class IssueStore:
                 1 for t in issue.themes for wl in t.lists if len(wl.words) >= issue.specs.words_per_puzzle
             )
             puzzles_generated = self.puzzles_file(issue.id).exists()
-            pdf_exists = (self.output_dir(issue.id) / "preview" / f"{issue.id}-a5-preview.pdf").exists()
+            out_dir = self.output_dir(issue.id)
+            pdf_a5 = (out_dir / "a5" / "preview" / f"{issue.id}-a5-preview.pdf").exists() or (
+                out_dir / "preview" / f"{issue.id}-a5-preview.pdf"
+            ).exists()
+            pdf_mc = (out_dir / "media-carta" / "preview" / f"{issue.id}-media-carta-preview.pdf").exists()
+            pdf_exists = pdf_a5 or pdf_mc
 
             summaries.append(
                 {

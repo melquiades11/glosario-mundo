@@ -266,11 +266,11 @@ def _draw_main_cover(c: canvas.Canvas, issue: Issue, ctx: PrepressPageContext) -
     c.setFont(_FONT_SANS, 8.5)
     c.setFillColor(CMYK_MUTED)
     c.drawString(22 * mm, h - 27 * mm, f"NÚMERO {issue.number:02d}")
-    c.drawRightString(w - 22 * mm, h - 27 * mm, issue.edition_date or "EDICIÓN ANALÓGICA")
+    c.drawRightString(w - 22 * mm, h - 27 * mm, issue.edition_date or "SOPAS DE LETRAS EN CALMA")
     c.setStrokeColor(CMYK_HAIRLINE)
     c.line(22 * mm, h - 32 * mm, w - 22 * mm, h - 32 * mm)
 
-    motif = ["GLOSA", "RICAF", "EALMA", "PAUSA", "MUNDO"]
+    motif = ["GLOSA", "ELRIO", "EALMA", "PAUSA", "MUNDO"]
     mx0 = 24.5 * mm
     my0 = h - 50 * mm
     step = 7.2 * mm
@@ -412,8 +412,9 @@ def _draw_puzzle_page(
 ) -> None:
     ctx.begin_page(c)
     w, h = ctx.trim_w, ctx.trim_h
-    margin_x = 18 * mm  # Muy por encima de los 5 mm de seguridad interna
-    grid_size_pt = w - 2 * margin_x
+    grid_mm = 108.0 if issue.specs.page_width_mm < 144.0 else 112.0
+    grid_size_pt = grid_mm * mm
+    margin_x = (w - grid_size_pt) / 2.0  # >= 15.85 mm, holgado sobre el margen seguro de 5 mm
 
     c.setFont(_FONT_SANS, 7.5)
     c.setFillColor(CMYK_MUTED)
@@ -427,7 +428,7 @@ def _draw_puzzle_page(
     c.setLineWidth(0.7)
     c.line(margin_x, h - 20.5 * mm, w - margin_x, h - 20.5 * mm)
 
-    c.setFont(_FONT_SERIF_BOLD, 16.5)
+    c.setFont(_FONT_SERIF_BOLD, 16.0 if issue.specs.page_width_mm < 144.0 else 16.5)
     _set_text_black(c, ctx.overprint_black)
     c.drawString(margin_x, h - 30.5 * mm, puzzle.puzzle_title)
     _reset_overprint(c)
@@ -444,11 +445,11 @@ def _draw_puzzle_page(
         grid_bottom,
         grid_size_pt,
         show_solution=False,
-        font_size=11.8,
+        font_size=11.4 if grid_mm < 110.0 else 11.8,
         overprint_black=ctx.overprint_black,
     )
 
-    bank_top = grid_bottom - 8.5 * mm
+    bank_top = grid_bottom - 9.0 * mm
     c.setStrokeColor(CMYK_HAIRLINE)
     c.setLineWidth(0.6)
     c.line(margin_x, bank_top + 4 * mm, w - margin_x, bank_top + 4 * mm)
@@ -456,7 +457,7 @@ def _draw_puzzle_page(
     cols = 3
     rows_per_col = math.ceil(len(puzzle.placements) / cols)
     col_w = grid_size_pt / cols
-    row_h = 6.2 * mm
+    row_h = (6.5 if issue.specs.page_height_mm >= 215.0 else 6.2) * mm
 
     for idx, p in enumerate(puzzle.placements):
         col_i = idx // rows_per_col

@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from sopa_editorial.exporter import export_issue_package
+from sopa_editorial.exporter import export_issue_formats, export_issue_package
 from sopa_editorial.models import ListApprovalStatus, create_empty_issue
 from sopa_editorial.prepress import check_image_prepress, inspect_pdf_prepress
 from sopa_editorial.solver import generate_issue_puzzles, generate_puzzle
@@ -134,6 +134,18 @@ def test_full_80_puzzle_generation_and_affinity_export(tmp_path: Path) -> None:
     assert rows[0]["puzzle_number"] == "01"
     assert rows[79]["puzzle_number"] == "80"
     assert rows[0]["grid_pdf_cmyk_path"].endswith("grid-01.pdf")
+
+    # Verificar exportación en Media Carta (139.7 x 215.9 mm) con preprensa CMYK sin ICC
+    mc_out = tmp_path / "output-both"
+    mc_summary = export_issue_formats(issue, bundle, mc_out, formats=["MEDIA_CARTA"])
+    mc_info = mc_summary["formats"]["media-carta"]
+    assert mc_info["prepress"]["ok"] is True
+    assert mc_info["prepress"]["has_icc_profile"] is False
+    assert mc_info["prepress"]["has_rgb_operators"] is False
+    assert mc_info["prepress"]["has_trimbox"] is True
+    assert mc_info["prepress"]["has_bleedbox"] is True
+    cover_svg = (mc_out / "media-carta" / "svg" / "covers" / "cover-main.svg").read_text(encoding="utf-8")
+    assert 'width="139.7mm" height="215.9mm"' in cover_svg
 
 
 def test_prepress_image_audit(tmp_path: Path) -> None:

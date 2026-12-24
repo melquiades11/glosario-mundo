@@ -22,7 +22,7 @@ FONT_SERIF_BOLD = "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf"
 
 MOTIF = [
     list("GLOSA"),
-    list("RICAF"),
+    list("ELRIO"),
     list("EALMA"),
     list("PAUSA"),
     list("MUNDO"),
@@ -230,7 +230,7 @@ def render_horizontal(palette_name: str, out_png: Path, out_svg: Path | None = N
     draw.text((tx, 305), "Glosario del mundo", font=font_title, fill=_hex_rgba(pal["ink"]), anchor="lm")
     draw.text(
         (tx + 4, 435),
-        "S O P A S   D E   L E T R A S   A N A L Ó G I C A S",
+        "S O P A S   D E   L E T R A S   E N   C A L M A",
         font=font_sub,
         fill=_hex_rgba(pal["secondary"]),
         anchor="lm",
@@ -252,7 +252,7 @@ def render_horizontal(palette_name: str, out_png: Path, out_svg: Path | None = N
         )
         els.append(
             f'<text x="{tx + 4}" y="448" font-family="Noto Sans, Inter, sans-serif" font-size="38" '
-            f'letter-spacing="10" fill="{pal["secondary"]}">SOPAS DE LETRAS ANALÓGICAS</text>'
+            f'letter-spacing="10" fill="{pal["secondary"]}">SOPAS DE LETRAS EN CALMA</text>'
         )
         out_svg.write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -291,7 +291,7 @@ def render_cuadrado(palette_name: str, out_png: Path, out_svg: Path | None = Non
     draw.text((size / 2, 865), "Glosario del mundo", font=font_title, fill=_hex_rgba(pal["ink"]), anchor="mm")
     draw.text(
         (size / 2, 955),
-        "S O P A S   D E   L E T R A S   A N A L Ó G I C A S",
+        "S O P A S   D E   L E T R A S   E N   C A L M A",
         font=font_sub,
         fill=_hex_rgba(pal["secondary"]),
         anchor="mm",
@@ -315,7 +315,7 @@ def render_cuadrado(palette_name: str, out_png: Path, out_svg: Path | None = Non
         els.append(
             f'<text x="{size / 2:.0f}" y="965" text-anchor="middle" '
             f'font-family="Noto Sans, Inter, sans-serif" font-size="26" letter-spacing="7" '
-            f'fill="{pal["secondary"]}">SOPAS DE LETRAS ANALÓGICAS</text>'
+            f'fill="{pal["secondary"]}">SOPAS DE LETRAS EN CALMA</text>'
         )
         out_svg.write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -340,7 +340,7 @@ def render_logotipo_texto(palette_name: str, out_png: Path) -> None:
         draw.rounded_rectangle([w / 2 - 220, 326, w / 2 + 220, 344], radius=9, fill=_hex_rgba(pal["pill"]))
     draw.text(
         (w / 2, 412),
-        "S O P A S   D E   L E T R A S   A N A L Ó G I C A S",
+        "S O P A S   D E   L E T R A S   E N   C A L M A",
         font=font_sub,
         fill=_hex_rgba(pal["secondary"]),
         anchor="mm",

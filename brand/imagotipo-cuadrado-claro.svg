@@ -6,11 +6,11 @@
 <text x="600.00" y="217.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">O</text>
 <text x="712.00" y="217.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">S</text>
 <text x="824.00" y="217.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">A</text>
-<text x="376.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">R</text>
-<text x="488.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">I</text>
-<text x="600.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">C</text>
-<text x="712.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">A</text>
-<text x="824.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">F</text>
+<text x="376.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">E</text>
+<text x="488.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">L</text>
+<text x="600.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">R</text>
+<text x="712.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">I</text>
+<text x="824.00" y="329.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">O</text>
 <text x="376.00" y="441.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">E</text>
 <text x="488.00" y="441.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">A</text>
 <text x="600.00" y="441.56" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="61.60" font-weight="400" fill="#A6A6AE">L</text>
@@ -28,5 +28,5 @@
 <text x="824.00" y="666.34" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="63.84" font-weight="700" fill="#1D1D1F">O</text>
 <line x1="408" y1="765" x2="792" y2="765" stroke="#D8D8DC" stroke-width="3" />
 <text x="600" y="896" text-anchor="middle" font-family="Noto Serif, Georgia, serif" font-size="92" font-weight="700" fill="#1D1D1F">Glosario del mundo</text>
-<text x="600" y="965" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="26" letter-spacing="7" fill="#5C5C62">SOPAS DE LETRAS ANALÓGICAS</text>
+<text x="600" y="965" text-anchor="middle" font-family="Noto Sans, Inter, sans-serif" font-size="26" letter-spacing="7" fill="#5C5C62">SOPAS DE LETRAS EN CALMA</text>
 </svg>

@@ -26,7 +26,7 @@
         <button data-tab="meta" class="seg-btn active" data-tip-pos="bottom" data-tip="Datos del número, enlaces de Amazon/TikTok Shop y ajustes de preprensa A5 CMYK">Ficha y ventas</button>
         <button data-tab="themes" class="seg-btn" data-tip-pos="bottom" data-tip="Ver o editar los 8 temas, epígrafes y lanzar curación con agy CLI">1. Temas (8)</button>
         <button data-tab="lists" class="seg-btn" data-tip-pos="bottom" data-tip="Revisar, editar y dar visto bueno a las 80 listas de 20 palabras">2. Visto bueno (80)</button>
-        <button data-tab="export" class="seg-btn" data-tip-pos="bottom" data-tip="Generar rejillas 15×15, portadas, hojas punteadas y paquete Affinity Publisher CMYK">3. Producción A5</button>
+        <button data-tab="export" class="seg-btn" data-tip-pos="bottom" data-tip="Generar rejillas 15×15, portadas, hojas punteadas y paquete Affinity Publisher CMYK en Media Carta y A5">3. Producción</button>
       </nav>
 
       <div class="headerbar-right">
@@ -216,7 +216,13 @@
               </div>
 
               <div class="card">
-                <h2>Preprensa A5 y motor 15×15</h2>
+                <h2>Preprensa y motor 15×15</h2>
+                <label>Formato principal de revista
+                  <select id="meta-pagesize">
+                    <option value="MEDIA_CARTA">Media Carta — México (139.7 × 215.9 mm / 5.5 × 8.5 in)</option>
+                    <option value="A5">A5 — Internacional (148 × 210 mm)</option>
+                  </select>
+                </label>
                 <div class="form-row two-col">
                   <label>Rebase exterior (3–5 mm) <input id="meta-bleed" type="number" min="3" max="10" step="0.5" /></label>
                   <label>Margen seguro interno (mm) <input id="meta-safety" type="number" min="3" max="15" step="0.5" /></label>
@@ -231,7 +237,7 @@
                   <label class="inline-check"><input id="meta-diagonals" type="checkbox" /> Diagonales</label>
                   <label class="inline-check"><input id="meta-backwards" type="checkbox" /> Invertidas</label>
                 </div>
-                <p class="hint">Preprensa fija: A5 (148 × 210 mm), DeviceCMYK puro (no RGB), 300 DPI, sin perfiles ICC, 15×15 (15 de 20 palabras, sin tildes, conservando Ñ).</p>
+                <p class="hint">Preprensa fija en ambos tamaños (Media Carta y A5): DeviceCMYK puro (no RGB), 300 DPI, sin perfiles ICC, guías de corte, 15×15 (15 de 20 palabras, sin tildes, conservando Ñ).</p>
               </div>
 
               <div class="actions-end">
@@ -277,24 +283,36 @@
           </div>
         </div>
 
-        <!-- Tab: 3. Producción A5 y Affinity Publisher -->
+        <!-- Tab: 3. Producción (Media Carta y A5) -->
         <div id="tab-export" class="tab-panel hidden">
           <div class="card export-banner">
             <div>
               <h2>Producción determinística y paquete Affinity Publisher</h2>
-              <p class="muted">Genera las 80 sopas 15×15 (eligiendo 15 palabras de tus 20 curadas), portadas A5, solucionario, hojas punteadas, CSVs de Fusión de Datos y el PDF A5 de vista previa.</p>
+              <p class="muted">Genera las 80 sopas 15×15 (eligiendo 15 palabras de tus 20 curadas), portadas, solucionario, hojas punteadas, CSVs de Fusión de Datos y los PDFs maestros en <strong>DeviceCMYK sin ICC</strong> con rebase y guías de corte.</p>
               <p id="export-path-info" class="mono-hint"></p>
             </div>
             <div class="export-controls">
+              <select id="export-format-select" data-tip="Elige exportar en Media Carta (México), A5 o ambos tamaños al mismo tiempo">
+                <option value="both">Ambos (Media Carta + A5)</option>
+                <option value="media-carta">Solo Media Carta (139.7 × 215.9 mm)</option>
+                <option value="a5">Solo A5 (148 × 210 mm)</option>
+              </select>
               <label class="inline-check" data-tip="Si está marcado, solo incluye listas con visto bueno aprobado"><input id="chk-only-approved" type="checkbox" /> Solo listas aprobadas</label>
-              <button id="btn-run-generate" class="btn-primary" data-tip="Genera las 80 sopas 15×15, portadas, solucionario, CSV Data Merge y PDF maestro A5 en DeviceCMYK">Generar y exportar paquete A5</button>
-              <a id="btn-open-pdf" class="btn-subtle hidden" target="_blank" rel="noopener" data-tip="Abre o descarga el PDF A5 de 120 páginas en DeviceCMYK con rebase y guías de corte">Abrir PDF A5</a>
+              <button id="btn-run-generate" class="btn-primary" data-tip="Genera las 80 sopas 15×15, portadas, solucionario, CSV Data Merge y PDFs maestros en DeviceCMYK">Generar y exportar paquete</button>
+              <a id="btn-open-pdf-mc" class="btn-subtle hidden" target="_blank" rel="noopener" data-tip="Abre o descarga el PDF Media Carta (139.7 × 215.9 mm) en DeviceCMYK con rebase y guías de corte">PDF Media Carta</a>
+              <a id="btn-open-pdf-a5" class="btn-subtle hidden" target="_blank" rel="noopener" data-tip="Abre o descarga el PDF A5 (148 × 210 mm) en DeviceCMYK con rebase y guías de corte">PDF A5</a>
             </div>
           </div>
 
           <div class="viewer-layout">
             <div class="card viewer-sidebar">
-              <h3>Inspeccionar piezas A5</h3>
+              <h3>Inspeccionar piezas</h3>
+              <label style="margin-bottom:10px">Tamaño de vista previa
+                <select id="viewer-format-select">
+                  <option value="MEDIA_CARTA">Media Carta (139.7 × 215.9 mm)</option>
+                  <option value="A5">A5 (148 × 210 mm)</option>
+                </select>
+              </label>
               <div class="viewer-group">
                 <button class="viewer-item" data-asset="cover-main">Portada principal</button>
                 <button class="viewer-item" data-asset="cover-solutions">Portada de respuestas</button>
