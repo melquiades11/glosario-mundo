@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glosario — Estudio Editorial de Sopas de Letras</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="headerbar">
+      <div class="headerbar-left">
+        <button id="btn-back-catalog" class="btn-subtle hidden" title="Volver al repositorio">
+          ← Números
+        </button>
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span id="header-title" class="brand-title">Repositorio Editorial</span>
+          <span id="header-subtitle" class="brand-subtitle">A5 · 15×15 · Affinity Publisher</span>
+        </div>
+      </div>
+
+      <nav id="issue-tabs" class="segmented hidden" aria-label="Flujo editorial">
+        <button data-tab="meta" class="seg-btn active">Ficha y ventas</button>
+        <button data-tab="themes" class="seg-btn">1. Temas (8)</button>
+        <button data-tab="lists" class="seg-btn">2. Visto bueno (80)</button>
+        <button data-tab="export" class="seg-btn">3. Producción A5</button>
+      </nav>
+
+      <div class="headerbar-right">
+        <button id="btn-new-issue" class="btn-primary">+ Nuevo número</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="app-main">
+      <!-- Vista 1: Catálogo de números -->
+      <section id="view-catalog" class="view">
+        <div class="catalog-toolbar">
+          <div>
+            <h1>Números de la revista</h1>
+            <p class="muted">Consulta estados de producción, enlaces de venta y abre cualquier número en el estudio.</p>
+          </div>
+          <div class="filter-bar" id="status-filters">
+            <button data-status="all" class="pill-filter active">Todos</button>
+            <button data-status="borrador" class="pill-filter">Borrador</button>
+            <button data-status="curacion" class="pill-filter">Curación</button>
+            <button data-status="visto_bueno" class="pill-filter">Visto bueno</button>
+            <button data-status="en_formacion" class="pill-filter">En formación</button>
+            <button data-status="publicado" class="pill-filter">Publicado</button>
+          </div>
+        </div>
+        <div id="issues-grid" class="issues-grid"></div>
+      </section>
+
+      <!-- Vista 2: Estudio del número activo -->
+      <section id="view-issue" class="view hidden">
+        <!-- Tab: Ficha y ventas -->
+        <div id="tab-meta" class="tab-panel">
+          <div class="meta-grid">
+            <div class="card">
+              <h2>Identidad editorial</h2>
+              <div class="form-row two-col">
+                <label>Número <input id="meta-number" type="number" min="1" /></label>
+                <label>Estado editorial
+                  <select id="meta-status">
+                    <option value="borrador">Borrador</option>
+                    <option value="curacion">Curación</option>
+                    <option value="visto_bueno">Visto bueno</option>
+                    <option value="en_formacion">En formación</option>
+                    <option value="publicado">Publicado</option>
+                    <option value="archivado">Archivado</option>
+                  </select>
+                </label>
+              </div>
+              <label>Título del número <input id="meta-title" type="text" /></label>
+              <label>Subtítulo <input id="meta-subtitle" type="text" /></label>
+              <label>Frase de portada (tagline) <input id="meta-tagline" type="text" /></label>
+              <div class="form-row two-col">
+                <label>Fecha / Temporada <input id="meta-date" type="text" placeholder="Ej. Invierno 2026" /></label>
+                <label>Precio <input id="meta-price" type="text" placeholder="Ej. $190 MXN" /></label>
+              </div>
+              <div class="form-row two-col">
+                <label>ISBN <input id="meta-isbn" type="text" placeholder="978-..." /></label>
+                <label>SKU interno <input id="meta-sku" type="text" placeholder="GLOS-001" /></label>
+              </div>
+              <label>Notas de imprenta / papel / tiraje
+                <textarea id="meta-notes" rows="3" placeholder="Ej. Papel ahuesado 90g, encuadernación rústica fresada A5..."></textarea>
+              </label>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <h2>Canales y enlaces de venta</h2>
+                <label>Amazon <input id="meta-link-amazon" type="url" placeholder="https://amazon.com/dp/..." /></label>
+                <label>TikTok Shop <input id="meta-link-tiktok" type="url" placeholder="https://shop.tiktok.com/..." /></label>
+                <label>Sitio web / Tienda propia <input id="meta-link-website" type="url" placeholder="https://..." /></label>
+                <label>Otro enlace (librería, dossier, etc.) <input id="meta-link-other" type="url" placeholder="https://..." /></label>
+              </div>
+
+              <div class="card">
+                <h2>Preprensa A5 y motor 15×15</h2>
+                <div class="form-row two-col">
+                  <label>Rebase exterior (3–5 mm) <input id="meta-bleed" type="number" min="3" max="10" step="0.5" /></label>
+                  <label>Margen seguro interno (mm) <input id="meta-safety" type="number" min="3" max="15" step="0.5" /></label>
+                </div>
+                <div class="form-row two-col">
+                  <label>Hojas punteadas finales <input id="meta-dotted" type="number" min="0" max="40" /></label>
+                  <label>Semilla reproducible <input id="meta-seed" type="number" min="1" /></label>
+                </div>
+                <div class="checkbox-row">
+                  <label class="inline-check"><input id="meta-cropmarks" type="checkbox" /> Guías de corte</label>
+                  <label class="inline-check"><input id="meta-overprint" type="checkbox" /> Overprint texto 100% K</label>
+                  <label class="inline-check"><input id="meta-diagonals" type="checkbox" /> Diagonales</label>
+                  <label class="inline-check"><input id="meta-backwards" type="checkbox" /> Invertidas</label>
+                </div>
+                <p class="hint">Preprensa fija: A5 (148 × 210 mm), DeviceCMYK puro (no RGB), 300 DPI, sin perfiles ICC, 15×15 (15 de 20 palabras, sin tildes, conservando Ñ).</p>
+              </div>
+
+              <div class="actions-end">
+                <button id="btn-save-meta" class="btn-primary">Guardar cambios</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: 1. Temas (8) -->
+        <div id="tab-themes" class="tab-panel hidden">
+          <div class="section-header">
+            <div>
+              <h2>Los 8 temas del número</h2>
+              <p class="muted">Define cada tema como una experiencia sensorial. Desde aquí puedes copiar el prompt de <strong>Nivel 3 (Modelo grande)</strong> e importar el JSON de sus 10 listas.</p>
+            </div>
+          </div>
+          <div id="themes-list" class="themes-grid"></div>
+        </div>
+
+        <!-- Tab: 2. Listas y visto bueno (80) -->
+        <div id="tab-lists" class="tab-panel hidden">
+          <div class="lists-topbar card compact">
+            <div class="progress-wrap">
+              <strong id="approval-summary">0 / 80 aprobadas</strong>
+              <span id="validation-summary" class="muted"></span>
+              <div class="progress-track"><div id="approval-bar" class="progress-fill"></div></div>
+            </div>
+            <div class="topbar-actions">
+              <button id="btn-run-small-api" class="btn-subtle">Limpiar vía API (Nivel 2)</button>
+              <button id="btn-small-prompt" class="btn-subtle">Prompt Nivel 2</button>
+              <button id="btn-approve-theme" class="btn-subtle">Aprobar válidas del tema</button>
+            </div>
+          </div>
+
+          <div class="review-layout">
+            <aside id="lists-sidebar" class="sidebar card compact"></aside>
+            <div class="review-main">
+              <div id="list-editor" class="card"></div>
+              <div id="list-live-preview" class="card preview-panel hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: 3. Producción A5 y Affinity Publisher -->
+        <div id="tab-export" class="tab-panel hidden">
+          <div class="card export-banner">
+            <div>
+              <h2>Producción determinística y paquete Affinity Publisher</h2>
+              <p class="muted">Genera las 80 sopas 15×15 (eligiendo 15 palabras de tus 20 curadas), portadas A5, solucionario, hojas punteadas, CSVs de Fusión de Datos y el PDF A5 de vista previa.</p>
+              <p id="export-path-info" class="mono-hint"></p>
+            </div>
+            <div class="export-controls">
+              <label class="inline-check"><input id="chk-only-approved" type="checkbox" /> Solo listas aprobadas</label>
+              <button id="btn-run-generate" class="btn-primary">Generar y exportar paquete A5</button>
+              <a id="btn-open-pdf" class="btn-subtle hidden" target="_blank" rel="noopener">Abrir PDF A5</a>
+            </div>
+          </div>
+
+          <div class="viewer-layout">
+            <div class="card viewer-sidebar">
+              <h3>Inspeccionar piezas A5</h3>
+              <div class="viewer-group">
+                <button class="viewer-item" data-asset="cover-main">Portada principal</button>
+                <button class="viewer-item" data-asset="cover-solutions">Portada de respuestas</button>
+                <button class="viewer-item" data-asset="dotted-page">Hoja punteada (Notas)</button>
+              </div>
+              <h4>Portadas de sección</h4>
+              <div id="viewer-sections" class="viewer-group"></div>
+              <h4>Sopas generadas</h4>
+              <div class="viewer-puzzle-nav">
+                <select id="viewer-puzzle-select"></select>
+                <label class="inline-check"><input id="viewer-toggle-solution" type="checkbox" /> Mostrar solución</label>
+                <label class="inline-check"><input id="viewer-toggle-gridonly" type="checkbox" /> Solo rejilla (Data Merge)</label>
+              </div>
+            </div>
+            <div class="card viewer-stage">
+              <div id="svg-stage" class="svg-stage">
+                <p class="muted">Selecciona una portada o genera las sopas para previsualizar el arte vectorial A5.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: Nuevo número -->
+    <dialog id="modal-new-issue" class="modal">
+      <form id="form-new-issue" method="dialog" class="modal-body">
+        <h2>Nuevo número de la revista</h2>
+        <div class="form-row two-col">
+          <label>Número <input id="new-number" type="number" min="1" value="1" required /></label>
+          <label>Edición / Fecha <input id="new-date" type="text" placeholder="Ej. Primavera 2027" /></label>
+        </div>
+        <label>Título <input id="new-title" type="text" placeholder="Ej. Glosario de la sobremesa" required /></label>
+        <label>Subtítulo <input id="new-subtitle" type="text" value="Glosario sensorial en ochenta sopas de letras" /></label>
+        <label>8 temas iniciales (uno por línea, opcional)
+          <textarea id="new-themes" rows="8" placeholder="Café de la mañana&#10;Lluvia sobre la ventana&#10;Papelería y tinta&#10;..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-new" class="btn-subtle">Cancelar</button>
+          <button type="submit" class="btn-primary">Crear número</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Modal: Prompt / Importación JSON (Nivel 2 y Nivel 3) -->
+    <dialog id="modal-prompt" class="modal modal-wide">
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <h2 id="prompt-modal-title">Prompt editorial</h2>
+          <button type="button" id="btn-close-prompt" class="btn-subtle">Cerrar</button>
+        </div>
+        <p id="prompt-modal-desc" class="muted"></p>
+        <label>Prompt listo para copiar
+          <textarea id="prompt-text" rows="10" readonly class="mono"></textarea>
+        </label>
+        <div class="actions-between">
+          <button type="button" id="btn-copy-prompt" class="btn-subtle">Copiar prompt</button>
+        </div>
+        <hr class="divider" />
+        <label>Pegar respuesta JSON del modelo para importar
+          <textarea id="import-json-text" rows="8" class="mono" placeholder='{"epigraph": "...", "lists": [...]}'></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-apply-import" class="btn-primary">Importar JSON en este número</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

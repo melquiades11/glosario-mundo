@@ -1,0 +1,2264 @@
+id: num-001-edicion-01
+number: 1
+title: Glosario del mundo · Nº 01
+subtitle: Ochenta sopas de letras para leer despacio
+tagline: Para resolverse con calma, lápiz y café.
+status: en_formacion
+edition_date: '2026'
+isbn: ''
+sku: GLOS-001
+price: ''
+links:
+  amazon: ''
+  tiktok_shop: ''
+  website: ''
+  other: ''
+notes: 'Preprensa: A5 (148 × 210 mm), rebase 3–5 mm con guías de corte, DeviceCMYK puro (sin RGB), 300
+  DPI mínimo 250 DPI para imágenes, sobreimpresión controlada, sin perfiles ICC.'
+specs:
+  page_size: A5
+  page_width_mm: 148.0
+  page_height_mm: 210.0
+  bleed_mm: 3.0
+  safety_margin_mm: 5.0
+  include_crop_marks: true
+  color_mode: CMYK
+  target_dpi: 300
+  embed_icc_profile: false
+  overprint_black_text: false
+  grid_size: 15
+  words_per_list: 20
+  words_per_puzzle: 15
+  themes_count: 8
+  puzzles_per_theme: 10
+  dotted_pages_count: 9
+  allow_diagonals: true
+  allow_backwards: true
+  seed: 1001
+  accent_color: '#333333'
+themes:
+- index: 1
+  title: La orilla del mar
+  sensory_brief: Espuma salina, resaca sobre guijarros, viento costero, luz húmeda, conchas, bruma marina
+    y horizonte.
+  epigraph: En la frontera donde el agua se deshace en espuma, el mundo ensaya su respiración más antigua.
+    Quien mira la orilla aprende a leer en la sal el pulso paciente del tiempo.
+  accent_color: ''
+  lists:
+  - index: 1
+    title: La resaca al alba
+    subtitle: Espuma tibia que borra huellas
+    words:
+    - resaca
+    - espuma
+    - oleaje
+    - orilla
+    - rompiente
+    - vaivén
+    - bajamar
+    - pleamar
+    - reflujo
+    - estela
+    - cresta
+    - marea
+    - escollo
+    - borboteo
+    - ribera
+    - marejada
+    - embate
+    - remolino
+    - alborada
+    - rebalaje
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Arena, grava y guijarros
+    subtitle: Granos pulidos bajo pasos descalzos
+    words:
+    - arena
+    - guijarro
+    - duna
+    - grava
+    - canto
+    - pedregal
+    - huella
+    - cascajo
+    - sílice
+    - nácar
+    - esquirla
+    - surco
+    - declive
+    - médano
+    - sedimento
+    - pulido
+    - tibieza
+    - humedad
+    - pisada
+    - lasca
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Salitre y aromas costeros
+    subtitle: Yodo suspendido en aire húmedo
+    words:
+    - salitre
+    - yodo
+    - salmuera
+    - sargazo
+    - alga
+    - hinojo
+    - romero
+    - resina
+    - brea
+    - salobre
+    - efluvio
+    - costra
+    - cristal
+    - aroma
+    - frescor
+    - marisma
+    - limo
+    - liquen
+    - salina
+    - resabio
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Vestigios de marea baja
+    subtitle: Tesoros minúsculos entre charcas quietas
+    words:
+    - caracola
+    - concha
+    - erizo
+    - cangrejo
+    - lapa
+    - mejillón
+    - almeja
+    - percebe
+    - anémona
+    - medusa
+    - coral
+    - charca
+    - bivalvo
+    - molusco
+    - esponja
+    - ostra
+    - vieira
+    - berberecho
+    - madrépora
+    - pecio
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Viento marino y rompiente
+    subtitle: Ráfagas abiertas contra los acantilados
+    words:
+    - brisa
+    - ráfaga
+    - vendaval
+    - mistral
+    - levante
+    - poniente
+    - galerna
+    - borrasca
+    - bruma
+    - acantilado
+    - peñón
+    - farallón
+    - gaviota
+    - albatros
+    - cormorán
+    - tramontana
+    - calima
+    - siroco
+    - virazón
+    - alisio
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Luz y reflejos sobre el agua
+    subtitle: Destellos de plata en superficie móvil
+    words:
+    - destello
+    - reflejo
+    - brillo
+    - horizonte
+    - azulado
+    - turquesa
+    - cobalto
+    - índigo
+    - espejismo
+    - contraluz
+    - vislumbre
+    - resplandor
+    - tornasol
+    - diáfano
+    - claridad
+    - irisación
+    - centelleo
+    - trasluz
+    - plata
+    - fulgor
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Puertos, barcas y muelles
+    subtitle: Maderas húmedas atadas con cáñamo
+    words:
+    - muelle
+    - escollera
+    - espigón
+    - barca
+    - velero
+    - balandro
+    - ancla
+    - amarra
+    - cáñamo
+    - noray
+    - remo
+    - timón
+    - mástil
+    - jarcia
+    - calafate
+    - dársena
+    - boya
+    - quilla
+    - babor
+    - estribor
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Tarde de verano en la playa
+    subtitle: Sombrillas quietas bajo sol lento
+    words:
+    - sombrilla
+    - toalla
+    - toldo
+    - hamaca
+    - mimbre
+    - capazo
+    - pareo
+    - bañador
+    - bronceado
+    - siesta
+    - malecón
+    - paseo
+    - terraza
+    - balneario
+    - caseta
+    - ensenada
+    - caleta
+    - bahía
+    - arenal
+    - mirador
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: El faro y el crepúsculo
+    subtitle: Haces giratorios sobre aguas oscuras
+    words:
+    - faro
+    - baliza
+    - señal
+    - linterna
+    - cabo
+    - promontorio
+    - atalaya
+    - crepúsculo
+    - ocaso
+    - arrebol
+    - púrpura
+    - bermellón
+    - penumbra
+    - vigía
+    - fanal
+    - celaje
+    - atardecer
+    - carmín
+    - brumoso
+    - silueta
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Quietud y lejanía marina
+    subtitle: Calma chicha donde descansa la vista
+    words:
+    - calma
+    - bonanza
+    - sosiego
+    - remanso
+    - lejanía
+    - inmensidad
+    - deriva
+    - pausa
+    - cadencia
+    - ensoñación
+    - piélago
+    - abismo
+    - hondura
+    - perfil
+    - añoranza
+    - serenidad
+    - mansedumbre
+    - infinito
+    - linde
+    - confín
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 2
+  title: Los sonidos de la noche
+  sensory_brief: 'Paisaje acústico nocturno: insectos, madera que cruje, viento lejano, ecos urbanos y
+    quietud doméstica.'
+  epigraph: Cuando se apaga el bullicio del día, el oído descubre una arquitectura secreta hecha de roces,
+    ecos y pausas. Escuchar la noche es atender a lo pequeño que por fin se atreve a sonar.
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Coro del jardín nocturno
+    subtitle: Canto persistente entre hierba oscura
+    words:
+    - grillo
+    - cigarra
+    - chicharra
+    - rana
+    - sapo
+    - croar
+    - zumbido
+    - aleteo
+    - polilla
+    - luciérnaga
+    - chirrido
+    - estridular
+    - fronda
+    - seto
+    - matorral
+    - rumor
+    - trino
+    - follaje
+    - cañaveral
+    - espesura
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Crujidos de la casa dormida
+    subtitle: Maderas viejas que respiran despacio
+    words:
+    - crujido
+    - chasquido
+    - bisagra
+    - tarima
+    - viga
+    - peldaño
+    - cerrojo
+    - picaporte
+    - aldaba
+    - postigo
+    - contraventana
+    - cañería
+    - radiador
+    - alacena
+    - desván
+    - dintel
+    - quicio
+    - astilla
+    - madera
+    - zócalo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Viento en ventanas y tejados
+    subtitle: Silbidos largos por rendijas estrechas
+    words:
+    - silbido
+    - soplo
+    - ulular
+    - rendija
+    - alero
+    - tejado
+    - chimenea
+    - veleta
+    - persiana
+    - cortina
+    - visillo
+    - cristalera
+    - cableado
+    - canalón
+    - aullido
+    - racheado
+    - bufido
+    - golpeteo
+    - batir
+    - corriente
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Relojes, goteos y pulsos
+    subtitle: Compás minúsculo en cuartos silenciosos
+    words:
+    - péndulo
+    - tictac
+    - reloj
+    - segundero
+    - campanada
+    - carillón
+    - goteo
+    - grifo
+    - pila
+    - compás
+    - latido
+    - pulso
+    - cuerda
+    - engranaje
+    - esfera
+    - metrónomo
+    - vibración
+    - tintineo
+    - monotonía
+    - ritmo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Murmullo lejano de la ciudad
+    subtitle: Tráfico distante tras muros apagados
+    words:
+    - murmullo
+    - trajín
+    - bocina
+    - sirena
+    - frenazo
+    - asfalto
+    - avenida
+    - tranvía
+    - ferrocarril
+    - motor
+    - retumbo
+    - bramido
+    - viaducto
+    - semáforo
+    - farola
+    - barullo
+    - ronroneo
+    - estruendo
+    - rodadura
+    - periferia
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Pasos y ecos en calle vacía
+    subtitle: Zapatos solitarios sobre adoquín húmedo
+    words:
+    - pasos
+    - taconeo
+    - adoquín
+    - callejón
+    - portal
+    - zaguán
+    - acera
+    - esquina
+    - ecos
+    - llavero
+    - portazo
+    - reja
+    - sombra
+    - tránsito
+    - sereno
+    - travesía
+    - plazuela
+    - recodo
+    - bocacalle
+    - noctámbulo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Aves y criaturas de la penumbra
+    subtitle: Gritos breves en copas invisibles
+    words:
+    - búho
+    - lechuza
+    - autillo
+    - cárabo
+    - murciélago
+    - maullido
+    - ladrido
+    - graznido
+    - chillido
+    - siseo
+    - vuelo
+    - plumaje
+    - cornisa
+    - campanario
+    - arboleda
+    - rapaz
+    - garra
+    - chotacabras
+    - mochuelo
+    - nocturno
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Respiración, sábanas y vigilia
+    subtitle: Susurros íntimos en cuarto a oscuras
+    words:
+    - susurro
+    - suspiro
+    - aliento
+    - jadear
+    - ronquido
+    - sábana
+    - almohada
+    - colchón
+    - embozo
+    - vigilia
+    - insomnio
+    - desvelo
+    - duermevela
+    - sueño
+    - letargo
+    - reposo
+    - bostezo
+    - quietud
+    - roce
+    - musitar
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Música lejana a trasluz
+    subtitle: Notas sueltas desde balcones encendidos
+    words:
+    - melodía
+    - acorde
+    - arpegio
+    - balcón
+    - patio
+    - radio
+    - tañido
+    - estática
+    - bolero
+    - serenata
+    - guitarra
+    - piano
+    - canturreo
+    - tarareo
+    - nana
+    - carcajada
+    - brindis
+    - sobremesa
+    - arrullo
+    - rasgueo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: La calma antes del alba
+    subtitle: Silencio espeso previo al primer canto
+    words:
+    - silencio
+    - sigilo
+    - mudez
+    - soñoliento
+    - tregua
+    - madrugada
+    - alba
+    - aurora
+    - clarear
+    - despuntar
+    - gallo
+    - gorjeo
+    - albor
+    - celosía
+    - rocío
+    - tiniebla
+    - neblina
+    - umbral
+    - latente
+    - amanecer
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 3
+  title: Lluvia, sonidos y aromas
+  sensory_brief: Petricor, gotas sobre cristal y hojalata, humedad de tierra y piedra, abrigo y vaho.
+  epigraph: 'Llover es una forma lenta de volver a escuchar el mundo: primero cambia el peso del aire,
+    luego la tierra recuerda su olor antiguo y la casa se vuelve refugio.'
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Antes del aguacero
+    subtitle: Tierra sedienta, cielo plomizo y presagio
+    words:
+    - petricor
+    - bochorno
+    - nubarrón
+    - barómetro
+    - presagio
+    - plomizo
+    - polvareda
+    - ventarrón
+    - cerrazón
+    - húmedo
+    - arcilla
+    - hálito
+    - terroso
+    - cúmulo
+    - chubasco
+    - augurio
+    - cárdeno
+    - vaharada
+    - nimbo
+    - ozono
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Lluvia en el cristal
+    subtitle: Regueros tibios y paisaje borroso
+    words:
+    - ventanal
+    - vidrio
+    - reguero
+    - empañado
+    - vaho
+    - borroso
+    - gotear
+    - resbalar
+    - alféizar
+    - parteluz
+    - traslúcido
+    - difuso
+    - rebrillo
+    - vidriera
+    - cortinaje
+    - trazo
+    - lágrima
+    - marco
+    - velo
+    - hilillo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Música de tejado y hojalata
+    subtitle: Percusión metálica en aleros y canales
+    words:
+    - techumbre
+    - hojalata
+    - voladizo
+    - bajante
+    - desagüe
+    - repique
+    - tambor
+    - percusión
+    - soniquete
+    - gotera
+    - gárgola
+    - lámina
+    - redoble
+    - trémolo
+    - traqueteo
+    - buhardilla
+    - cumbrera
+    - chaparrón
+    - estrépito
+    - martilleo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Charcos y espejos urbanos
+    subtitle: Adoquines mojados, neón y pasos apurados
+    words:
+    - charco
+    - baldosa
+    - pavimento
+    - reverbero
+    - salpicar
+    - bulevar
+    - luminaria
+    - alcantarilla
+    - ondulación
+    - marquesina
+    - soportal
+    - chaflán
+    - bordillo
+    - calzada
+    - neón
+    - betún
+    - irisado
+    - quiosco
+    - chapoteo
+    - imbornal
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Bosque empapado
+    subtitle: Hojas cargadas, musgo verde y corteza
+    words:
+    - hojarasca
+    - musgo
+    - helecho
+    - humus
+    - corteza
+    - barrizal
+    - sotobosque
+    - dosel
+    - hongo
+    - espora
+    - boscaje
+    - raíz
+    - brote
+    - empapado
+    - micelio
+    - maraña
+    - lodo
+    - tronco
+    - savia
+    - umbría
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Abrigo, botas y paraguas
+    subtitle: El ritual de salir bajo el agua
+    words:
+    - paraguas
+    - gabardina
+    - impermeable
+    - capucha
+    - galocha
+    - varilla
+    - empuñadura
+    - poncho
+    - chubasquero
+    - bufanda
+    - solapa
+    - bolsillo
+    - paño
+    - encerado
+    - sombrero
+    - abotonar
+    - resguardo
+    - cobijo
+    - suela
+    - dobladillo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Tormenta a lo lejos
+    subtitle: Relámpagos en el horizonte y trueno hondo
+    words:
+    - relámpago
+    - trueno
+    - centella
+    - tronada
+    - rayo
+    - chispazo
+    - tromba
+    - tormenta
+    - lontananza
+    - fragor
+    - diluvio
+    - estampido
+    - turbonada
+    - tempestad
+    - fogonazo
+    - aguacero
+    - sacudida
+    - ramalazo
+    - estallido
+    - descarga
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Llovizna de tarde lenta
+    subtitle: Agua menuda que suspende la tarde
+    words:
+    - llovizna
+    - garúa
+    - orvallo
+    - sirimiri
+    - calabobos
+    - chipichipi
+    - chispeo
+    - aljófar
+    - boira
+    - lánguido
+    - persistente
+    - menuda
+    - serena
+    - mansa
+    - grisalla
+    - otoño
+    - apacible
+    - parsimonia
+    - placidez
+    - morriña
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Ropa húmeda y casa tibia
+    subtitle: Lana secándose cerca del fuego y vapor
+    words:
+    - hogar
+    - estufa
+    - brasero
+    - leña
+    - brasa
+    - templanza
+    - lana
+    - manta
+    - calcetín
+    - pantufla
+    - albornoz
+    - perchero
+    - vapor
+    - infusión
+    - tetera
+    - chisporroteo
+    - abrigo
+    - refugio
+    - canela
+    - sillón
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Al escampar el cielo
+    subtitle: Aire lavado y claros de luz
+    words:
+    - escampar
+    - nitidez
+    - arcoíris
+    - límpido
+    - prístino
+    - esplendor
+    - espejeo
+    - rezumar
+    - brizna
+    - olmeda
+    - airecillo
+    - despeje
+    - dorado
+    - amainar
+    - alivio
+    - frescura
+    - resolana
+    - prisma
+    - cristalino
+    - tersura
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 4
+  title: Caminata en la montaña
+  sensory_brief: Senderos, resina de pino, aire frío de altura, niebla, rocas, paso rítmico y horizontes
+    abiertos.
+  epigraph: 'Subir una montaña es leer el relieve con las plantas de los pies: el bosque cede paso a la
+    piedra, el aire se adelgaza y cada recodo regala una forma nueva del silencio.'
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Vereda y tierra suelta
+    subtitle: Senderos de polvo, grava y raíces firmes
+    words:
+    - sendero
+    - vereda
+    - camino
+    - trocha
+    - revuelta
+    - zigzagueo
+    - zahorra
+    - chinarro
+    - terruño
+    - polvo
+    - impronta
+    - atajo
+    - tramo
+    - lindero
+    - hito
+    - mojón
+    - cuesta
+    - pendiente
+    - rastro
+    - andadura
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Aroma de pinos y resinas
+    subtitle: Agujas secas y bálsamo de coníferas
+    words:
+    - pinar
+    - colofonia
+    - conífera
+    - abeto
+    - cedro
+    - ciprés
+    - piñón
+    - acícula
+    - bálsamo
+    - trementina
+    - alerce
+    - ramaje
+    - copa
+    - pinaza
+    - ocote
+    - enebro
+    - sabina
+    - castaño
+    - fragancia
+    - hayedo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Arroyos y deshielo
+    subtitle: Agua helada que baja cantando entre piedras
+    words:
+    - arroyo
+    - deshielo
+    - torrente
+    - manantial
+    - cascada
+    - salto
+    - poza
+    - caudal
+    - vaguada
+    - pasarela
+    - vado
+    - gélido
+    - glaciar
+    - nevero
+    - vertiente
+    - cauce
+    - gorgoteo
+    - sorbo
+    - regato
+    - garganta
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Piedras, crestas y laderas
+    subtitle: Granito tibio, riscos y memoria geológica
+    words:
+    - ladera
+    - peñasco
+    - risco
+    - granito
+    - pizarra
+    - cuarzo
+    - escarpado
+    - barranco
+    - desfiladero
+    - picacho
+    - arista
+    - morrena
+    - canchal
+    - despeñadero
+    - grieta
+    - losa
+    - piedra
+    - estrato
+    - rocoso
+    - cañón
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Niebla de altura
+    subtitle: Nubes bajas que abrazan los picos
+    words:
+    - niebla
+    - calígine
+    - calina
+    - nube
+    - jirón
+    - algodón
+    - espeso
+    - velado
+    - oculto
+    - fantasmal
+    - espectro
+    - misterio
+    - silente
+    - escarcha
+    - cierzo
+    - viento
+    - raso
+    - níveo
+    - cencellada
+    - montaña
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Mochila, mapa y bastón
+    subtitle: Compañeros analógicos para medir el camino
+    words:
+    - mochila
+    - bastón
+    - brújula
+    - mapa
+    - cantimplora
+    - botas
+    - cordón
+    - navaja
+    - termo
+    - altímetro
+    - silbato
+    - cuaderno
+    - lápiz
+    - anorak
+    - correa
+    - hebilla
+    - morral
+    - polaina
+    - mosquetón
+    - pañuelo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Descanso en el mirador
+    subtitle: Pan, fruta seca y horizonte abierto
+    words:
+    - altozano
+    - collado
+    - panorámica
+    - vastedad
+    - cordillera
+    - sierra
+    - prismáticos
+    - almuerzo
+    - hogaza
+    - queso
+    - nuez
+    - almendra
+    - manzana
+    - dátil
+    - refrigerio
+    - solaz
+    - asombro
+    - contemplar
+    - perspectiva
+    - bocado
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Flora de altura y líquenes
+    subtitle: Pequeña botánica resistente al viento frío
+    words:
+    - saxífraga
+    - brezo
+    - tomillo
+    - espliego
+    - retama
+    - jara
+    - piorno
+    - arándano
+    - zarzamora
+    - escaramujo
+    - genciana
+    - árnica
+    - cantueso
+    - cardo
+    - aulaga
+    - pradera
+    - pasto
+    - tallo
+    - semilla
+    - breña
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Respiración y ritmo del paso
+    subtitle: Pulso acompasado, sudor y cuerpo presente
+    words:
+    - ímpetu
+    - resuello
+    - palpitar
+    - zancada
+    - aplomo
+    - equilibrio
+    - ascenso
+    - esfuerzo
+    - sudor
+    - jadeo
+    - tesón
+    - firmeza
+    - bocanada
+    - oxígeno
+    - empuje
+    - calor
+    - fatiga
+    - repecho
+    - músculo
+    - constancia
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Cumbre y regreso al valle
+    subtitle: Aire delgado arriba, luces encendidas abajo
+    words:
+    - cumbre
+    - cima
+    - vértice
+    - altitud
+    - colina
+    - valle
+    - descenso
+    - regreso
+    - cabaña
+    - albergue
+    - majada
+    - prado
+    - aldea
+    - campana
+    - humareda
+    - cañada
+    - vesperal
+    - bermejo
+    - retorno
+    - hazaña
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 5
+  title: La llegada de la primavera, sus aves y flores
+  sensory_brief: Brotes tiernos, polen, luz oblicua, cantos de aves al amanecer, pétalos y brisa templada.
+  epigraph: Cuando el invierno suelta la tierra, el mundo vuelve a pronunciar sus nombres en verde y trino.
+    Abrir la ventana en marzo es asistir al pequeño milagro de lo que insiste en florecer.
+  accent_color: ''
+  lists:
+  - index: 1
+    title: El despertar de la savia
+    subtitle: Tierra húmeda que empuja nuevos tallos
+    words:
+    - retoño
+    - pujanza
+    - yema
+    - pecíolo
+    - pimpollo
+    - rizoma
+    - germinar
+    - bulbo
+    - esqueje
+    - vaina
+    - renuevo
+    - cotiledón
+    - zarcillo
+    - mantillo
+    - verdor
+    - clorofila
+    - feraz
+    - vástago
+    - reverdecer
+    - lozanía
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Corolas de campo abierto
+    subtitle: Pétalos frágiles al borde del camino
+    words:
+    - amapola
+    - margarita
+    - violeta
+    - pétalo
+    - corola
+    - cáliz
+    - aciano
+    - campanilla
+    - dalia
+    - peonía
+    - lirio
+    - jacinto
+    - tulipán
+    - narciso
+    - azucena
+    - clavel
+    - verbena
+    - malva
+    - prímula
+    - alhelí
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Concierto antes del sol
+    subtitle: Trinos claros estrenando la mañana
+    words:
+    - ruiseñor
+    - trinar
+    - floreo
+    - silbo
+    - alondra
+    - jilguero
+    - mirlo
+    - zorzal
+    - preludio
+    - maitines
+    - albada
+    - cantilena
+    - cantata
+    - calandria
+    - canario
+    - polifonía
+    - parloteo
+    - coro
+    - gorgorito
+    - mañanero
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Plumajes y vuelos breves
+    subtitle: Alas veloces cruzando el aire tibio
+    words:
+    - golondrina
+    - colibrí
+    - petirrojo
+    - plumón
+    - revoloteo
+    - planeo
+    - vencejo
+    - gorrión
+    - cigüeña
+    - abubilla
+    - verderón
+    - pinzón
+    - oropéndola
+    - tórtola
+    - bandada
+    - remonte
+    - viraje
+    - moteado
+    - rasante
+    - migración
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Polvo dorado en el aire
+    subtitle: Zumbido laborioso entre estambres abiertos
+    words:
+    - abeja
+    - polen
+    - bordoneo
+    - estambre
+    - pistilo
+    - colmena
+    - panal
+    - enjambre
+    - mariposa
+    - abejorro
+    - libélula
+    - mariquita
+    - crisálida
+    - antena
+    - cera
+    - miel
+    - libar
+    - polinizar
+    - antera
+    - capullo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Patios de maceta y sombra
+    subtitle: Macetas regadas junto a muros encalados
+    words:
+    - jardín
+    - claustro
+    - maceta
+    - pérgola
+    - enredadera
+    - cenador
+    - glorieta
+    - regadera
+    - tiesto
+    - arriate
+    - parterre
+    - verja
+    - fuente
+    - encalado
+    - geranio
+    - buganvilla
+    - hortensia
+    - hiedra
+    - emparrado
+    - alberca
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Perfumes de hierba y flor
+    subtitle: Esencias tibias que flotan al paso
+    words:
+    - jazmín
+    - azahar
+    - lavanda
+    - mejorana
+    - cedrón
+    - madreselva
+    - perfume
+    - fragante
+    - néctar
+    - esencia
+    - bergamota
+    - menta
+    - albahaca
+    - hierbabuena
+    - magnolia
+    - gardenia
+    - nardo
+    - salvia
+    - melisa
+    - heliotropo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Ventanas abiertas a marzo
+    subtitle: Brisa suave entrando por el visillo
+    words:
+    - ventana
+    - muselina
+    - ventilar
+    - marzo
+    - luminoso
+    - baranda
+    - antepecho
+    - descorrer
+    - céfiro
+    - equinoccio
+    - templado
+    - risueño
+    - mañana
+    - matinal
+    - aura
+    - batiente
+    - pestillo
+    - soleado
+    - primaveral
+    - orear
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Arquitectura del nido
+    subtitle: Ramitas, musgo y espera paciente
+    words:
+    - nido
+    - ramita
+    - hebra
+    - pelusa
+    - cortejo
+    - polluelo
+    - cascarón
+    - empollar
+    - barro
+    - enramada
+    - oquedad
+    - horquilla
+    - paja
+    - huevo
+    - eclosión
+    - amparo
+    - cría
+    - incubación
+    - pareja
+    - entramado
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Praderas y frutos tempranos
+    subtitle: Hierba alta, árboles en flor y huerta
+    words:
+    - dehesa
+    - campiña
+    - almendro
+    - cerezo
+    - ciruelo
+    - fresa
+    - guinda
+    - níspero
+    - trébol
+    - espiga
+    - grama
+    - huerta
+    - vergel
+    - alameda
+    - mimosa
+    - sauce
+    - acacia
+    - manzano
+    - primicia
+    - soto
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 6
+  title: Noche fría y estrellada
+  sensory_brief: Escarcha, bóveda celeste, aliento en el aire, constelaciones, abrigo de lana y silencio
+    invernal.
+  epigraph: Bajo el cielo limpio de invierno el frío afila los contornos del silencio y acerca las estrellas
+    hasta casi rozar los tejados. Basta una manta de lana y un sorbo humeante para contemplar la noche
+    como un mapa antiguo.
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Mapa de la bóveda celeste
+    subtitle: Constelaciones nítidas sobre el azul hondo
+    words:
+    - estrella
+    - bóveda
+    - galaxia
+    - Orión
+    - Sirio
+    - Pléyades
+    - Casiopea
+    - Andrómeda
+    - Aldebarán
+    - firmamento
+    - cenit
+    - nebulosa
+    - eclíptica
+    - astro
+    - zodíaco
+    - Perseo
+    - Pegaso
+    - polar
+    - Antares
+    - cosmos
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Filo de escarcha y cierzo
+    subtitle: Cristales mínimos mordiendo la intemperie
+    words:
+    - cellisca
+    - helada
+    - hielo
+    - nevisca
+    - helor
+    - intemperie
+    - carámbano
+    - témpano
+    - escalofrío
+    - tiritar
+    - rigor
+    - relente
+    - ventisca
+    - glacial
+    - entumecido
+    - arrecido
+    - aterido
+    - aguanieve
+    - bóreas
+    - aquilón
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Lana gruesa y doble vuelta
+    subtitle: Tejidos densos que guardan el calor
+    words:
+    - gabán
+    - toquilla
+    - guante
+    - frazada
+    - vicuña
+    - gorro
+    - merino
+    - franela
+    - pelliza
+    - chal
+    - cachemira
+    - vellón
+    - edredón
+    - sobretodo
+    - alpaca
+    - manopla
+    - capa
+    - fieltro
+    - rebozo
+    - arropar
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Plata lunar y sombras azules
+    subtitle: Claridad fría derramada sobre los tejados
+    words:
+    - luna
+    - argentado
+    - negrura
+    - lobreguez
+    - plenilunio
+    - creciente
+    - menguante
+    - halo
+    - lívido
+    - cerúleo
+    - ultramar
+    - azur
+    - alabastro
+    - veladura
+    - contorno
+    - eclipse
+    - chapitel
+    - ceniciento
+    - palidez
+    - claror
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Brasas y leña encendida
+    subtitle: Leña ardiente, chispas y olor a humo
+    words:
+    - fogata
+    - fogón
+    - caldero
+    - sarmiento
+    - chispa
+    - ascua
+    - ceniza
+    - rescoldo
+    - morillo
+    - lumbre
+    - llama
+    - crepitar
+    - hollín
+    - yesca
+    - atizador
+    - tizón
+    - fuelle
+    - hoguera
+    - pavesa
+    - castaña
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Ojo de vidrio hacia el cielo
+    subtitle: Lentes frías enfocando mundos lejanos
+    words:
+    - telescopio
+    - acimut
+    - lente
+    - ocular
+    - trípode
+    - observatorio
+    - azotea
+    - enfoque
+    - cuadrante
+    - planisferio
+    - catalejo
+    - cúpula
+    - latitud
+    - norte
+    - paralaje
+    - órbita
+    - astrolabio
+    - sextante
+    - estelar
+    - prismático
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Quietud de campo dormido
+    subtitle: Caminos desiertos bajo el cielo inmóvil
+    words:
+    - mutismo
+    - sopor
+    - reposado
+    - plácido
+    - inmóvil
+    - caserío
+    - granero
+    - farol
+    - páramo
+    - llanura
+    - olivar
+    - ejido
+    - barda
+    - ermita
+    - barbecho
+    - soledad
+    - desierto
+    - rastrojo
+    - velada
+    - ensueño
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Vaho y tazas entre las manos
+    subtitle: Aliento blanco y sorbos que reconfortan
+    words:
+    - entibiar
+    - voluta
+    - hirviente
+    - samovar
+    - taza
+    - tazón
+    - manzanilla
+    - regaliz
+    - cacao
+    - caldo
+    - tisana
+    - jengibre
+    - ponche
+    - hervidor
+    - cuenco
+    - hervor
+    - humeante
+    - clavo
+    - anís
+    - calidez
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Cometas y destellos fugaces
+    subtitle: Trazos fugaces rasgando la oscuridad
+    words:
+    - cometa
+    - meteoro
+    - bólido
+    - fugaz
+    - coruscante
+    - aerolito
+    - rutilante
+    - titilar
+    - parpadeo
+    - cauda
+    - lucero
+    - perseida
+    - radiante
+    - cintilar
+    - iridiscente
+    - perihelio
+    - fúlgido
+    - éter
+    - prodigio
+    - deseo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: El frío azul de la madrugada
+    subtitle: Últimas estrellas antes del primer rubor
+    words:
+    - primerizo
+    - trasnochar
+    - ojera
+    - alborear
+    - matutino
+    - añil
+    - zafiro
+    - pálido
+    - nítido
+    - oriente
+    - víspera
+    - celeste
+    - vítreo
+    - velador
+    - párpado
+    - frontera
+    - cendal
+    - somnolencia
+    - pestaña
+    - antesala
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 7
+  title: Café de música y lectura
+  sensory_brief: Vinilos o jazz suave, aroma de grano tostado, mesas de madera, páginas pasadas despacio
+    y lámparas cálidas.
+  epigraph: 'Hay cafés que son una cámara de resonancia: el vapor del grano molido afina el sosiego y
+    cada acorde sostiene una página abierta.'
+  accent_color: ''
+  lists:
+  - index: 1
+    title: El tueste y la barra
+    subtitle: vapor oscuro, molienda lenta y aroma
+    words:
+    - café
+    - tueste
+    - grano
+    - molienda
+    - arábica
+    - émbolo
+    - caldera
+    - filtro
+    - prensa
+    - extracción
+    - amargor
+    - crema
+    - molinillo
+    - expreso
+    - barista
+    - origen
+    - cosecha
+    - torrefacto
+    - embudo
+    - ebullición
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Loza, espuma y sorbo
+    subtitle: porcelana tibia entre las palmas
+    words:
+    - jícara
+    - loza
+    - porcelana
+    - emulsión
+    - degustar
+    - cucharita
+    - platillo
+    - azúcar
+    - terrón
+    - leche
+    - sedoso
+    - cerámica
+    - borde
+    - esmalte
+    - regusto
+    - terciopelo
+    - jarrita
+    - trago
+    - satinado
+    - vidriado
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Surcos de vinilo
+    subtitle: la aguja despierta un disco añejo
+    words:
+    - vinilo
+    - aguja
+    - ranura
+    - tocadiscos
+    - acetato
+    - carátula
+    - funda
+    - estéreo
+    - altavoz
+    - cápsula
+    - analógico
+    - añejo
+    - acústica
+    - álbum
+    - melómano
+    - bobina
+    - frecuencia
+    - tornamesa
+    - gramófono
+    - casete
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Acordes de jazz suave
+    subtitle: metales tenues, contrabajo y compás
+    words:
+    - jazz
+    - saxofón
+    - contrabajo
+    - vibráfono
+    - batería
+    - escobilla
+    - trompeta
+    - quinteto
+    - bemol
+    - fraseo
+    - síncopa
+    - balada
+    - contrapunto
+    - armonía
+    - sordina
+    - cuarteto
+    - timbre
+    - vibrato
+    - tecla
+    - clarinete
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Mesas de madera y luz
+    subtitle: lámparas bajas en rincones quietos
+    words:
+    - parqué
+    - rincón
+    - lámpara
+    - pantalla
+    - bombilla
+    - filamento
+    - diván
+    - butaca
+    - banqueta
+    - taburete
+    - barniz
+    - veta
+    - mármol
+    - ámbar
+    - acogedor
+    - quinqué
+    - moldura
+    - espejo
+    - biombo
+    - tulipa
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: El placer de leer aquí
+    subtitle: ojos atentos y páginas que pasan
+    words:
+    - lectura
+    - lector
+    - novela
+    - cuento
+    - poema
+    - ensayo
+    - párrafo
+    - frase
+    - trama
+    - relato
+    - capítulo
+    - epifanía
+    - atención
+    - absorto
+    - embeleso
+    - escena
+    - fruición
+    - inmersión
+    - deleite
+    - devoción
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Cuaderno y pluma fuente
+    subtitle: tinta húmeda sobre papel rayado
+    words:
+    - bitácora
+    - libreta
+    - pluma
+    - plumín
+    - tinta
+    - tintero
+    - garabato
+    - caligrafía
+    - borrador
+    - apunte
+    - diario
+    - boceto
+    - cálamo
+    - grafito
+    - renglón
+    - esbozo
+    - goma
+    - sacapuntas
+    - estilográfica
+    - escritura
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Horno tibio y vitrina
+    subtitle: hojaldre crujiente, especias y miel
+    words:
+    - vitrina
+    - hojaldre
+    - buñuelo
+    - bizcocho
+    - galleta
+    - magdalena
+    - tarta
+    - miga
+    - cruasán
+    - glaseado
+    - vainilla
+    - cardamomo
+    - pistacho
+    - praliné
+    - merengue
+    - avellana
+    - mantequilla
+    - mermelada
+    - crujiente
+    - repostería
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Murmullos de sobremesa
+    subtitle: charlas quedas, risas y complicidad
+    words:
+    - cuchicheo
+    - charla
+    - tertulia
+    - diálogo
+    - confidencia
+    - bisbiseo
+    - sonrisa
+    - mirada
+    - gesto
+    - compañía
+    - amistad
+    - encuentro
+    - contertulio
+    - parroquiano
+    - plática
+    - anfitrión
+    - camarero
+    - saludo
+    - cordialidad
+    - palique
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Tarde lenta junto al cristal
+    subtitle: la calle pasa tras el ventanal
+    words:
+    - montante
+    - esquinazo
+    - vitral
+    - cobertizo
+    - rotonda
+    - transeúnte
+    - escaparate
+    - oblicuo
+    - translúcido
+    - tarde
+    - lentitud
+    - tardanza
+    - minutero
+    - calmoso
+    - divagar
+    - demora
+    - ocio
+    - viandante
+    - vespertino
+    - pereza
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+- index: 8
+  title: Ordenando el librero
+  sensory_brief: Lomos gastados, polvo dorado a contraluz, dedicatorias olvidadas, papel viejo, encuadernación
+    y memoria.
+  epigraph: 'Ordenar un librero es recorrer la propia biografía con las yemas de los dedos: cada lomo
+    desplazado devuelve un olor, una fecha y una voz.'
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Anatomía del libro
+    subtitle: lomos, pliegos, guardas y costuras
+    words:
+    - lomo
+    - tapa
+    - cubierta
+    - portadilla
+    - guarda
+    - pliego
+    - cuadernillo
+    - costura
+    - nervio
+    - cabezada
+    - tafilete
+    - cartoné
+    - rústica
+    - pergamino
+    - tejuelo
+    - charnela
+    - tela
+    - cuero
+    - frontispicio
+    - faja
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Papel viejo y polvo
+    subtitle: olor antiguo y motas a contraluz
+    words:
+    - papel
+    - hilacha
+    - mota
+    - lignina
+    - pátina
+    - amarillo
+    - sepia
+    - quebradizo
+    - moho
+    - carcoma
+    - doblez
+    - fragilidad
+    - fibra
+    - celulosa
+    - vetusto
+    - heno
+    - antigüedad
+    - desgaste
+    - ajado
+    - arruga
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Hallazgos entre páginas
+    subtitle: pequeños tesoros olvidados al azar
+    words:
+    - marcapáginas
+    - señalador
+    - postal
+    - boleto
+    - billete
+    - recibo
+    - carta
+    - sobre
+    - fotografía
+    - recorte
+    - estampilla
+    - cinta
+    - listón
+    - tarjeta
+    - amuleto
+    - nota
+    - esquela
+    - telegrama
+    - estampa
+    - vestigio
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Tipografía y página
+    subtitle: márgenes amplios, tipos y sangría
+    words:
+    - tipografía
+    - ligadura
+    - letra
+    - glifo
+    - cursiva
+    - redonda
+    - negrita
+    - versalita
+    - sangría
+    - margen
+    - columna
+    - colofón
+    - portada
+    - viñeta
+    - imprenta
+    - interlineado
+    - cabecera
+    - página
+    - capitular
+    - linotipia
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Estantes por afinidad
+    subtitle: géneros que dialogan entre sí
+    words:
+    - poesía
+    - narrativa
+    - teatro
+    - crónica
+    - biografía
+    - memoria
+    - filosofía
+    - historia
+    - atlas
+    - diccionario
+    - antología
+    - compendio
+    - tratado
+    - aforismo
+    - glosario
+    - epistolario
+    - fábula
+    - crítica
+    - monografía
+    - enciclopedia
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Márgenes y subrayados
+    subtitle: huellas de lápiz en lecturas pasadas
+    words:
+    - subrayado
+    - marginalia
+    - glosa
+    - escolio
+    - apostilla
+    - acotación
+    - asterisco
+    - llave
+    - corchete
+    - paréntesis
+    - flecha
+    - tachadura
+    - enmienda
+    - palimpsesto
+    - relectura
+    - signo
+    - marca
+    - reseña
+    - anotación
+    - hallazgo
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: De bolsillo a infolio
+    subtitle: formatos, pesos y ediciones queridas
+    words:
+    - breviario
+    - tomo
+    - volumen
+    - ejemplar
+    - edición
+    - facsímil
+    - incunable
+    - infolio
+    - cuarto
+    - octavo
+    - manual
+    - opúsculo
+    - códice
+    - colección
+    - tirada
+    - folleto
+    - trilogía
+    - saga
+    - serie
+    - reimpresión
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Dedicatorias y préstamos
+    subtitle: libros que viajaron de mano en mano
+    words:
+    - dedicatoria
+    - firma
+    - rúbrica
+    - fecha
+    - sello
+    - inscripción
+    - préstamo
+    - devolución
+    - regalo
+    - obsequio
+    - herencia
+    - legado
+    - dueño
+    - recuerdo
+    - autógrafo
+    - gratitud
+    - afecto
+    - librería
+    - trueque
+    - almoneda
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Mueble, madera y bronce
+    subtitle: repisas firmes que sostienen mundos
+    words:
+    - librero
+    - estantería
+    - anaquel
+    - repisa
+    - balda
+    - roble
+    - nogal
+    - palisandro
+    - caoba
+    - pino
+    - sujetalibros
+    - escalera
+    - plumero
+    - gamuza
+    - bronce
+    - banquito
+    - latón
+    - frontón
+    - ménsula
+    - travesaño
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: El ritual del orden
+    subtitle: devolver cada lomo a su morada
+    words:
+    - orden
+    - catálogo
+    - índice
+    - criterio
+    - sistema
+    - alfabeto
+    - secuencia
+    - simetría
+    - pulcritud
+    - hilera
+    - rimero
+    - espacio
+    - hueco
+    - acomodo
+    - morada
+    - fila
+    - torre
+    - esmero
+    - búsqueda
+    - paciencia
+    status: aprobada
+    reviewer_note: ''
+    seed: null
+created_at: '2026-12-23T22:36:00+00:00'
+updated_at: '2026-12-24T05:03:38+00:00'

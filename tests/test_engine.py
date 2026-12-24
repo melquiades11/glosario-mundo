@@ -1,0 +1,188 @@
+"""Pruebas del motor editorial 15x15 en español, exportador Affinity y API web."""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from sopa_editorial.exporter import export_issue_package
+from sopa_editorial.models import ListApprovalStatus, create_empty_issue
+from sopa_editorial.prepress import check_image_prepress, inspect_pdf_prepress
+from sopa_editorial.solver import generate_issue_puzzles, generate_puzzle
+from sopa_editorial.spanish import is_valid_grid_word, normalize_for_grid
+from sopa_editorial.storage import IssueStore
+from sopa_editorial.validator import validate_issue
+from sopa_editorial.web import app
+
+SAMPLE_WORDS_20 = [
+    "otoño",
+    "mañana",
+    "cerámica",
+    "espuma",
+    "tostado",
+    "molienda",
+    "vapor",
+    "taza",
+    "aroma",
+    "cucharilla",
+    "amargor",
+    "canela",
+    "bruma",
+    "ventana",
+    "silencio",
+    "madera",
+    "cuaderno",
+    "grafito",
+    "cabaña",
+    "penumbra",
+]
+
+
+def test_spanish_normalization_keeps_enie_and_strips_accents() -> None:
+    assert normalize_for_grid("árbol") == "ARBOL"
+    assert normalize_for_grid("otoño") == "OTOÑO"
+    assert normalize_for_grid("pingüino") == "PINGUINO"
+    assert normalize_for_grid("mañana") == "MAÑANA"
+    assert is_valid_grid_word("OTOÑO")
+    assert not is_valid_grid_word("CAFE CON LECHE")
+    assert not is_valid_grid_word("SUPEREXTRALARGOX")
+
+
+def test_solver_places_15_from_20_and_is_reproducible() -> None:
+    issue = create_empty_issue("test-001", 1, "Prueba")
+    theme = issue.themes[0]
+    wl = theme.lists[0]
+    wl.words = list(SAMPLE_WORDS_20)
+
+    p1 = generate_puzzle(wl, theme, global_index=1, grid_size=15, words_per_puzzle=15, base_seed=42)
+    p2 = generate_puzzle(wl, theme, global_index=1, grid_size=15, words_per_puzzle=15, base_seed=42)
+
+    assert len(p1.grid) == 15
+    assert all(len(row) == 15 for row in p1.grid)
+    assert len(p1.placements) == 15
+    assert len(p1.reserve_words) == 5
+    assert p1.grid == p2.grid
+    # Comprobar que cada palabra colocada coincide letra por letra con la rejilla
+    for placement in p1.placements:
+        extracted = "".join(
+            p1.grid[placement.row + placement.dr * i][placement.col + placement.dc * i]
+            for i in range(len(placement.grid_word))
+        )
+        assert extracted == placement.grid_word
+
+
+def test_solver_handles_substring_conflicts_using_reserve() -> None:
+    issue = create_empty_issue("test-sub", 1, "Subcadenas")
+    theme = issue.themes[0]
+    wl = theme.lists[0]
+    wl.words = ["mar", "marea"] + SAMPLE_WORDS_20[:18]
+
+    puzzle = generate_puzzle(wl, theme, global_index=1, grid_size=15, words_per_puzzle=15, base_seed=99)
+    placed_gw = {p.grid_word for p in puzzle.placements}
+    assert not ("MAR" in placed_gw and "MAREA" in placed_gw)
+    assert len(puzzle.placements) == 15
+
+
+def test_full_80_puzzle_generation_and_affinity_export(tmp_path: Path) -> None:
+    issue = create_empty_issue("num-099-full", 99, "Edición Completa de Prueba")
+    for theme in issue.themes:
+        theme.epigraph = f"Epígrafe sensorial de {theme.title}."
+        for wl in theme.lists:
+            wl.words = list(SAMPLE_WORDS_20)
+            wl.status = ListApprovalStatus.APROBADA
+
+    report = validate_issue(issue)
+    assert report["errors_count"] == 0
+    assert report["approved_lists"] == 80
+
+    bundle = generate_issue_puzzles(issue, only_approved=True)
+    assert len(bundle.puzzles) == 80
+
+    out_dir = tmp_path / "output"
+    summary = export_issue_package(issue, bundle, out_dir)
+    assert summary["puzzles_exported"] == 80
+    assert summary["sections_exported"] == 8
+    assert Path(summary["pdf_path"]).exists()
+    assert Path(summary["pdf_path"]).stat().st_size > 10_000
+    assert (out_dir / "svg" / "covers" / "cover-main.svg").exists()
+    assert (out_dir / "svg" / "covers" / "section-08.svg").exists()
+    assert (out_dir / "svg" / "covers" / "cover-solutions.svg").exists()
+    assert (out_dir / "svg" / "notes" / "dotted-page.svg").exists()
+    assert (out_dir / "svg" / "grids" / "grid-80.svg").exists()
+    assert (out_dir / "svg" / "solutions" / "solution-80.svg").exists()
+    assert (out_dir / "pdf-cmyk" / "grids" / "grid-80.pdf").exists()
+    assert (out_dir / "pdf-cmyk" / "covers" / "cover-main.pdf").exists()
+    assert (out_dir / "pdf-cmyk" / "notes" / "dotted-page.pdf").exists()
+
+    # Verificar preprensa estricta en el PDF maestro A5: DeviceCMYK, sin RGB, sin ICC, con TrimBox y BleedBox
+    prepress = inspect_pdf_prepress(Path(summary["pdf_path"]))
+    assert prepress["ok"] is True
+    assert prepress["has_device_cmyk"] is True
+    assert prepress["has_rgb_operators"] is False
+    assert prepress["has_icc_profile"] is False
+    assert prepress["has_trimbox"] is True
+    assert prepress["has_bleedbox"] is True
+
+    # Verificar CSV de Data Merge para Affinity Publisher (UTF-8 con BOM + 80 filas + rutas CMYK)
+    csv_path = Path(summary["affinity_csv"])
+    with csv_path.open("r", encoding="utf-8-sig") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 80
+    assert rows[0]["puzzle_number"] == "01"
+    assert rows[79]["puzzle_number"] == "80"
+    assert rows[0]["grid_pdf_cmyk_path"].endswith("grid-01.pdf")
+
+
+def test_prepress_image_audit(tmp_path: Path) -> None:
+    good_img = tmp_path / "cover-cmyk-300.tif"
+    Image.new("CMYK", (100, 100), (0, 0, 0, 0)).save(good_img, dpi=(300, 300))
+    rep_good = check_image_prepress(good_img)
+    assert rep_good["ok"] is True
+
+    bad_img = tmp_path / "cover-rgb-72.png"
+    Image.new("RGB", (100, 100), (255, 255, 255)).save(bad_img, dpi=(72, 72))
+    rep_bad = check_image_prepress(bad_img)
+    assert rep_bad["ok"] is False
+    codes = {i["code"] for i in rep_bad["issues"]}
+    assert "not_cmyk" in codes
+    assert "low_dpi" in codes
+
+
+def test_web_api_catalog_and_crud(tmp_path: Path, monkeypatch) -> None:
+    from sopa_editorial import web
+
+    test_store = IssueStore(tmp_path)
+    monkeypatch.setattr(web, "store", test_store)
+    client = TestClient(app)
+
+    r = client.post(
+        "/api/issues",
+        json={
+            "number": 1,
+            "title": "Glosario de prueba",
+            "themes": ["Café", "Lluvia"],
+        },
+    )
+    assert r.status_code == 200
+    issue_id = r.json()["id"]
+
+    r_list = client.get("/api/issues")
+    assert r_list.status_code == 200
+    assert len(r_list.json()) == 1
+
+    r_patch = client.patch(
+        f"/api/issues/{issue_id}",
+        json={
+            "status": "en_formacion",
+            "links": {
+                "amazon": "https://amazon.com/dp/B000000000",
+                "tiktok_shop": "https://shop.tiktok.com/view/product/123",
+            },
+        },
+    )
+    assert r_patch.status_code == 200
+    assert r_patch.json()["status"] == "en_formacion"
+    assert r_patch.json()["links"]["amazon"] == "https://amazon.com/dp/B000000000"

@@ -1,0 +1,874 @@
+const state = {
+  issues: [],
+  filterStatus: "all",
+  currentIssueId: null,
+  issueData: null, // { issue, validation, puzzles_count, generated_at, output_dir, pdf_ready }
+  activeTab: "meta",
+  selectedTheme: 1,
+  selectedList: 1,
+  expandedTheme: 1,
+  sidebarOnlyPending: false,
+  editingThemes: new Set(),
+  promptContext: null, // { type: 'large' | 'small', themeIndex }
+  viewerAsset: "cover-main",
+};
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+    ...opts,
+  });
+  if (!res.ok) {
+    let detail = `Error ${res.status}`;
+    try {
+      const data = await res.json();
+      detail = data.detail || detail;
+    } catch {}
+    throw new Error(detail);
+  }
+  const ct = res.headers.get("content-type") || "";
+  if (ct.includes("application/json")) return res.json();
+  return res.text();
+}
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function statusLabel(s) {
+  const map = {
+    borrador: "Borrador",
+    curacion: "Curación",
+    visto_bueno: "Visto bueno",
+    en_formacion: "En formación",
+    publicado: "Publicado",
+    archivado: "Archivado",
+    pendiente: "Pendiente",
+    revision: "Revisión",
+    aprobada: "Aprobada",
+  };
+  return map[s] || s;
+}
+
+function normalizeGridWord(w) {
+  return w
+    .trim()
+    .replaceAll(/[áàäâÁÀÄÂ]/g, "A")
+    .replaceAll(/[éèëêÉÈËÊ]/g, "E")
+    .replaceAll(/[íìïîÍÌÏÎ]/g, "I")
+    .replaceAll(/[óòöôÓÒÖÔ]/g, "O")
+    .replaceAll(/[úùüûÚÙÜÛ]/g, "U")
+    .toUpperCase();
+}
+
+/* ==================== CATÁLOGO ==================== */
+
+async function loadCatalog() {
+  state.issues = await api("/api/issues");
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const grid = $("#issues-grid");
+  const filtered =
+    state.filterStatus === "all"
+      ? state.issues
+      : state.issues.filter((i) => i.status === state.filterStatus);
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="card"><p class="muted">No hay números en esta vista. Crea el primero con <strong>+ Nuevo número</strong>.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((it) => {
+      const pct = it.total_lists ? Math.round((it.approved_lists / it.total_lists) * 100) : 0;
+      const links = [];
+      if (it.links?.amazon)
+        links.push(`<a class="link-chip" href="${escapeHtml(it.links.amazon)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Amazon ↗</a>`);
+      if (it.links?.tiktok_shop)
+        links.push(`<a class="link-chip" href="${escapeHtml(it.links.tiktok_shop)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">TikTok Shop ↗</a>`);
+      if (it.links?.website)
+        links.push(`<a class="link-chip" href="${escapeHtml(it.links.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Web ↗</a>`);
+      if (it.links?.other)
+        links.push(`<a class="link-chip" href="${escapeHtml(it.links.other)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Enlace ↗</a>`);
+
+      const metaBits = [it.edition_date, it.price, it.isbn ? `ISBN ${it.isbn}` : ""]
+        .filter(Boolean)
+        .join(" · ");
+
+      return `
+        <article class="card issue-card" data-open-issue="${escapeHtml(it.id)}">
+          <div class="issue-card-top">
+            <div>
+              <div class="issue-num">Número ${String(it.number).padStart(2, "0")}</div>
+              <div class="issue-title">${escapeHtml(it.title)}</div>
+              <p class="muted">${escapeHtml(it.subtitle || "")}</p>
+            </div>
+            <span class="status-badge status-${escapeHtml(it.status)}">${statusLabel(it.status)}</span>
+          </div>
+          ${metaBits ? `<div class="hint" style="margin:0">${escapeHtml(metaBits)}</div>` : ""}
+          <div>
+            <div class="actions-between" style="font-size:12px">
+              <span>Visto bueno: <strong>${it.approved_lists}/${it.total_lists}</strong></span>
+              <span class="muted">${it.pdf_ready ? "PDF A5 listo" : it.puzzles_generated ? "Sopas generadas" : `${it.curated_lists} curadas`}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+          ${links.length ? `<div class="links-row">${links.join("")}</div>` : ""}
+        </article>
+      `;
+    })
+    .join("");
+
+  $$("[data-open-issue]").forEach((card) => {
+    card.addEventListener("click", () => openIssue(card.dataset.openIssue));
+  });
+}
+
+function showCatalogView() {
+  state.currentIssueId = null;
+  $("#view-catalog").classList.remove("hidden");
+  $("#view-issue").classList.add("hidden");
+  $("#btn-back-catalog").classList.add("hidden");
+  $("#issue-tabs").classList.add("hidden");
+  $("#header-title").textContent = "Repositorio Editorial";
+  $("#header-subtitle").textContent = "A5 · 15×15 · Affinity Publisher";
+  loadCatalog();
+}
+
+/* ==================== ESTUDIO DEL NÚMERO ==================== */
+
+async function openIssue(issueId, keepTab = false) {
+  state.currentIssueId = issueId;
+  state.issueData = await api(`/api/issues/${issueId}`);
+  const issue = state.issueData.issue;
+
+  $("#view-catalog").classList.add("hidden");
+  $("#view-issue").classList.remove("hidden");
+  $("#btn-back-catalog").classList.remove("hidden");
+  $("#issue-tabs").classList.remove("hidden");
+  $("#header-title").textContent = `Nº ${String(issue.number).padStart(2, "0")} — ${issue.title}`;
+  $("#header-subtitle").textContent = statusLabel(issue.status);
+
+  renderMetaForm();
+  renderThemesTab();
+  renderListsTab();
+  renderExportTab();
+  if (!keepTab) switchTab("meta");
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  $$("#issue-tabs .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  ["meta", "themes", "lists", "export"].forEach((t) => {
+    $(`#tab-${t}`).classList.toggle("hidden", t !== tab);
+  });
+  if (tab === "export") loadSvgAsset(state.viewerAsset);
+}
+
+/* ---------- Ficha y ventas ---------- */
+function renderMetaForm() {
+  const i = state.issueData.issue;
+  $("#meta-number").value = i.number;
+  $("#meta-status").value = i.status;
+  $("#meta-title").value = i.title || "";
+  $("#meta-subtitle").value = i.subtitle || "";
+  $("#meta-tagline").value = i.tagline || "";
+  $("#meta-date").value = i.edition_date || "";
+  $("#meta-price").value = i.price || "";
+  $("#meta-isbn").value = i.isbn || "";
+  $("#meta-sku").value = i.sku || "";
+  $("#meta-notes").value = i.notes || "";
+  $("#meta-link-amazon").value = i.links?.amazon || "";
+  $("#meta-link-tiktok").value = i.links?.tiktok_shop || "";
+  $("#meta-link-website").value = i.links?.website || "";
+  $("#meta-link-other").value = i.links?.other || "";
+  $("#meta-bleed").value = i.specs?.bleed_mm ?? 3.0;
+  $("#meta-safety").value = i.specs?.safety_margin_mm ?? 5.0;
+  $("#meta-cropmarks").checked = i.specs?.include_crop_marks ?? true;
+  $("#meta-overprint").checked = i.specs?.overprint_black_text ?? false;
+  $("#meta-dotted").value = i.specs?.dotted_pages_count ?? 8;
+  $("#meta-seed").value = i.specs?.seed ?? 1001;
+  $("#meta-diagonals").checked = i.specs?.allow_diagonals ?? true;
+  $("#meta-backwards").checked = i.specs?.allow_backwards ?? true;
+}
+
+async function saveMetaForm() {
+  const i = state.issueData.issue;
+  const payload = {
+    number: Number($("#meta-number").value) || i.number,
+    status: $("#meta-status").value,
+    title: $("#meta-title").value.trim(),
+    subtitle: $("#meta-subtitle").value.trim(),
+    tagline: $("#meta-tagline").value.trim(),
+    edition_date: $("#meta-date").value.trim(),
+    price: $("#meta-price").value.trim(),
+    isbn: $("#meta-isbn").value.trim(),
+    sku: $("#meta-sku").value.trim(),
+    notes: $("#meta-notes").value,
+    links: {
+      amazon: $("#meta-link-amazon").value.trim(),
+      tiktok_shop: $("#meta-link-tiktok").value.trim(),
+      website: $("#meta-link-website").value.trim(),
+      other: $("#meta-link-other").value.trim(),
+    },
+    specs: {
+      ...i.specs,
+      bleed_mm: Number($("#meta-bleed").value) || 3.0,
+      safety_margin_mm: Number($("#meta-safety").value) || 5.0,
+      include_crop_marks: $("#meta-cropmarks").checked,
+      overprint_black_text: $("#meta-overprint").checked,
+      dotted_pages_count: Number($("#meta-dotted").value) || 0,
+      seed: Number($("#meta-seed").value) || 1001,
+      allow_diagonals: $("#meta-diagonals").checked,
+      allow_backwards: $("#meta-backwards").checked,
+    },
+  };
+  await api(`/api/issues/${state.currentIssueId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+  toast("Ficha del número guardada");
+  await openIssue(state.currentIssueId, true);
+}
+
+/* ---------- 1. Temas ---------- */
+function renderThemesTab() {
+  const issue = state.issueData.issue;
+  const container = $("#themes-list");
+  container.innerHTML = issue.themes
+    .map((t) => {
+      const approved = t.lists.filter((l) => l.status === "aprobada").length;
+      const curated = t.lists.filter((l) => l.words.length >= issue.specs.words_per_puzzle).length;
+      const isEditing = state.editingThemes.has(t.index);
+
+      if (isEditing) {
+        return `
+          <article class="card theme-card" data-theme-card="${t.index}">
+            <div class="theme-card-head">
+              <span class="theme-badge">Tema ${String(t.index).padStart(2, "0")} · Editando</span>
+              <button class="btn-subtle btn-sm" data-cancel-edit-theme="${t.index}">Cancelar</button>
+            </div>
+            <div>
+              <label>Título del tema
+                <input type="text" data-theme-field="title" value="${escapeHtml(t.title)}" />
+              </label>
+              <label>Intención sensorial (referencia «Glosario del mundo»)
+                <textarea rows="3" data-theme-field="sensory_brief" placeholder="Sonidos, olores, texturas y gestos cotidianos...">${escapeHtml(t.sensory_brief)}</textarea>
+              </label>
+              <label>Epígrafe literario para la portada de sección
+                <textarea rows="4" data-theme-field="epigraph" placeholder="Breve frase ensayística o poética...">${escapeHtml(t.epigraph)}</textarea>
+              </label>
+            </div>
+            <div class="theme-card-footer">
+              <span class="muted" style="font-size:12px">${approved}/10 aprobadas</span>
+              <div class="btn-group">
+                <button class="btn-subtle btn-sm" data-cancel-edit-theme="${t.index}">Cancelar</button>
+                <button class="btn-primary btn-sm" data-save-theme="${t.index}">Guardar cambios</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article class="card theme-card" data-theme-card="${t.index}">
+          <div class="stack" style="gap:10px">
+            <div class="theme-card-head">
+              <span class="theme-badge">Tema ${String(t.index).padStart(2, "0")} · ${approved}/10 aprobadas (${curated} listas)</span>
+              <button class="btn-subtle btn-sm" data-edit-theme="${t.index}">Editar</button>
+            </div>
+            <h3 class="theme-read-title">${escapeHtml(t.title)}</h3>
+            <div class="theme-field-block">
+              <span class="theme-field-label">Intención sensorial</span>
+              <p class="theme-read-brief">${escapeHtml(t.sensory_brief || "Sin descripción sensorial todavía.")}</p>
+            </div>
+            <div class="theme-field-block">
+              <span class="theme-field-label">Epígrafe literario (portada de sección)</span>
+              <blockquote class="theme-read-epigraph">${escapeHtml(t.epigraph || "Sin epígrafe asignado todavía.")}</blockquote>
+            </div>
+          </div>
+          <div class="theme-card-footer">
+            <div class="btn-group">
+              <button class="btn-subtle btn-sm" data-run-agy="${t.index}">Curar con agy CLI</button>
+              <button class="btn-subtle btn-sm" data-open-large-prompt="${t.index}">Prompt / JSON</button>
+            </div>
+            <button class="btn-subtle btn-sm" data-goto-theme-lists="${t.index}">Ver listas →</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  $$("[data-edit-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.editingThemes.add(Number(btn.dataset.editTheme));
+      renderThemesTab();
+    });
+  });
+
+  $$("[data-cancel-edit-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.editingThemes.delete(Number(btn.dataset.cancelEditTheme));
+      renderThemesTab();
+    });
+  });
+
+  $$("[data-goto-theme-lists]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedTheme = Number(btn.dataset.gotoThemeLists);
+      state.expandedTheme = state.selectedTheme;
+      state.selectedList = 1;
+      $("#list-live-preview").classList.add("hidden");
+      switchTab("lists");
+      renderListsTab();
+    });
+  });
+
+  $$("[data-save-theme]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.dataset.saveTheme);
+      const card = $(`[data-theme-card="${idx}"]`);
+      const body = {
+        title: card.querySelector('[data-theme-field="title"]').value.trim(),
+        sensory_brief: card.querySelector('[data-theme-field="sensory_brief"]').value.trim(),
+        epigraph: card.querySelector('[data-theme-field="epigraph"]').value.trim(),
+      };
+      await api(`/api/issues/${state.currentIssueId}/themes/${idx}`, {
+        method: "PATCH",
+        body: JSON.stringify(body),
+      });
+      state.editingThemes.delete(idx);
+      toast(`Tema ${String(idx).padStart(2, "0")} guardado`);
+      await openIssue(state.currentIssueId, true);
+    });
+  });
+
+  $$("[data-open-large-prompt]").forEach((btn) => {
+    btn.addEventListener("click", () => openLargePromptModal(Number(btn.dataset.openLargePrompt)));
+  });
+
+  $$("[data-run-agy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.dataset.runAgy);
+      btn.disabled = true;
+      btn.textContent = "Curando con agy...";
+      try {
+        const r = await api(`/api/issues/${state.currentIssueId}/run/large-agy/${idx}`, {
+          method: "POST",
+        });
+        toast(`Tema ${String(idx).padStart(2, "0")}: ${r.updated_lists} listas curadas vía agy CLI`);
+        await openIssue(state.currentIssueId, true);
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Curar con agy CLI";
+      }
+    });
+  });
+}
+
+/* ---------- 2. Listas y visto bueno ---------- */
+function renderListsTab() {
+  const { issue, validation } = state.issueData;
+  const pct = validation.total_lists
+    ? Math.round((validation.approved_lists / validation.total_lists) * 100)
+    : 0;
+  $("#approval-summary").textContent = `${validation.approved_lists} / ${validation.total_lists} aprobadas`;
+  $("#validation-summary").textContent = ` · ${validation.ready_lists} válidas · ${validation.errors_count} errores · ${validation.warnings_count} avisos`;
+  $("#approval-bar").style.width = `${pct}%`;
+
+  const sidebar = $("#lists-sidebar");
+  const filterHtml = `
+    <div class="sidebar-filter-row">
+      <span>Temas (8)</span>
+      <label class="inline-check" style="font-size:11.5px; color:var(--ink-secondary)">
+        <input id="chk-sidebar-pending" type="checkbox" ${state.sidebarOnlyPending ? "checked" : ""} />
+        Solo pendientes
+      </label>
+    </div>
+  `;
+
+  const groupsHtml = issue.themes
+    .map((t) => {
+      const appCount = t.lists.filter((l) => l.status === "aprobada").length;
+      const isExpanded = state.expandedTheme === t.index;
+      const completeCls = appCount === t.lists.length && t.lists.length > 0 ? "complete" : "";
+      const visibleLists = state.sidebarOnlyPending
+        ? t.lists.filter((l) => l.status !== "aprobada")
+        : t.lists;
+
+      const items = isExpanded
+        ? `<div class="sidebar-group-items">
+            ${
+              visibleLists.length
+                ? visibleLists
+                    .map((wl) => {
+                      const active =
+                        t.index === state.selectedTheme && wl.index === state.selectedList;
+                      const globalNum =
+                        (t.index - 1) * issue.specs.puzzles_per_theme + wl.index;
+                      return `
+                        <button class="sidebar-item ${active ? "active" : ""}" data-select-list="${t.index}:${wl.index}" title="${escapeHtml(wl.title || `Lista ${wl.index}`)}">
+                          <span class="sidebar-item-label">${String(globalNum).padStart(2, "0")}. ${escapeHtml(wl.title || `Lista ${wl.index}`)}</span>
+                          <span class="dot-status dot-${wl.status}" title="${statusLabel(wl.status)}"></span>
+                        </button>
+                      `;
+                    })
+                    .join("")
+                : `<div class="hint" style="margin:4px 8px">Todas aprobadas ✓</div>`
+            }
+          </div>`
+        : "";
+
+      return `
+        <div class="sidebar-group">
+          <button class="sidebar-group-toggle ${isExpanded ? "expanded" : ""}" data-toggle-theme="${t.index}" title="${escapeHtml(t.title)}">
+            <span class="sidebar-group-left">
+              <span class="sidebar-chevron">▸</span>
+              <span class="sidebar-group-name">${String(t.index).padStart(2, "0")}. ${escapeHtml(t.title)}</span>
+            </span>
+            <span class="sidebar-count-pill ${completeCls}">${appCount}/${t.lists.length}</span>
+          </button>
+          ${items}
+        </div>
+      `;
+    })
+    .join("");
+
+  sidebar.innerHTML = filterHtml + groupsHtml;
+
+  $("#chk-sidebar-pending").addEventListener("change", (e) => {
+    state.sidebarOnlyPending = e.target.checked;
+    renderListsTab();
+  });
+
+  $$("[data-toggle-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tIdx = Number(btn.dataset.toggleTheme);
+      if (state.expandedTheme === tIdx) {
+        state.expandedTheme = null;
+      } else {
+        state.expandedTheme = tIdx;
+        if (state.selectedTheme !== tIdx) {
+          state.selectedTheme = tIdx;
+          state.selectedList = 1;
+          $("#list-live-preview").classList.add("hidden");
+        }
+      }
+      renderListsTab();
+    });
+  });
+
+  $$("[data-select-list]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [tIdx, lIdx] = btn.dataset.selectList.split(":").map(Number);
+      state.selectedTheme = tIdx;
+      state.expandedTheme = tIdx;
+      state.selectedList = lIdx;
+      $("#list-live-preview").classList.add("hidden");
+      renderListsTab();
+    });
+  });
+
+  renderSelectedListEditor();
+}
+
+function renderSelectedListEditor() {
+  const { issue, validation } = state.issueData;
+  const theme = issue.themes.find((t) => t.index === state.selectedTheme);
+  const wl = theme?.lists.find((l) => l.index === state.selectedList);
+  if (!theme || !wl) return;
+
+  const globalNum = (theme.index - 1) * issue.specs.puzzles_per_theme + wl.index;
+  const alerts = validation.alerts.filter(
+    (a) => a.theme_index === theme.index && a.list_index === wl.index
+  );
+
+  const editor = $("#list-editor");
+  editor.innerHTML = `
+    <div class="actions-between" style="margin-bottom:12px">
+      <div>
+        <div class="issue-num">Sopa Nº ${String(globalNum).padStart(2, "0")} · Tema ${String(theme.index).padStart(2, "0")}: ${escapeHtml(theme.title)}</div>
+        <h2 style="margin:2px 0 0">${escapeHtml(wl.title || "Sin título")}</h2>
+      </div>
+      <span class="status-badge status-${wl.status}">${statusLabel(wl.status)}</span>
+    </div>
+
+    <div class="form-row two-col">
+      <label>Título de la sopa
+        <input id="wl-title" type="text" value="${escapeHtml(wl.title)}" />
+      </label>
+      <label>Micro-subtítulo sensorial (opcional)
+        <input id="wl-subtitle" type="text" value="${escapeHtml(wl.subtitle)}" placeholder="Ej. Lo que huele antes de amanecer" />
+      </label>
+    </div>
+
+    <label>Glosario (20 palabras, una por línea: 1–15 principales, 16–20 reserva para el motor 15×15)
+      <textarea id="wl-words" rows="10" class="mono" placeholder="Escribe 20 palabras en español (con tildes y ñ)...">${escapeHtml(wl.words.join("\n"))}</textarea>
+    </label>
+
+    <div id="wl-chips" class="word-chips-grid"></div>
+
+    ${
+      alerts.length
+        ? `<div class="alert-list">${alerts
+            .map((a) => `<div class="alert-item alert-${a.level}">${escapeHtml(a.message)}</div>`)
+            .join("")}</div>`
+        : ""
+    }
+
+    <div class="form-row two-col" style="margin-top:12px">
+      <label>Estado de visto bueno
+        <select id="wl-status">
+          <option value="pendiente" ${wl.status === "pendiente" ? "selected" : ""}>Pendiente</option>
+          <option value="borrador" ${wl.status === "borrador" ? "selected" : ""}>Borrador</option>
+          <option value="revision" ${wl.status === "revision" ? "selected" : ""}>Requiere revisión</option>
+          <option value="aprobada" ${wl.status === "aprobada" ? "selected" : ""}>Aprobada ✓</option>
+        </select>
+      </label>
+      <label>Nota del editor
+        <input id="wl-note" type="text" value="${escapeHtml(wl.reviewer_note)}" placeholder="Ej. Cambiar una palabra por otra más sonora" />
+      </label>
+    </div>
+
+    <div class="actions-between" style="margin-top:10px; flex-wrap:wrap">
+      <div style="display:flex; gap:8px">
+        <button id="btn-preview-wl" class="btn-subtle">Previsualizar sopa 15×15</button>
+        <button id="btn-save-wl" class="btn-subtle">Guardar lista</button>
+      </div>
+      <div style="display:flex; gap:8px">
+        <button id="btn-approve-next" class="btn-mint">Aprobar y siguiente →</button>
+      </div>
+    </div>
+  `;
+
+  const updateChips = () => {
+    const raw = $("#wl-words").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    $("#wl-chips").innerHTML = raw
+      .map((w, idx) => {
+        const gw = normalizeGridWord(w);
+        const valid = /^[A-ZÑ]{3,15}$/.test(gw);
+        const cls = !valid ? "invalid" : idx >= 15 ? "reserve" : "";
+        const tag = idx >= 15 ? `R${idx - 14}` : String(idx + 1).padStart(2, "0");
+        return `<div class="word-chip ${cls}"><span><strong>${tag}</strong> ${escapeHtml(w)}</span><small>${escapeHtml(gw)} (${gw.length})</small></div>`;
+      })
+      .join("");
+  };
+  updateChips();
+  $("#wl-words").addEventListener("input", updateChips);
+
+  $("#btn-save-wl").addEventListener("click", () => saveCurrentList(null, false));
+  $("#btn-approve-next").addEventListener("click", () => saveCurrentList("aprobada", true));
+  $("#btn-preview-wl").addEventListener("click", () => previewCurrentList(false));
+}
+
+async function saveCurrentList(forceStatus = null, advance = false) {
+  const words = $("#wl-words").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  const payload = {
+    title: $("#wl-title").value.trim(),
+    subtitle: $("#wl-subtitle").value.trim(),
+    words,
+    status: forceStatus || $("#wl-status").value,
+    reviewer_note: $("#wl-note").value.trim(),
+  };
+  await api(
+    `/api/issues/${state.currentIssueId}/themes/${state.selectedTheme}/lists/${state.selectedList}`,
+    { method: "PATCH", body: JSON.stringify(payload) }
+  );
+
+  if (advance) {
+    const perTheme = state.issueData.issue.specs.puzzles_per_theme;
+    const themesCount = state.issueData.issue.specs.themes_count;
+    if (state.selectedList < perTheme) {
+      state.selectedList += 1;
+    } else if (state.selectedTheme < themesCount) {
+      state.selectedTheme += 1;
+      state.expandedTheme = state.selectedTheme;
+      state.selectedList = 1;
+    }
+    $("#list-live-preview").classList.add("hidden");
+  }
+  toast(forceStatus === "aprobada" ? "Lista aprobada" : "Lista guardada");
+  await openIssue(state.currentIssueId, true);
+}
+
+async function previewCurrentList(showSolution = false, customSeed = null) {
+  await saveCurrentList(null, false);
+  const q = new URLSearchParams({ solution: String(showSolution) });
+  if (customSeed !== null) q.set("seed", String(customSeed));
+  try {
+    const data = await api(
+      `/api/issues/${state.currentIssueId}/preview-list/${state.selectedTheme}/${state.selectedList}?${q}`
+    );
+    const panel = $("#list-live-preview");
+    panel.classList.remove("hidden");
+    const reserveText = data.reserve_words.map((r) => `${r.display_word} (${r.reason})`).join(", ");
+    panel.innerHTML = `
+      <div class="actions-between" style="margin-bottom:10px; flex-wrap:wrap">
+        <div>
+          <strong>Vista previa A5 (15×15)</strong>
+          <span class="muted"> · Semilla ${data.seed} · ${data.intersections} cruces · Reserva: ${escapeHtml(reserveText || "ninguna")}</span>
+        </div>
+        <div style="display:flex; gap:8px">
+          <button id="btn-live-toggle-sol" class="btn-subtle btn-sm">${showSolution ? "Ocultar solución" : "Ver solución"}</button>
+          <button id="btn-live-reseed" class="btn-subtle btn-sm">Probar otra semilla</button>
+        </div>
+      </div>
+      <div class="svg-stage">${data.svg}</div>
+    `;
+    $("#btn-live-toggle-sol").addEventListener("click", () =>
+      previewCurrentList(!showSolution, data.seed)
+    );
+    $("#btn-live-reseed").addEventListener("click", () =>
+      previewCurrentList(showSolution, data.seed + 13)
+    );
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+/* ---------- 3. Producción y visor A5 ---------- */
+function renderExportTab() {
+  const { issue, puzzles_count, output_dir, pdf_ready } = state.issueData;
+  $("#export-path-info").textContent = `Carpeta de salida: ${output_dir}`;
+  const pdfBtn = $("#btn-open-pdf");
+  if (pdf_ready) {
+    pdfBtn.href = `/api/issues/${issue.id}/pdf?t=${Date.now()}`;
+    pdfBtn.classList.remove("hidden");
+  } else {
+    pdfBtn.classList.add("hidden");
+  }
+
+  $("#viewer-sections").innerHTML = issue.themes
+    .map(
+      (t) =>
+        `<button class="viewer-item" data-asset="section-${t.index}">${String(t.index).padStart(2, "0")}. ${escapeHtml(t.title)}</button>`
+    )
+    .join("");
+
+  const select = $("#viewer-puzzle-select");
+  if (puzzles_count > 0) {
+    const opts = [];
+    for (let i = 1; i <= puzzles_count; i++) {
+      opts.push(`<option value="puzzle-${i}">Sopa Nº ${String(i).padStart(2, "0")}</option>`);
+    }
+    select.innerHTML = opts.join("");
+    select.disabled = false;
+  } else {
+    select.innerHTML = `<option value="">Aún sin generar</option>`;
+    select.disabled = true;
+  }
+
+  $$(".viewer-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.viewerAsset = btn.dataset.asset;
+      loadSvgAsset(state.viewerAsset);
+    });
+  });
+}
+
+async function loadSvgAsset(asset) {
+  $$(".viewer-item").forEach((b) => b.classList.toggle("active", b.dataset.asset === asset));
+  const id = state.currentIssueId;
+  let url = "";
+  if (asset === "cover-main") url = `/api/issues/${id}/svg/cover-main`;
+  else if (asset === "cover-solutions") url = `/api/issues/${id}/svg/cover-solutions`;
+  else if (asset === "dotted-page") url = `/api/issues/${id}/svg/dotted-page`;
+  else if (asset.startsWith("section-")) {
+    url = `/api/issues/${id}/svg/section/${asset.split("-")[1]}`;
+  } else if (asset.startsWith("puzzle-")) {
+    const n = asset.split("-")[1];
+    const sol = $("#viewer-toggle-solution").checked;
+    const go = $("#viewer-toggle-gridonly").checked;
+    url = `/api/issues/${id}/svg/puzzle/${n}?solution=${sol}&grid_only=${go}`;
+  }
+  if (!url) return;
+  try {
+    const svg = await api(url);
+    $("#svg-stage").innerHTML = svg;
+  } catch (err) {
+    $("#svg-stage").innerHTML = `<p class="muted">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+/* ---------- Modales de Prompt (Nivel 2 y Nivel 3) ---------- */
+async function openLargePromptModal(themeIndex) {
+  const data = await api(`/api/issues/${state.currentIssueId}/prompts/large/${themeIndex}`);
+  state.promptContext = { type: "large", themeIndex };
+  $("#prompt-modal-title").textContent = `Curación Nivel 3 (Modelo grande) — Tema ${String(themeIndex).padStart(2, "0")}`;
+  $("#prompt-modal-desc").textContent =
+    "Copia este prompt en tu modelo grande favorito (o aquí mismo en Antigravity) y pega abajo el JSON resultante para cargar las 10 listas de 20 palabras.";
+  $("#prompt-text").value = data.prompt;
+  $("#import-json-text").value = "";
+  $("#modal-prompt").showModal();
+}
+
+async function openSmallPromptModal() {
+  const data = await api(`/api/issues/${state.currentIssueId}/prompts/small`);
+  state.promptContext = { type: "small" };
+  $("#prompt-modal-title").textContent = "Limpieza Nivel 2 (Modelo pequeño)";
+  $("#prompt-modal-desc").textContent =
+    "Prompt compacto con las alertas determinísticas actuales (duplicados, longitudes o subcadenas) para que un modelo pequeño devuelva únicamente los parches JSON.";
+  $("#prompt-text").value = data.prompt;
+  $("#import-json-text").value = "";
+  $("#modal-prompt").showModal();
+}
+
+/* ==================== EVENTOS GLOBALES ==================== */
+
+$("#btn-back-catalog").addEventListener("click", showCatalogView);
+
+$$("#status-filters .pill-filter").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    $$("#status-filters .pill-filter").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filterStatus = btn.dataset.status;
+    renderCatalog();
+  });
+});
+
+$$("#issue-tabs .seg-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+$("#btn-save-meta").addEventListener("click", saveMetaForm);
+
+$("#btn-new-issue").addEventListener("click", () => {
+  const nextNum = state.issues.length ? Math.max(...state.issues.map((i) => i.number)) + 1 : 1;
+  $("#new-number").value = nextNum;
+  $("#new-title").value = "";
+  $("#new-date").value = "";
+  $("#new-themes").value = "";
+  $("#modal-new-issue").showModal();
+});
+$("#btn-cancel-new").addEventListener("click", () => $("#modal-new-issue").close());
+$("#form-new-issue").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const themes = $("#new-themes").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  try {
+    const created = await api("/api/issues", {
+      method: "POST",
+      body: JSON.stringify({
+        number: Number($("#new-number").value),
+        title: $("#new-title").value.trim(),
+        subtitle: $("#new-subtitle").value.trim(),
+        edition_date: $("#new-date").value.trim(),
+        themes,
+      }),
+    });
+    $("#modal-new-issue").close();
+    toast("Número creado");
+    await openIssue(created.id);
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("#btn-small-prompt").addEventListener("click", openSmallPromptModal);
+$("#btn-run-small-api").addEventListener("click", async () => {
+  const btn = $("#btn-run-small-api");
+  btn.disabled = true;
+  btn.textContent = "Limpiando vía API...";
+  try {
+    const r = await api(`/api/issues/${state.currentIssueId}/run/small-api`, { method: "POST" });
+    toast(`Limpieza API (${r.model}): ${r.updated_lists} listas actualizadas`);
+    await openIssue(state.currentIssueId, true);
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Limpiar vía API (Nivel 2)";
+  }
+});
+$("#btn-approve-theme").addEventListener("click", async () => {
+  const res = await api(
+    `/api/issues/${state.currentIssueId}/themes/${state.selectedTheme}/approve-valid`,
+    { method: "POST" }
+  );
+  toast(`${res.approved} listas válidas aprobadas en el tema ${String(state.selectedTheme).padStart(2, "0")}`);
+  await openIssue(state.currentIssueId, true);
+});
+
+$("#btn-close-prompt").addEventListener("click", () => $("#modal-prompt").close());
+$("#btn-copy-prompt").addEventListener("click", async () => {
+  await navigator.clipboard.writeText($("#prompt-text").value);
+  toast("Prompt copiado al portapapeles");
+});
+$("#btn-apply-import").addEventListener("click", async () => {
+  const raw = $("#import-json-text").value.trim();
+  if (!raw) return toast("Pega un JSON válido primero");
+  try {
+    if (state.promptContext?.type === "large") {
+      const r = await api(
+        `/api/issues/${state.currentIssueId}/import/theme/${state.promptContext.themeIndex}`,
+        { method: "POST", body: JSON.stringify({ raw_json: raw }) }
+      );
+      toast(`Importadas ${r.updated_lists} listas en el tema`);
+    } else {
+      const r = await api(`/api/issues/${state.currentIssueId}/import/small-updates`, {
+        method: "POST",
+        body: JSON.stringify({ raw_json: raw }),
+      });
+      toast(`Parches aplicados en ${r.updated_lists} listas`);
+    }
+    $("#modal-prompt").close();
+    await openIssue(state.currentIssueId, true);
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("#btn-run-generate").addEventListener("click", async () => {
+  const btn = $("#btn-run-generate");
+  btn.disabled = true;
+  btn.textContent = "Generando paquete A5...";
+  try {
+    const res = await api(`/api/issues/${state.currentIssueId}/generate`, {
+      method: "POST",
+      body: JSON.stringify({ only_approved: $("#chk-only-approved").checked }),
+    });
+    toast(`Exportadas ${res.puzzles_exported} sopas + PDF A5 + Affinity Data Merge`);
+    await openIssue(state.currentIssueId, true);
+    state.viewerAsset = "puzzle-1";
+    $("#viewer-puzzle-select").value = "puzzle-1";
+    loadSvgAsset("puzzle-1");
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Generar y exportar paquete A5";
+  }
+});
+
+$("#viewer-puzzle-select").addEventListener("change", (e) => {
+  if (e.target.value) {
+    state.viewerAsset = e.target.value;
+    loadSvgAsset(state.viewerAsset);
+  }
+});
+$("#viewer-toggle-solution").addEventListener("change", () => {
+  if (state.viewerAsset.startsWith("puzzle-")) loadSvgAsset(state.viewerAsset);
+});
+$("#viewer-toggle-gridonly").addEventListener("change", () => {
+  if (state.viewerAsset.startsWith("puzzle-")) loadSvgAsset(state.viewerAsset);
+});
+
+loadCatalog();

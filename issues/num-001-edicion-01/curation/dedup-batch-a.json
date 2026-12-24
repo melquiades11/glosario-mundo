@@ -1,0 +1,886 @@
+{
+  "replacements": [
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "penumbra",
+      "new_word": "cerrazón"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "aroma",
+      "new_word": "hálito"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "borrasca",
+      "new_word": "chubasco"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "silencio",
+      "new_word": "augurio"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "frescor",
+      "new_word": "cárdeno"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "soplo",
+      "new_word": "vaharada"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 1,
+      "old_word": "celaje",
+      "new_word": "nimbo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "cristal",
+      "new_word": "vidrio"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "persiana",
+      "new_word": "parteluz"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "contraluz",
+      "new_word": "difuso"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "destello",
+      "new_word": "rebrillo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "visillo",
+      "new_word": "cortinaje"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 2,
+      "old_word": "estela",
+      "new_word": "hilillo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "tejado",
+      "new_word": "techumbre"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "alero",
+      "new_word": "voladizo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "canalón",
+      "new_word": "bajante"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "cadencia",
+      "new_word": "soniquete"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "zumbido",
+      "new_word": "redoble"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "murmullo",
+      "new_word": "trémolo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "rumor",
+      "new_word": "traqueteo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "cornisa",
+      "new_word": "cumbrera"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "retumbo",
+      "new_word": "estrépito"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 3,
+      "old_word": "compás",
+      "new_word": "martilleo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "adoquín",
+      "new_word": "baldosa"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "asfalto",
+      "new_word": "pavimento"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "reflejo",
+      "new_word": "reverbero"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "acera",
+      "new_word": "bulevar"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "farola",
+      "new_word": "luminaria"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "toldo",
+      "new_word": "marquesina"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "esquina",
+      "new_word": "chaflán"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "tornasol",
+      "new_word": "irisado"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "pisada",
+      "new_word": "chapoteo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 4,
+      "old_word": "semáforo",
+      "new_word": "imbornal"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 5,
+      "old_word": "follaje",
+      "new_word": "dosel"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 5,
+      "old_word": "fronda",
+      "new_word": "boscaje"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 5,
+      "old_word": "espesura",
+      "new_word": "micelio"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "estruendo",
+      "new_word": "tronada"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "vendaval",
+      "new_word": "tromba"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "horizonte",
+      "new_word": "lontananza"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "resplandor",
+      "new_word": "fogonazo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "ráfaga",
+      "new_word": "ramalazo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 7,
+      "old_word": "bramido",
+      "new_word": "estallido"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "rocío",
+      "new_word": "aljófar"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "neblina",
+      "new_word": "boira"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "humedad",
+      "new_word": "lánguido"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "sosiego",
+      "new_word": "apacible"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "pausa",
+      "new_word": "parsimonia"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "calma",
+      "new_word": "placidez"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 8,
+      "old_word": "añoranza",
+      "new_word": "morriña"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 9,
+      "old_word": "chimenea",
+      "new_word": "brasero"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 9,
+      "old_word": "tibieza",
+      "new_word": "templanza"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 9,
+      "old_word": "toalla",
+      "new_word": "albornoz"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 9,
+      "old_word": "crujido",
+      "new_word": "chisporroteo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "claridad",
+      "new_word": "nitidez"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "diáfano",
+      "new_word": "prístino"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "brillo",
+      "new_word": "esplendor"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "goteo",
+      "new_word": "rezumar"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "arboleda",
+      "new_word": "olmeda"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "brisa",
+      "new_word": "airecillo"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "tregua",
+      "new_word": "amainar"
+    },
+    {
+      "theme_index": 3,
+      "list_index": 10,
+      "old_word": "remanso",
+      "new_word": "tersura"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "recodo",
+      "new_word": "revuelta"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "grava",
+      "new_word": "zahorra"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "guijarro",
+      "new_word": "chinarro"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "huella",
+      "new_word": "impronta"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "señal",
+      "new_word": "mojón"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 1,
+      "old_word": "travesía",
+      "new_word": "andadura"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 2,
+      "old_word": "resina",
+      "new_word": "colofonia"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 2,
+      "old_word": "madera",
+      "new_word": "alerce"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 2,
+      "old_word": "sombra",
+      "new_word": "pinaza"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 3,
+      "old_word": "ribera",
+      "new_word": "vaguada"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 3,
+      "old_word": "borboteo",
+      "new_word": "gorgoteo"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 4,
+      "old_word": "cresta",
+      "new_word": "picacho"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 4,
+      "old_word": "pedregal",
+      "new_word": "morrena"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 5,
+      "old_word": "bruma",
+      "new_word": "calígine"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 5,
+      "old_word": "silueta",
+      "new_word": "espectro"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 5,
+      "old_word": "quietud",
+      "new_word": "silente"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 6,
+      "old_word": "linterna",
+      "new_word": "altímetro"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 6,
+      "old_word": "cuerda",
+      "new_word": "polaina"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 7,
+      "old_word": "mirador",
+      "new_word": "altozano"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 7,
+      "old_word": "balcón",
+      "new_word": "collado"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 7,
+      "old_word": "lejanía",
+      "new_word": "vastedad"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 7,
+      "old_word": "reposo",
+      "new_word": "refrigerio"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 8,
+      "old_word": "liquen",
+      "new_word": "saxífraga"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 8,
+      "old_word": "romero",
+      "new_word": "espliego"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 8,
+      "old_word": "matorral",
+      "new_word": "aulaga"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 9,
+      "old_word": "pulso",
+      "new_word": "ímpetu"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 9,
+      "old_word": "aliento",
+      "new_word": "resuello"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 9,
+      "old_word": "latido",
+      "new_word": "palpitar"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 9,
+      "old_word": "ritmo",
+      "new_word": "aplomo"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 9,
+      "old_word": "peldaño",
+      "new_word": "repecho"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 10,
+      "old_word": "ocaso",
+      "new_word": "vesperal"
+    },
+    {
+      "theme_index": 4,
+      "list_index": 10,
+      "old_word": "arrebol",
+      "new_word": "bermejo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "savia",
+      "new_word": "pujanza"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "tallo",
+      "new_word": "pecíolo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "brote",
+      "new_word": "pimpollo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "raíz",
+      "new_word": "rizoma"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "corteza",
+      "new_word": "vaina"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "follaje",
+      "new_word": "cotiledón"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "ramaje",
+      "new_word": "zarcillo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "hojarasca",
+      "new_word": "mantillo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "humus",
+      "new_word": "feraz"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 1,
+      "old_word": "deshielo",
+      "new_word": "reverdecer"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 2,
+      "old_word": "anémona",
+      "new_word": "aciano"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 2,
+      "old_word": "genciana",
+      "new_word": "alhelí"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "trino",
+      "new_word": "trinar"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "gorjeo",
+      "new_word": "floreo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "silbido",
+      "new_word": "silbo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "cadencia",
+      "new_word": "maitines"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "arpegio",
+      "new_word": "cantilena"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "canto",
+      "new_word": "cantata"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 3,
+      "old_word": "melodía",
+      "new_word": "polifonía"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 4,
+      "old_word": "plumaje",
+      "new_word": "plumón"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 4,
+      "old_word": "aleteo",
+      "new_word": "revoloteo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 4,
+      "old_word": "ascenso",
+      "new_word": "remonte"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 4,
+      "old_word": "tornasol",
+      "new_word": "moteado"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 4,
+      "old_word": "estela",
+      "new_word": "rasante"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 5,
+      "old_word": "zumbido",
+      "new_word": "bordoneo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 5,
+      "old_word": "espora",
+      "new_word": "antera"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 6,
+      "old_word": "patio",
+      "new_word": "claustro"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 6,
+      "old_word": "seto",
+      "new_word": "cenador"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 6,
+      "old_word": "celosía",
+      "new_word": "encalado"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "romero",
+      "new_word": "mejorana"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "tomillo",
+      "new_word": "cedrón"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "fragancia",
+      "new_word": "perfume"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "aroma",
+      "new_word": "fragante"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "bálsamo",
+      "new_word": "bergamota"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 7,
+      "old_word": "efluvio",
+      "new_word": "heliotropo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "visillo",
+      "new_word": "muselina"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "brisa",
+      "new_word": "ventilar"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "tibieza",
+      "new_word": "marzo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "claridad",
+      "new_word": "luminoso"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "balcón",
+      "new_word": "baranda"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "alféizar",
+      "new_word": "antepecho"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "resolana",
+      "new_word": "descorrer"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "diáfano",
+      "new_word": "risueño"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "rocío",
+      "new_word": "matinal"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "postigo",
+      "new_word": "batiente"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "persiana",
+      "new_word": "pestillo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 8,
+      "old_word": "celaje",
+      "new_word": "primaveral"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "brizna",
+      "new_word": "hebra"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "musgo",
+      "new_word": "pelusa"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "copa",
+      "new_word": "enramada"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "alero",
+      "new_word": "oquedad"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "cobijo",
+      "new_word": "amparo"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 9,
+      "old_word": "fronda",
+      "new_word": "entramado"
+    },
+    {
+      "theme_index": 5,
+      "list_index": 10,
+      "old_word": "pradera",
+      "new_word": "dehesa"
+    }
+  ]
+}

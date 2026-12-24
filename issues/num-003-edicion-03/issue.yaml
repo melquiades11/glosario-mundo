@@ -1,0 +1,648 @@
+id: num-003-edicion-03
+number: 3
+title: Glosario del mundo · Nº 03
+subtitle: Ochenta sopas de letras para leer despacio
+tagline: Para resolverse despacio, con lápiz y café.
+status: borrador
+edition_date: '2026'
+isbn: ''
+sku: GLOS-003
+price: ''
+links:
+  amazon: ''
+  tiktok_shop: ''
+  website: ''
+  other: ''
+notes: ''
+specs:
+  page_size: A5
+  page_width_mm: 148.0
+  page_height_mm: 210.0
+  bleed_mm: 3.0
+  safety_margin_mm: 5.0
+  include_crop_marks: true
+  color_mode: CMYK
+  target_dpi: 300
+  embed_icc_profile: false
+  overprint_black_text: false
+  grid_size: 15
+  words_per_list: 20
+  words_per_puzzle: 15
+  themes_count: 8
+  puzzles_per_theme: 10
+  dotted_pages_count: 9
+  allow_diagonals: true
+  allow_backwards: true
+  seed: 3001
+  accent_color: '#333333'
+themes:
+- index: 1
+  title: 'Viento: rumor y tormenta'
+  sensory_brief: Ráfagas en ventanas, hojas arrastradas, veletas, silbidos, nubarrones y calma súbita.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: 'Viento: rumor y tormenta — Lista 01'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: 'Viento: rumor y tormenta — Lista 02'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: 'Viento: rumor y tormenta — Lista 03'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: 'Viento: rumor y tormenta — Lista 04'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: 'Viento: rumor y tormenta — Lista 05'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: 'Viento: rumor y tormenta — Lista 06'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: 'Viento: rumor y tormenta — Lista 07'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: 'Viento: rumor y tormenta — Lista 08'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: 'Viento: rumor y tormenta — Lista 09'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: 'Viento: rumor y tormenta — Lista 10'
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 2
+  title: Tarde de galletas
+  sensory_brief: Horno tibio, mantequilla, vainilla, harina en la mesa, latas metálicas y migas dulces.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Tarde de galletas — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Tarde de galletas — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Tarde de galletas — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Tarde de galletas — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Tarde de galletas — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Tarde de galletas — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Tarde de galletas — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Tarde de galletas — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Tarde de galletas — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Tarde de galletas — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 3
+  title: Narraciones al calor de la chimenea
+  sensory_brief: Leña chisporroteando, brasas, relatos en voz baja, mantas tejidas y sombras danzantes.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Narraciones al calor de la chimenea — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Narraciones al calor de la chimenea — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Narraciones al calor de la chimenea — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Narraciones al calor de la chimenea — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Narraciones al calor de la chimenea — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Narraciones al calor de la chimenea — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Narraciones al calor de la chimenea — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Narraciones al calor de la chimenea — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Narraciones al calor de la chimenea — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Narraciones al calor de la chimenea — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 4
+  title: Noche acampando
+  sensory_brief: Tienda de lona, linterna, pinos oscuros, fogata, rocío nocturno y cielo abierto.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Noche acampando — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Noche acampando — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Noche acampando — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Noche acampando — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Noche acampando — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Noche acampando — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Noche acampando — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Noche acampando — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Noche acampando — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Noche acampando — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 5
+  title: Caminando por la ciudad
+  sensory_brief: Adoquines, escaparates, semáforos, cafés de esquina, fachadas antiguas y paso urbano.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Caminando por la ciudad — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Caminando por la ciudad — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Caminando por la ciudad — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Caminando por la ciudad — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Caminando por la ciudad — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Caminando por la ciudad — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Caminando por la ciudad — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Caminando por la ciudad — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Caminando por la ciudad — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Caminando por la ciudad — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 6
+  title: Las recetas de la abuela
+  sensory_brief: Ollas de barro, especias, cuadernos manchados, fuego lento, sopas y sobremesa familiar.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Las recetas de la abuela — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Las recetas de la abuela — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Las recetas de la abuela — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Las recetas de la abuela — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Las recetas de la abuela — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Las recetas de la abuela — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Las recetas de la abuela — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Las recetas de la abuela — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Las recetas de la abuela — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Las recetas de la abuela — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 7
+  title: Fin de clases, inicio de vacaciones
+  sensory_brief: Cuadernos cerrados, mochilas ligeras, carreteras, veranos largos, sol alto y libertad.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Fin de clases, inicio de vacaciones — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Fin de clases, inicio de vacaciones — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Fin de clases, inicio de vacaciones — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Fin de clases, inicio de vacaciones — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Fin de clases, inicio de vacaciones — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Fin de clases, inicio de vacaciones — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Fin de clases, inicio de vacaciones — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Fin de clases, inicio de vacaciones — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Fin de clases, inicio de vacaciones — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Fin de clases, inicio de vacaciones — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 8
+  title: Susurros y otras onomatopeyas
+  sensory_brief: Voces quedas, crujidos, murmullos, chasquidos, ecos, zumbidos y texturas del sonido.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Susurros y otras onomatopeyas — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Susurros y otras onomatopeyas — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Susurros y otras onomatopeyas — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Susurros y otras onomatopeyas — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Susurros y otras onomatopeyas — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Susurros y otras onomatopeyas — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Susurros y otras onomatopeyas — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Susurros y otras onomatopeyas — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Susurros y otras onomatopeyas — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Susurros y otras onomatopeyas — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+created_at: '2026-12-24T05:27:15+00:00'
+updated_at: '2026-12-24T05:27:15+00:00'

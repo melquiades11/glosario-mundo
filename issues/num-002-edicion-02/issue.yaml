@@ -1,0 +1,648 @@
+id: num-002-edicion-02
+number: 2
+title: Glosario del mundo · Nº 02
+subtitle: Ochenta sopas de letras para leer despacio
+tagline: Para resolverse despacio, con lápiz y café.
+status: borrador
+edition_date: '2026'
+isbn: ''
+sku: GLOS-002
+price: ''
+links:
+  amazon: ''
+  tiktok_shop: ''
+  website: ''
+  other: ''
+notes: ''
+specs:
+  page_size: A5
+  page_width_mm: 148.0
+  page_height_mm: 210.0
+  bleed_mm: 3.0
+  safety_margin_mm: 5.0
+  include_crop_marks: true
+  color_mode: CMYK
+  target_dpi: 300
+  embed_icc_profile: false
+  overprint_black_text: false
+  grid_size: 15
+  words_per_list: 20
+  words_per_puzzle: 15
+  themes_count: 8
+  puzzles_per_theme: 10
+  dotted_pages_count: 9
+  allow_diagonals: true
+  allow_backwards: true
+  seed: 2001
+  accent_color: '#333333'
+themes:
+- index: 1
+  title: Infusiones y otras pociones
+  sensory_brief: Hojas secas, vapor aromático, teteras, hierbas medicinales, miel y calma en taza caliente.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Infusiones y otras pociones — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Infusiones y otras pociones — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Infusiones y otras pociones — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Infusiones y otras pociones — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Infusiones y otras pociones — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Infusiones y otras pociones — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Infusiones y otras pociones — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Infusiones y otras pociones — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Infusiones y otras pociones — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Infusiones y otras pociones — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 2
+  title: Infancia, juegos y canciones
+  sensory_brief: Patios de recreo, rondas, canicas, escondidas, risas de tarde y juguetes sencillos.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Infancia, juegos y canciones — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Infancia, juegos y canciones — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Infancia, juegos y canciones — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Infancia, juegos y canciones — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Infancia, juegos y canciones — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Infancia, juegos y canciones — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Infancia, juegos y canciones — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Infancia, juegos y canciones — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Infancia, juegos y canciones — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Infancia, juegos y canciones — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 3
+  title: Primeras lluvias
+  sensory_brief: Cambio de estación, olor a tierra recién mojada, nubes bajas, brotes y techos sonoros.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Primeras lluvias — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Primeras lluvias — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Primeras lluvias — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Primeras lluvias — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Primeras lluvias — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Primeras lluvias — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Primeras lluvias — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Primeras lluvias — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Primeras lluvias — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Primeras lluvias — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 4
+  title: Tarde de jardinería
+  sensory_brief: Tierra negra en las manos, macetas de barro, podadoras, regadera, semillas y brotes.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Tarde de jardinería — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Tarde de jardinería — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Tarde de jardinería — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Tarde de jardinería — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Tarde de jardinería — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Tarde de jardinería — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Tarde de jardinería — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Tarde de jardinería — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Tarde de jardinería — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Tarde de jardinería — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 5
+  title: Nubes, acuario y zoológico
+  sensory_brief: Formas en el cielo, agua tras el vidrio, peces lentos, plumas, huellas y asombro.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Nubes, acuario y zoológico — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Nubes, acuario y zoológico — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Nubes, acuario y zoológico — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Nubes, acuario y zoológico — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Nubes, acuario y zoológico — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Nubes, acuario y zoológico — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Nubes, acuario y zoológico — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Nubes, acuario y zoológico — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Nubes, acuario y zoológico — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Nubes, acuario y zoológico — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 6
+  title: Epístolas e historias de vida
+  sensory_brief: Sobres de papel, estampillas, caligrafía, diarios íntimos, retratos y memoria familiar.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Epístolas e historias de vida — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Epístolas e historias de vida — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Epístolas e historias de vida — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Epístolas e historias de vida — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Epístolas e historias de vida — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Epístolas e historias de vida — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Epístolas e historias de vida — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Epístolas e historias de vida — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Epístolas e historias de vida — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Epístolas e historias de vida — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 7
+  title: Dibujo, colores y formas
+  sensory_brief: Lápices de madera, acuarela, carboncillo, trazos, pigmentos, papel grueso y geometría.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Dibujo, colores y formas — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Dibujo, colores y formas — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Dibujo, colores y formas — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Dibujo, colores y formas — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Dibujo, colores y formas — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Dibujo, colores y formas — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Dibujo, colores y formas — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Dibujo, colores y formas — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Dibujo, colores y formas — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Dibujo, colores y formas — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+- index: 8
+  title: Ritmo, versos y acordes
+  sensory_brief: Cadencia poética, instrumentos acústicos, compás, melodía, silencio entre notas y rima.
+  epigraph: ''
+  accent_color: ''
+  lists:
+  - index: 1
+    title: Ritmo, versos y acordes — Lista 01
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 2
+    title: Ritmo, versos y acordes — Lista 02
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 3
+    title: Ritmo, versos y acordes — Lista 03
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 4
+    title: Ritmo, versos y acordes — Lista 04
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 5
+    title: Ritmo, versos y acordes — Lista 05
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 6
+    title: Ritmo, versos y acordes — Lista 06
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 7
+    title: Ritmo, versos y acordes — Lista 07
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 8
+    title: Ritmo, versos y acordes — Lista 08
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 9
+    title: Ritmo, versos y acordes — Lista 09
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+  - index: 10
+    title: Ritmo, versos y acordes — Lista 10
+    subtitle: ''
+    words: []
+    status: pendiente
+    reviewer_note: ''
+    seed: null
+created_at: '2026-12-24T05:27:15+00:00'
+updated_at: '2026-12-24T05:27:15+00:00'
