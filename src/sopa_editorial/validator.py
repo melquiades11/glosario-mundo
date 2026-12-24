@@ -8,6 +8,9 @@ from .models import Issue, ListApprovalStatus, ValidationAlert, WordList
 from .spanish import clean_display_word, is_valid_grid_word, normalize_for_grid
 
 
+MAX_TITLE_CHARS = 32
+
+
 def validate_word_list(
     word_list: WordList,
     theme_index: int,
@@ -16,6 +19,19 @@ def validate_word_list(
     words_per_puzzle: int = 15,
 ) -> list[ValidationAlert]:
     alerts: list[ValidationAlert] = []
+    if len(word_list.title.strip()) > MAX_TITLE_CHARS:
+        alerts.append(
+            ValidationAlert(
+                level="warning",
+                code="title_too_long",
+                message=(
+                    f"El título '{word_list.title}' tiene {len(word_list.title.strip())} caracteres "
+                    f"(recomendado <= {MAX_TITLE_CHARS} para ocupar siempre una sola línea)."
+                ),
+                theme_index=theme_index,
+                list_index=word_list.index,
+            )
+        )
     seen: dict[str, str] = {}
     valid_words: list[tuple[str, str]] = []
 
@@ -117,6 +133,19 @@ def validate_issue(issue: Issue) -> dict:
     ready_lists = 0
 
     for theme in issue.themes:
+        if len(theme.title.strip()) > MAX_TITLE_CHARS:
+            alerts.append(
+                ValidationAlert(
+                    level="warning",
+                    code="theme_title_too_long",
+                    message=(
+                        f"El título de sección '{theme.title}' tiene {len(theme.title.strip())} caracteres "
+                        f"(recomendado <= {MAX_TITLE_CHARS} para no encimarse en el índice)."
+                    ),
+                    theme_index=theme.index,
+                    list_index=None,
+                )
+            )
         for wl in theme.lists:
             total_lists += 1
             if wl.status == ListApprovalStatus.APROBADA:

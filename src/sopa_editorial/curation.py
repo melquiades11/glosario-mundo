@@ -49,7 +49,8 @@ REGLAS ESTRICTAS DE FORMATO Y ESPAÑOL:
 - Longitud entre 4 y {issue.specs.grid_size} letras (idealmente entre 5 y 12 letras).
 - Escribe cada palabra con su ortografía correcta en español (con tildes y ñ cuando corresponda; el motor retirará las tildes en la rejilla y conservará la ñ).
 - No repitas palabras entre las {issue.specs.puzzles_per_theme} listas de este tema.
-- Evita pares donde una palabra esté contenida literalmente dentro de otra en la misma lista (ej. "mar" y "marea").{avoid_snippet}
+- Evita pares donde una palabra esté contenida literalmente dentro de otra en la misma lista (ej. "mar" y "marea").
+- Títulos de sopa breves (máximo 32 caracteres) para que siempre ocupen una sola línea en Media Carta y A5.{avoid_snippet}
 
 Incluye también un breve epígrafe original (1–2 frases con tono ensayístico/poético) para la portada de esta sección.
 

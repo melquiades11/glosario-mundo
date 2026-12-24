@@ -327,14 +327,34 @@ def _draw_main_cover(c: canvas.Canvas, issue: Issue, ctx: PrepressPageContext) -
     ctx.end_page(c)
 
 
+def _fit_font_size(
+    c: canvas.Canvas,
+    text: str,
+    font_name: str,
+    preferred_size: float,
+    max_width: float,
+    min_size: float = 8.5,
+) -> float:
+    """Ajusta suavemente el cuerpo tipográfico para garantizar una sola línea sin empalmes."""
+    size = preferred_size
+    while size > min_size and c.stringWidth(text, font_name, size) > max_width:
+        size -= 0.4
+    return round(max(size, min_size), 2)
+
+
 def _draw_index_page(c: canvas.Canvas, issue: Issue, ctx: PrepressPageContext) -> None:
     ctx.begin_page(c)
     w, h = ctx.trim_w, ctx.trim_h
+    margin = (18.0 if issue.specs.page_width_mm < 144.0 else 22.0) * mm
+    title_x = margin + 9.0 * mm
+    # Reserva generosa a la derecha para la paginación (ej. "71–80") + aire visual
+    max_title_w = w - margin - title_x - 16.0 * mm
+
     c.setFont(_FONT_SANS, 8)
     c.setFillColor(CMYK_MUTED)
-    c.drawString(22 * mm, h - 26 * mm, "ÍNDICE DEL NÚMERO")
+    c.drawString(margin, h - 26 * mm, "ÍNDICE DEL NÚMERO")
     c.setStrokeColor(CMYK_HAIRLINE)
-    c.line(22 * mm, h - 30 * mm, w - 22 * mm, h - 30 * mm)
+    c.line(margin, h - 30 * mm, w - margin, h - 30 * mm)
 
     y = h - 46 * mm
     for theme in issue.themes:
@@ -342,23 +362,24 @@ def _draw_index_page(c: canvas.Canvas, issue: Issue, ctx: PrepressPageContext) -
         end_n = theme.index * issue.specs.puzzles_per_theme
         c.setFont(_FONT_SANS, 8.5)
         c.setFillColor(CMYK_MUTED)
-        c.drawString(22 * mm, y, f"{theme.index:02d}")
-        c.setFont(_FONT_SERIF_BOLD, 10.5)
+        c.drawString(margin, y, f"{theme.index:02d}")
+        title_size = _fit_font_size(c, theme.title, _FONT_SERIF_BOLD, 10.5, max_title_w, min_size=8.8)
+        c.setFont(_FONT_SERIF_BOLD, title_size)
         _set_text_black(c, ctx.overprint_black)
-        c.drawString(32 * mm, y, theme.title)
+        c.drawString(title_x, y, theme.title)
         _reset_overprint(c)
         c.setFont(_FONT_SANS, 8)
         c.setFillColor(CMYK_MUTED)
-        c.drawRightString(w - 22 * mm, y, f"{start_n:02d}–{end_n:02d}")
+        c.drawRightString(w - margin, y, f"{start_n:02d}–{end_n:02d}")
         y -= 13.5 * mm
 
     c.setStrokeColor(CMYK_HAIRLINE)
-    c.line(22 * mm, 34 * mm, w - 22 * mm, 34 * mm)
+    c.line(margin, 34 * mm, w - margin, 34 * mm)
     c.setFont(_FONT_SANS, 7.5)
     c.setFillColor(CMYK_MUTED)
-    c.drawString(22 * mm, 26 * mm, f"{issue.title}  ·  Número {issue.number:02d}")
+    c.drawString(margin, 26 * mm, f"{issue.title}  ·  Número {issue.number:02d}")
     if issue.isbn:
-        c.drawString(22 * mm, 21 * mm, f"ISBN {issue.isbn}")
+        c.drawString(margin, 21 * mm, f"ISBN {issue.isbn}")
     ctx.end_page(c)
 
 
@@ -428,7 +449,11 @@ def _draw_puzzle_page(
     c.setLineWidth(0.7)
     c.line(margin_x, h - 20.5 * mm, w - margin_x, h - 20.5 * mm)
 
-    c.setFont(_FONT_SERIF_BOLD, 16.0 if issue.specs.page_width_mm < 144.0 else 16.5)
+    preferred_title_pt = 16.0 if issue.specs.page_width_mm < 144.0 else 16.5
+    fitted_title_pt = _fit_font_size(
+        c, puzzle.puzzle_title, _FONT_SERIF_BOLD, preferred_title_pt, grid_size_pt, min_size=12.5
+    )
+    c.setFont(_FONT_SERIF_BOLD, fitted_title_pt)
     _set_text_black(c, ctx.overprint_black)
     c.drawString(margin_x, h - 30.5 * mm, puzzle.puzzle_title)
     _reset_overprint(c)

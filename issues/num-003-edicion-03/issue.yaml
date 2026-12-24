@@ -1,7 +1,7 @@
 id: num-003-edicion-03
 number: 3
 title: Glosario del mundo · Nº 03
-subtitle: Ochenta sopas de letras para leer despacio
+subtitle: Ochenta sopas de letras para ir con calma
 tagline: Para resolverse despacio, con lápiz y café.
 status: visto_bueno
 edition_date: '2026'
@@ -592,7 +592,7 @@ themes:
     reviewer_note: ''
     seed: null
 - index: 3
-  title: Narraciones al calor de la chimenea
+  title: Relatos junto a la chimenea
   sensory_brief: Leña chisporroteando, brasas, relatos en voz baja, mantas tejidas y sombras danzantes.
   epigraph: Mientras el fuego deshace los leños en lumbre y ceniza, la casa se repliega alrededor de una
     sola voz. Contar historias junto a la chimenea es guardar el invierno afuera y darle tiempo a la memoria.
@@ -1371,7 +1371,7 @@ themes:
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Parques interiores entre edificios
+    title: Parques entre edificios
     subtitle: Jardines ocultos rodeados de cemento
     words:
     - parque
@@ -1703,7 +1703,7 @@ themes:
     reviewer_note: ''
     seed: null
 - index: 7
-  title: Fin de clases, inicio de vacaciones
+  title: Fin de clases y vacaciones
   sensory_brief: Cuadernos cerrados, mochilas ligeras, carreteras, veranos largos, sol alto y libertad.
   epigraph: Cuando suena el último timbre, el año escolar se cierra como un cuaderno gastado y el calendario
     entero se abre al rumor ancho del verano.
@@ -2257,4 +2257,4 @@ themes:
     reviewer_note: ''
     seed: null
 created_at: '2026-12-24T05:27:15+00:00'
-updated_at: '2026-12-24T06:03:59+00:00'
+updated_at: '2026-12-24T15:00:04+00:00'

@@ -122,7 +122,7 @@ class Issue(BaseModel):
     id: str
     number: int = 1
     title: str
-    subtitle: str = "Glosario sensorial en ochenta sopas de letras"
+    subtitle: str = "Ochenta sopas de letras para ir con calma"
     tagline: str = "Para resolverse despacio, con lápiz y café."
     status: IssueStatus = IssueStatus.BORRADOR
     edition_date: str = ""
@@ -200,7 +200,7 @@ def create_empty_issue(
     issue_id: str,
     number: int,
     title: str,
-    subtitle: str = "Glosario sensorial en ochenta sopas de letras",
+    subtitle: str = "Ochenta sopas de letras para ir con calma",
     themes_titles: Optional[list[str]] = None,
 ) -> Issue:
     """Crea un número nuevo pre-estructurado con 8 temas y 10 listas por tema."""

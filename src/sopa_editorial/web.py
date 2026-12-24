@@ -62,7 +62,7 @@ auth = AuthManager()
 class CreateIssueRequest(BaseModel):
     number: int
     title: str
-    subtitle: str = "Glosario sensorial en ochenta sopas de letras"
+    subtitle: str = "Ochenta sopas de letras para ir con calma"
     edition_date: str = ""
     themes: list[str] = []
 

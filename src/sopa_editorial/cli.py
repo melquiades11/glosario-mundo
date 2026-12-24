@@ -217,7 +217,7 @@ def main() -> None:
     p_new = sub.add_parser("new", help="Crea un nuevo número con 8 temas y 80 listas")
     p_new.add_argument("--number", type=int, required=True)
     p_new.add_argument("--title", required=True)
-    p_new.add_argument("--subtitle", default="Glosario sensorial en ochenta sopas de letras")
+    p_new.add_argument("--subtitle", default="Ochenta sopas de letras para ir con calma")
     p_new.add_argument("--id", default=None)
     p_new.add_argument("--themes", default=None, help="8 temas separados por coma")
     p_new.set_defaults(func=_cmd_new)
