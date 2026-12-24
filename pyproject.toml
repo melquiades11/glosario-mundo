@@ -10,6 +10,8 @@ dependencies = [
     "pydantic>=2.9.0",
     "pyyaml>=6.0.2",
     "reportlab>=4.2.5",
+    "pyjwt>=2.15.1",
+    "cryptography>=51.0.1",
 ]
 
 [project.scripts]

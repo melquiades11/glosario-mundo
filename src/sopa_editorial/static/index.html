@@ -27,11 +27,127 @@
       </nav>
 
       <div class="headerbar-right">
+        <button id="btn-open-admin" class="btn-subtle hidden">Equipo y acceso</button>
+        <span id="user-pill" class="user-pill hidden"></span>
+        <button id="btn-logout" class="btn-subtle btn-sm hidden">Salir</button>
         <button id="btn-new-issue" class="btn-primary">+ Nuevo número</button>
       </div>
     </header>
 
     <main id="app-main" class="app-main">
+      <!-- Vista 0: Login / Invitación -->
+      <section id="view-auth" class="view hidden">
+        <div class="auth-shell">
+          <div id="auth-card-login" class="card auth-card hidden">
+            <div class="issue-num">Glosario del mundo</div>
+            <h1 style="margin:4px 0 8px">Acceso editorial</h1>
+            <p class="muted" style="margin-bottom:16px">Estudio privado solo por invitación para colaboradores de la revista.</p>
+            <form id="form-login">
+              <label>Correo electrónico
+                <input id="login-email" type="email" required autocomplete="email" placeholder="nombre@correo.com" />
+              </label>
+              <label>Contraseña
+                <input id="login-password" type="password" required autocomplete="current-password" />
+              </label>
+              <div class="actions-end">
+                <button type="submit" class="btn-primary" style="width:100%">Entrar al estudio</button>
+              </div>
+            </form>
+            <p id="login-cf-hint" class="hint hidden">Este dominio está protegido con Cloudflare Access. Si ya recibiste tu código por correo pero ves esta pantalla, pide a un administrador que registre tu invitación.</p>
+          </div>
+
+          <div id="auth-card-invite" class="card auth-card hidden">
+            <div class="issue-num">Invitación editorial</div>
+            <h1 style="margin:4px 0 8px">Bienvenido al equipo</h1>
+            <p id="invite-summary" class="muted" style="margin-bottom:16px"></p>
+            <form id="form-accept-invite">
+              <label>Tu nombre
+                <input id="invite-name" type="text" required />
+              </label>
+              <label>Crea una contraseña (mínimo 8 caracteres)
+                <input id="invite-password" type="password" required minlength="8" autocomplete="new-password" />
+              </label>
+              <div class="actions-end">
+                <button type="submit" class="btn-primary" style="width:100%">Activar cuenta y entrar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista Admin: Equipo e Invitaciones -->
+      <section id="view-admin" class="view hidden">
+        <div class="catalog-toolbar">
+          <div>
+            <h1>Equipo y acceso por invitación</h1>
+            <p class="muted">Gestiona colaboradores, roles editoriales e invitaciones privadas.</p>
+          </div>
+          <button id="btn-close-admin" class="btn-subtle">← Volver al catálogo</button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="stack">
+            <div class="card">
+              <h2>Invitar colaborador</h2>
+              <form id="form-create-invite">
+                <div class="form-row two-col">
+                  <label>Correo electrónico
+                    <input id="adm-inv-email" type="email" required placeholder="colaborador@correo.com" />
+                  </label>
+                  <label>Nombre
+                    <input id="adm-inv-name" type="text" placeholder="Ej. Ana López" />
+                  </label>
+                </div>
+                <div class="form-row two-col">
+                  <label>Rol editorial
+                    <select id="adm-inv-role">
+                      <option value="revisor">Revisor (visto bueno de listas)</option>
+                      <option value="editor">Editor (temas, curación y exportación A5)</option>
+                      <option value="admin">Administrador (control total)</option>
+                    </select>
+                  </label>
+                  <label>Vigencia (días)
+                    <input id="adm-inv-days" type="number" min="1" max="30" value="7" />
+                  </label>
+                </div>
+                <div class="actions-end">
+                  <button type="submit" class="btn-primary">Generar enlace de invitación</button>
+                </div>
+              </form>
+              <div id="adm-new-invite-box" class="alert-item alert-info hidden" style="margin-top:12px"></div>
+            </div>
+
+            <div class="card">
+              <h2>Mi contraseña local</h2>
+              <p class="muted" style="margin-bottom:10px">Opcional como respaldo si entras sin Cloudflare Access.</p>
+              <form id="form-set-password" class="form-row two-col" style="align-items:end">
+                <label style="margin:0">Nueva contraseña (mín. 8 caracteres)
+                  <input id="adm-my-password" type="password" minlength="8" required />
+                </label>
+                <button type="submit" class="btn-subtle">Guardar contraseña</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <h2>Estado de seguridad</h2>
+              <div id="adm-security-status" class="muted"></div>
+            </div>
+
+            <div class="card">
+              <h2>Colaboradores activos</h2>
+              <div id="adm-users-list" class="stack" style="gap:8px"></div>
+            </div>
+
+            <div class="card">
+              <h2>Invitaciones pendientes</h2>
+              <div id="adm-invites-list" class="stack" style="gap:8px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Vista 1: Catálogo de números -->
       <section id="view-catalog" class="view">
         <div class="catalog-toolbar">

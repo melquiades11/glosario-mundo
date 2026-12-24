@@ -1,16 +1,24 @@
-"""Servidor web local (FastAPI) para el repositorio de números y estudio editorial."""
+"""Servidor web local y colaborativo (FastAPI) con acceso por invitación, RBAC y Cloudflare Access."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from .auth import (
+    SESSION_COOKIE_NAME,
+    SESSION_TTL_SECONDS,
+    AuthManager,
+    UserRecord,
+    UserRole,
+    UserStatus,
+)
 from .curation import (
     apply_imported_theme_json,
     apply_small_model_updates,
@@ -42,10 +50,11 @@ from .validator import validate_issue, validate_word_list
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
-app = FastAPI(title="Revista de Sopa de Letras — Estudio Editorial")
+app = FastAPI(title="Glosario del mundo — Estudio Editorial")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 store = IssueStore()
+auth = AuthManager()
 
 
 class CreateIssueRequest(BaseModel):
@@ -95,6 +104,86 @@ class GenerateRequest(BaseModel):
     only_approved: bool = False
 
 
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class AcceptInviteRequest(BaseModel):
+    token: str
+    name: str
+    password: str
+
+
+class SetPasswordRequest(BaseModel):
+    password: str
+
+
+class CreateInviteRequest(BaseModel):
+    email: str
+    name: str = ""
+    role: UserRole = UserRole.REVISOR
+    valid_days: int = 7
+
+
+class UpdateUserRequest(BaseModel):
+    role: Optional[UserRole] = None
+    status: Optional[UserStatus] = None
+    name: Optional[str] = None
+
+
+def _is_https_request(request: Request) -> bool:
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    return proto.lower() == "https"
+
+
+def _resolve_optional_user(request: Request) -> Optional[UserRecord]:
+    # 1. Verificación criptográfica de Cloudflare Access JWT si viene presente
+    cf_jwt = request.headers.get("cf-access-jwt-assertion", "").strip()
+    if cf_jwt:
+        cf_user = auth.resolve_cloudflare_user(cf_jwt)
+        if cf_user:
+            return cf_user
+
+    # 2. Sesión firmada propia (cookie HttpOnly)
+    cookie_token = request.cookies.get(SESSION_COOKIE_NAME, "")
+    if cookie_token:
+        cookie_user = auth.verify_session_token(cookie_token)
+        if cookie_user:
+            return cookie_user
+
+    # 3. Modo local sin login: únicamente localhost directo SIN encabezados de proxy Cloudflare
+    via_cloudflare = bool(request.headers.get("cf-connecting-ip") or request.headers.get("cf-ray"))
+    client_host = request.client.host if request.client else ""
+    is_local_direct = (client_host in ("127.0.0.1", "::1", "testclient")) and not via_cloudflare
+    if is_local_direct and not auth.auth_required():
+        return auth.get_user(auth.admin_email())
+
+    return None
+
+
+def require_user(request: Request) -> UserRecord:
+    user = _resolve_optional_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Inicia sesión o acepta una invitación para acceder.")
+    return user
+
+
+def require_editor(user: UserRecord = Depends(require_user)) -> UserRecord:
+    if user.role not in (UserRole.ADMIN, UserRole.EDITOR):
+        raise HTTPException(
+            status_code=403,
+            detail="Tu rol de revisor solo permite revisar y aprobar listas.",
+        )
+    return user
+
+
+def require_admin(user: UserRecord = Depends(require_user)) -> UserRecord:
+    if user.role != UserRole.ADMIN:
+        raise HTTPException(status_code=403, detail="Solo un administrador puede realizar esta acción.")
+    return user
+
+
 def _load_or_404(issue_id: str) -> Issue:
     try:
         return store.load_issue(issue_id)
@@ -102,18 +191,159 @@ def _load_or_404(issue_id: str) -> Issue:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
+def _public_user_dict(user: UserRecord) -> dict:
+    return {
+        "email": user.email,
+        "name": user.name,
+        "role": user.role.value,
+        "status": user.status.value,
+        "has_password": bool(user.password_hash),
+    }
+
+
 @app.get("/", response_class=HTMLResponse)
-def index_page() -> HTMLResponse:
+@app.get("/login", response_class=HTMLResponse)
+@app.get("/invite/{token}", response_class=HTMLResponse)
+def index_page(token: str = "") -> HTMLResponse:
     return HTMLResponse((STATIC_DIR / "index.html").read_text(encoding="utf-8"))
 
 
+@app.get("/api/health")
+def api_health() -> dict:
+    return {"ok": True}
+
+
+# ==================== AUTH & ADMIN ====================
+
+
+@app.get("/api/auth/me")
+def api_auth_me(request: Request) -> dict:
+    user = _resolve_optional_user(request)
+    cf_jwt_present = bool(request.headers.get("cf-access-jwt-assertion"))
+    return {
+        "authenticated": user is not None,
+        "user": _public_user_dict(user) if user else None,
+        "auth_required": auth.auth_required(),
+        "cf_access_enabled": bool(auth.cf_team_domain() and auth.cf_access_aud()),
+        "cf_jwt_present": cf_jwt_present,
+    }
+
+
+@app.post("/api/auth/login")
+def api_auth_login(req: LoginRequest, request: Request, response: Response) -> dict:
+    user = auth.authenticate_password(req.email, req.password)
+    if not user:
+        raise HTTPException(status_code=401, detail="Correo o contraseña incorrectos, o cuenta suspendida.")
+    token = auth.create_session_token(user.email)
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        max_age=SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+    )
+    return {"user": _public_user_dict(user)}
+
+
+@app.post("/api/auth/logout")
+def api_auth_logout(response: Response) -> dict:
+    response.delete_cookie(SESSION_COOKIE_NAME)
+    return {"ok": True}
+
+
+@app.get("/api/auth/invite/{token}")
+def api_get_invite(token: str) -> dict:
+    inv = auth.get_invitation(token)
+    if not inv:
+        raise HTTPException(status_code=404, detail="Esta invitación no es válida, ya fue usada o expiró.")
+    return {
+        "email": inv.email,
+        "name": inv.name,
+        "role": inv.role.value,
+        "expires_at": inv.expires_at,
+    }
+
+
+@app.post("/api/auth/accept-invite")
+def api_accept_invite(req: AcceptInviteRequest, request: Request, response: Response) -> dict:
+    try:
+        user = auth.accept_invitation(req.token, req.name, req.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    token = auth.create_session_token(user.email)
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        max_age=SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="lax",
+        secure=_is_https_request(request),
+    )
+    return {"user": _public_user_dict(user)}
+
+
+@app.post("/api/auth/set-password")
+def api_set_password(req: SetPasswordRequest, user: UserRecord = Depends(require_user)) -> dict:
+    try:
+        auth.set_password(user.email, req.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True}
+
+
+@app.get("/api/admin/users")
+def api_admin_list_users(_: UserRecord = Depends(require_admin)) -> dict:
+    return auth.list_users_and_invites()
+
+
+@app.post("/api/admin/invitations")
+def api_admin_create_invite(
+    req: CreateInviteRequest, admin: UserRecord = Depends(require_admin)
+) -> dict:
+    try:
+        return auth.create_invitation(
+            email=req.email,
+            name=req.name,
+            role=req.role,
+            created_by=admin.email,
+            valid_days=req.valid_days,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.delete("/api/admin/invitations/{token}")
+def api_admin_revoke_invite(token: str, _: UserRecord = Depends(require_admin)) -> dict:
+    auth.revoke_invitation(token)
+    return {"revoked": token}
+
+
+@app.patch("/api/admin/users/{email}")
+def api_admin_update_user(
+    email: str, req: UpdateUserRequest, _: UserRecord = Depends(require_admin)
+) -> dict:
+    try:
+        updated = auth.update_user(email, role=req.role, status=req.status, name=req.name)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return _public_user_dict(updated)
+
+
+# ==================== ISSUES & WORKFLOW ====================
+
+
 @app.get("/api/issues")
-def api_list_issues() -> list[dict]:
+def api_list_issues(_: UserRecord = Depends(require_user)) -> list[dict]:
     return store.list_issues()
 
 
 @app.post("/api/issues")
-def api_create_issue(req: CreateIssueRequest) -> dict:
+def api_create_issue(
+    req: CreateIssueRequest, _: UserRecord = Depends(require_editor)
+) -> dict:
     issue_id = f"num-{req.number:03d}-{slugify(req.title)[:24]}"
     if store.issue_file(issue_id).exists():
         raise HTTPException(status_code=409, detail=f"Ya existe un número con id '{issue_id}'.")
@@ -130,7 +360,7 @@ def api_create_issue(req: CreateIssueRequest) -> dict:
 
 
 @app.get("/api/issues/{issue_id}")
-def api_get_issue(issue_id: str) -> dict:
+def api_get_issue(issue_id: str, _: UserRecord = Depends(require_user)) -> dict:
     issue = _load_or_404(issue_id)
     validation = validate_issue(issue)
     bundle = store.load_puzzles(issue_id)
@@ -147,7 +377,11 @@ def api_get_issue(issue_id: str) -> dict:
 
 
 @app.patch("/api/issues/{issue_id}")
-def api_update_issue(issue_id: str, req: UpdateIssueMetaRequest) -> dict:
+def api_update_issue(
+    issue_id: str,
+    req: UpdateIssueMetaRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     for key in req.model_fields_set:
         value = getattr(req, key)
@@ -158,14 +392,19 @@ def api_update_issue(issue_id: str, req: UpdateIssueMetaRequest) -> dict:
 
 
 @app.delete("/api/issues/{issue_id}")
-def api_delete_issue(issue_id: str) -> dict:
+def api_delete_issue(issue_id: str, _: UserRecord = Depends(require_admin)) -> dict:
     _load_or_404(issue_id)
     store.delete_issue(issue_id)
     return {"deleted": issue_id}
 
 
 @app.patch("/api/issues/{issue_id}/themes/{theme_index}")
-def api_update_theme(issue_id: str, theme_index: int, req: UpdateThemeRequest) -> dict:
+def api_update_theme(
+    issue_id: str,
+    theme_index: int,
+    req: UpdateThemeRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
@@ -178,7 +417,11 @@ def api_update_theme(issue_id: str, theme_index: int, req: UpdateThemeRequest) -
 
 @app.patch("/api/issues/{issue_id}/themes/{theme_index}/lists/{list_index}")
 def api_update_list(
-    issue_id: str, theme_index: int, list_index: int, req: UpdateListRequest
+    issue_id: str,
+    theme_index: int,
+    list_index: int,
+    req: UpdateListRequest,
+    _: UserRecord = Depends(require_user),
 ) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
@@ -220,7 +463,9 @@ def api_update_list(
 
 
 @app.post("/api/issues/{issue_id}/themes/{theme_index}/approve-valid")
-def api_approve_valid_in_theme(issue_id: str, theme_index: int) -> dict:
+def api_approve_valid_in_theme(
+    issue_id: str, theme_index: int, _: UserRecord = Depends(require_user)
+) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
@@ -242,7 +487,9 @@ def api_approve_valid_in_theme(issue_id: str, theme_index: int) -> dict:
 
 
 @app.get("/api/issues/{issue_id}/prompts/large/{theme_index}")
-def api_prompt_large(issue_id: str, theme_index: int) -> dict:
+def api_prompt_large(
+    issue_id: str, theme_index: int, _: UserRecord = Depends(require_editor)
+) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
@@ -251,13 +498,22 @@ def api_prompt_large(issue_id: str, theme_index: int) -> dict:
 
 
 @app.get("/api/issues/{issue_id}/prompts/small")
-def api_prompt_small(issue_id: str, theme_index: Optional[int] = None) -> dict:
+def api_prompt_small(
+    issue_id: str,
+    theme_index: Optional[int] = None,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     return {"prompt": build_small_model_prompt(issue, theme_index=theme_index)}
 
 
 @app.post("/api/issues/{issue_id}/import/theme/{theme_index}")
-def api_import_theme(issue_id: str, theme_index: int, req: ImportJsonRequest) -> dict:
+def api_import_theme(
+    issue_id: str,
+    theme_index: int,
+    req: ImportJsonRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     try:
         text = req.raw_json.strip()
@@ -273,7 +529,9 @@ def api_import_theme(issue_id: str, theme_index: int, req: ImportJsonRequest) ->
 
 
 @app.post("/api/issues/{issue_id}/run/large-agy/{theme_index}")
-def api_run_large_agy(issue_id: str, theme_index: int) -> dict:
+def api_run_large_agy(
+    issue_id: str, theme_index: int, _: UserRecord = Depends(require_editor)
+) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
@@ -287,7 +545,11 @@ def api_run_large_agy(issue_id: str, theme_index: int) -> dict:
 
 
 @app.post("/api/issues/{issue_id}/run/small-api")
-def api_run_small_api(issue_id: str, theme_index: Optional[int] = None) -> dict:
+def api_run_small_api(
+    issue_id: str,
+    theme_index: Optional[int] = None,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     try:
         result = run_small_model_via_api(issue, theme_index=theme_index)
@@ -298,7 +560,11 @@ def api_run_small_api(issue_id: str, theme_index: Optional[int] = None) -> dict:
 
 
 @app.post("/api/issues/{issue_id}/import/small-updates")
-def api_import_small(issue_id: str, req: ImportJsonRequest) -> dict:
+def api_import_small(
+    issue_id: str,
+    req: ImportJsonRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     try:
         text = req.raw_json.strip()
@@ -320,6 +586,7 @@ def api_preview_single_list(
     list_index: int,
     solution: bool = False,
     seed: Optional[int] = None,
+    _: UserRecord = Depends(require_user),
 ) -> dict:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
@@ -359,7 +626,11 @@ def api_preview_single_list(
 
 
 @app.post("/api/issues/{issue_id}/generate")
-def api_generate_issue(issue_id: str, req: GenerateRequest) -> dict:
+def api_generate_issue(
+    issue_id: str,
+    req: GenerateRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
     issue = _load_or_404(issue_id)
     try:
         bundle = generate_issue_puzzles(issue, only_approved=req.only_approved)
@@ -371,13 +642,15 @@ def api_generate_issue(issue_id: str, req: GenerateRequest) -> dict:
 
 
 @app.get("/api/issues/{issue_id}/svg/cover-main")
-def api_svg_cover_main(issue_id: str) -> Response:
+def api_svg_cover_main(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
     issue = _load_or_404(issue_id)
     return Response(content=render_main_cover_svg(issue), media_type="image/svg+xml")
 
 
 @app.get("/api/issues/{issue_id}/svg/section/{theme_index}")
-def api_svg_section_cover(issue_id: str, theme_index: int) -> Response:
+def api_svg_section_cover(
+    issue_id: str, theme_index: int, _: UserRecord = Depends(require_user)
+) -> Response:
     issue = _load_or_404(issue_id)
     theme = next((t for t in issue.themes if t.index == theme_index), None)
     if not theme:
@@ -386,13 +659,13 @@ def api_svg_section_cover(issue_id: str, theme_index: int) -> Response:
 
 
 @app.get("/api/issues/{issue_id}/svg/cover-solutions")
-def api_svg_solutions_cover(issue_id: str) -> Response:
+def api_svg_solutions_cover(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
     issue = _load_or_404(issue_id)
     return Response(content=render_solutions_cover_svg(issue), media_type="image/svg+xml")
 
 
 @app.get("/api/issues/{issue_id}/svg/dotted-page")
-def api_svg_dotted_page(issue_id: str) -> Response:
+def api_svg_dotted_page(issue_id: str, _: UserRecord = Depends(require_user)) -> Response:
     _load_or_404(issue_id)
     return Response(content=render_dotted_notes_page_svg(), media_type="image/svg+xml")
 
@@ -403,6 +676,7 @@ def api_svg_puzzle(
     global_index: int,
     solution: bool = False,
     grid_only: bool = False,
+    _: UserRecord = Depends(require_user),
 ) -> Response:
     issue = _load_or_404(issue_id)
     bundle = store.load_puzzles(issue_id)
@@ -420,7 +694,7 @@ def api_svg_puzzle(
 
 
 @app.get("/api/issues/{issue_id}/pdf")
-def api_download_pdf(issue_id: str) -> FileResponse:
+def api_download_pdf(issue_id: str, _: UserRecord = Depends(require_user)) -> FileResponse:
     _load_or_404(issue_id)
     pdf_path = store.output_dir(issue_id) / "preview" / f"{issue_id}-a5-preview.pdf"
     if not pdf_path.exists():

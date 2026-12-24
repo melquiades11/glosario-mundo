@@ -17,9 +17,15 @@ Herramienta local para gestionar el catálogo de números de la revista, curar g
 
 ```bash
 cd /home/oscar-isaac/.gemini/antigravity/scratch/revista-sopa-de-letras
-cp .env.example .env   # Configura aquí la API de tu modelo pequeño (Nivel 2)
-uv run sopa serve      # Abre por defecto en http://127.0.0.1:8123
+cp .env.example .env   # Configura API Nivel 2 y variables de Cloudflare Access/Tunnel
+uv run sopa serve      # Abre en http://127.0.0.1:8123
+./scripts/start-tunnel.sh  # Publica en https://glosario-mundo.nativodigital-oi.com
 ```
+
+## Acceso colaborativo y seguridad (Cloudflare Zero Trust + Invitaciones)
+
+- **Borde (Cloudflare Zero Trust Access):** `https://glosario-mundo.nativodigital-oi.com` exige autenticación por **PIN de un solo uso al correo electrónico** únicamente para correos incluidos en la política reutilizable **«Glosario del mundo - Invitados»**.
+- **Aplicación (RBAC e invitaciones):** verifica criptográficamente el encabezado JWT `Cf-Access-Jwt-Assertion` contra `nativodigital.cloudflareaccess.com/cdn-cgi/access/certs` y administra roles (`admin`, `editor`, `revisor`) e invitaciones privadas desde el panel **Equipo y acceso**.
 
 ## Arquitectura en 3 niveles
 

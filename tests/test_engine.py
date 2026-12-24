@@ -186,3 +186,51 @@ def test_web_api_catalog_and_crud(tmp_path: Path, monkeypatch) -> None:
     assert r_patch.status_code == 200
     assert r_patch.json()["status"] == "en_formacion"
     assert r_patch.json()["links"]["amazon"] == "https://amazon.com/dp/B000000000"
+
+
+def test_invitation_auth_and_rbac(tmp_path: Path, monkeypatch) -> None:
+    from sopa_editorial import web
+    from sopa_editorial.auth import AuthManager
+
+    monkeypatch.setenv("AUTH_REQUIRED", "true")
+    monkeypatch.setenv("ADMIN_EMAIL", "admin@test.local")
+    test_auth = AuthManager(tmp_path / "auth")
+    test_store = IssueStore(tmp_path / "issues")
+    monkeypatch.setattr(web, "auth", test_auth)
+    monkeypatch.setattr(web, "store", test_store)
+    client = TestClient(app)
+
+    # Sin sesión -> 401
+    assert client.get("/api/issues").status_code == 401
+
+    # Admin configura contraseña e inicia sesión
+    test_auth.set_password("admin@test.local", "supersecret123")
+    r_login = client.post(
+        "/api/auth/login",
+        json={"email": "admin@test.local", "password": "supersecret123"},
+    )
+    assert r_login.status_code == 200
+    assert r_login.json()["user"]["role"] == "admin"
+
+    # Admin crea invitación para un revisor
+    r_inv = client.post(
+        "/api/admin/invitations",
+        json={"email": "revisor@test.local", "name": "Ana Revisor", "role": "revisor"},
+    )
+    assert r_inv.status_code == 200
+    token = r_inv.json()["token"]
+
+    # Revisor acepta invitación en cliente separado
+    rev_client = TestClient(app)
+    assert rev_client.get(f"/api/auth/invite/{token}").status_code == 200
+    r_acc = rev_client.post(
+        "/api/auth/accept-invite",
+        json={"token": token, "name": "Ana Revisor", "password": "mipassword99"},
+    )
+    assert r_acc.status_code == 200
+    assert r_acc.json()["user"]["role"] == "revisor"
+
+    # Revisor puede listar números, pero no crear números ni entrar a admin (403)
+    assert rev_client.get("/api/issues").status_code == 200
+    assert rev_client.post("/api/issues", json={"number": 2, "title": "X"}).status_code == 403
+    assert rev_client.get("/api/admin/users").status_code == 403

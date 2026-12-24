@@ -1,4 +1,6 @@
 const state = {
+  user: null,
+  authMeta: null,
   issues: [],
   filterStatus: "all",
   currentIssueId: null,
@@ -143,6 +145,8 @@ function renderCatalog() {
 
 function showCatalogView() {
   state.currentIssueId = null;
+  $("#view-auth").classList.add("hidden");
+  $("#view-admin").classList.add("hidden");
   $("#view-catalog").classList.remove("hidden");
   $("#view-issue").classList.add("hidden");
   $("#btn-back-catalog").classList.add("hidden");
@@ -150,6 +154,209 @@ function showCatalogView() {
   $("#header-title").textContent = "Repositorio Editorial";
   $("#header-subtitle").textContent = "A5 · 15×15 · Affinity Publisher";
   loadCatalog();
+}
+
+/* ==================== AUTH Y PANEL ADMIN ==================== */
+
+function roleLabel(r) {
+  return { admin: "Admin", editor: "Editor", revisor: "Revisor" }[r] || r;
+}
+
+function applyRoleChrome() {
+  const user = state.user;
+  const isAdmin = user?.role === "admin";
+  const canEdit = user?.role === "admin" || user?.role === "editor";
+  $("#btn-open-admin").classList.toggle("hidden", !isAdmin);
+  $("#btn-new-issue").classList.toggle("hidden", !canEdit);
+  $("#btn-logout").classList.toggle("hidden", !user || !state.authMeta?.auth_required);
+  if (user) {
+    $("#user-pill").textContent = `${user.name} · ${roleLabel(user.role)}`;
+    $("#user-pill").classList.remove("hidden");
+  } else {
+    $("#user-pill").classList.add("hidden");
+  }
+}
+
+async function openAdminView() {
+  state.currentIssueId = null;
+  $("#view-auth").classList.add("hidden");
+  $("#view-catalog").classList.add("hidden");
+  $("#view-issue").classList.add("hidden");
+  $("#view-admin").classList.remove("hidden");
+  $("#btn-back-catalog").classList.remove("hidden");
+  $("#issue-tabs").classList.add("hidden");
+  $("#header-title").textContent = "Equipo y acceso";
+  $("#header-subtitle").textContent = "Administración";
+  await refreshAdminData();
+}
+
+async function refreshAdminData() {
+  const data = await api("/api/admin/users");
+  const sec = data.security;
+  $("#adm-security-status").innerHTML = `
+    <p style="margin:0 0 6px"><strong>Dominio público:</strong> <code>${escapeHtml(sec.public_url)}</code></p>
+    <p style="margin:0 0 6px"><strong>Cloudflare Access JWT:</strong> ${
+      sec.cf_access_enabled
+        ? `<span class="status-badge status-aprobada">Verificado (${escapeHtml(sec.cf_team_domain)})</span>`
+        : `<span class="status-badge status-revision">Pendiente de CF_ACCESS_AUD</span>`
+    }</p>
+    <p style="margin:0"><strong>Autenticación obligatoria:</strong> ${
+      sec.auth_required
+        ? `<span class="status-badge status-aprobada">Activa</span>`
+        : `<span class="status-badge status-borrador">Solo en proxy externo (local libre)</span>`
+    }</p>
+  `;
+
+  $("#adm-users-list").innerHTML = data.users
+    .map(
+      (u) => `
+      <div class="team-row">
+        <div>
+          <strong>${escapeHtml(u.name)}</strong> <span class="muted">(${escapeHtml(u.email)})</span>
+          <div class="hint" style="margin:2px 0 0">Estado: ${u.status === "active" ? "Activo" : "Suspendido"}${u.last_login ? ` · Último acceso: ${escapeHtml(u.last_login)}` : ""}</div>
+        </div>
+        <div class="team-row-actions">
+          <select class="adm-role-select" data-user-email="${escapeHtml(u.email)}">
+            <option value="revisor" ${u.role === "revisor" ? "selected" : ""}>Revisor</option>
+            <option value="editor" ${u.role === "editor" ? "selected" : ""}>Editor</option>
+            <option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option>
+          </select>
+          <button class="btn-subtle btn-sm adm-toggle-status" data-user-email="${escapeHtml(u.email)}" data-next-status="${u.status === "active" ? "suspended" : "active"}">
+            ${u.status === "active" ? "Suspender" : "Reactivar"}
+          </button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  $("#adm-invites-list").innerHTML = data.invitations.length
+    ? data.invitations
+        .map(
+          (inv) => `
+          <div class="team-row">
+            <div>
+              <strong>${escapeHtml(inv.name || inv.email)}</strong> <span class="muted">(${escapeHtml(inv.email)})</span>
+              <div class="hint" style="margin:2px 0 0">Rol: ${roleLabel(inv.role)} · Expira: ${escapeHtml(inv.expires_at)}</div>
+            </div>
+            <div class="team-row-actions">
+              <button class="btn-subtle btn-sm adm-copy-invite" data-invite-url="${escapeHtml(inv.invite_url)}">Copiar enlace</button>
+              <button class="btn-subtle btn-sm adm-revoke-invite" data-invite-token="${escapeHtml(inv.token)}">Revocar</button>
+            </div>
+          </div>
+        `
+        )
+        .join("")
+    : `<p class="muted">No hay invitaciones pendientes.</p>`;
+
+  $$(".adm-role-select").forEach((sel) => {
+    sel.addEventListener("change", async () => {
+      try {
+        await api(`/api/admin/users/${encodeURIComponent(sel.dataset.userEmail)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ role: sel.value }),
+        });
+        toast("Rol actualizado");
+        await refreshAdminData();
+      } catch (err) {
+        toast(err.message);
+        await refreshAdminData();
+      }
+    });
+  });
+
+  $$(".adm-toggle-status").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await api(`/api/admin/users/${encodeURIComponent(btn.dataset.userEmail)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: btn.dataset.nextStatus }),
+        });
+        toast("Estado del colaborador actualizado");
+        await refreshAdminData();
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+  });
+
+  $$(".adm-copy-invite").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(btn.dataset.inviteUrl);
+      toast("Enlace de invitación copiado");
+    });
+  });
+
+  $$(".adm-revoke-invite").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await api(`/api/admin/invitations/${encodeURIComponent(btn.dataset.inviteToken)}`, {
+        method: "DELETE",
+      });
+      toast("Invitación revocada");
+      await refreshAdminData();
+    });
+  });
+}
+
+async function bootstrapApp() {
+  const path = window.location.pathname;
+  const inviteMatch = path.match(/^\/invite\/([^/]+)$/);
+
+  if (inviteMatch) {
+    const token = inviteMatch[1];
+    $("#view-catalog").classList.add("hidden");
+    $("#view-issue").classList.add("hidden");
+    $("#view-admin").classList.add("hidden");
+    $("#view-auth").classList.remove("hidden");
+    $("#auth-card-login").classList.add("hidden");
+    $("#btn-new-issue").classList.add("hidden");
+    try {
+      const inv = await api(`/api/auth/invite/${encodeURIComponent(token)}`);
+      $("#auth-card-invite").classList.remove("hidden");
+      $("#invite-summary").textContent = `Invitación para ${inv.email} con rol de ${roleLabel(inv.role)}.`;
+      $("#invite-name").value = inv.name || "";
+      $("#form-accept-invite").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await api("/api/auth/accept-invite", {
+            method: "POST",
+            body: JSON.stringify({
+              token,
+              name: $("#invite-name").value.trim(),
+              password: $("#invite-password").value,
+            }),
+          });
+          window.history.replaceState({}, "", "/");
+          await bootstrapApp();
+          toast("Cuenta activada. ¡Bienvenido!");
+        } catch (err) {
+          toast(err.message);
+        }
+      };
+    } catch (err) {
+      $("#auth-card-login").classList.remove("hidden");
+      toast(err.message);
+    }
+    return;
+  }
+
+  const me = await api("/api/auth/me");
+  state.authMeta = me;
+  state.user = me.user;
+  applyRoleChrome();
+
+  if (!me.authenticated) {
+    $("#view-catalog").classList.add("hidden");
+    $("#view-issue").classList.add("hidden");
+    $("#view-admin").classList.add("hidden");
+    $("#view-auth").classList.remove("hidden");
+    $("#auth-card-invite").classList.add("hidden");
+    $("#auth-card-login").classList.remove("hidden");
+    $("#login-cf-hint").classList.toggle("hidden", !me.cf_access_enabled);
+    return;
+  }
+
+  showCatalogView();
 }
 
 /* ==================== ESTUDIO DEL NÚMERO ==================== */
@@ -871,4 +1078,68 @@ $("#viewer-toggle-gridonly").addEventListener("change", () => {
   if (state.viewerAsset.startsWith("puzzle-")) loadSvgAsset(state.viewerAsset);
 });
 
-loadCatalog();
+$("#btn-open-admin").addEventListener("click", openAdminView);
+$("#btn-close-admin").addEventListener("click", showCatalogView);
+
+$("#btn-logout").addEventListener("click", async () => {
+  await api("/api/auth/logout", { method: "POST" });
+  state.user = null;
+  window.location.href = "/login";
+});
+
+$("#form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await api("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: $("#login-email").value.trim(),
+        password: $("#login-password").value,
+      }),
+    });
+    window.history.replaceState({}, "", "/");
+    await bootstrapApp();
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("#form-create-invite").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const inv = await api("/api/admin/invitations", {
+      method: "POST",
+      body: JSON.stringify({
+        email: $("#adm-inv-email").value.trim(),
+        name: $("#adm-inv-name").value.trim(),
+        role: $("#adm-inv-role").value,
+        valid_days: Number($("#adm-inv-days").value) || 7,
+      }),
+    });
+    const box = $("#adm-new-invite-box");
+    box.classList.remove("hidden");
+    box.innerHTML = `<strong>Enlace creado para ${escapeHtml(inv.email)}:</strong><br><code>${escapeHtml(inv.invite_url)}</code><br><small>Recuerda agregar también <strong>${escapeHtml(inv.email)}</strong> a la política de Cloudflare Access para que pueda recibir su PIN por correo.</small>`;
+    $("#adm-inv-email").value = "";
+    $("#adm-inv-name").value = "";
+    await refreshAdminData();
+    toast("Invitación creada");
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("#form-set-password").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await api("/api/auth/set-password", {
+      method: "POST",
+      body: JSON.stringify({ password: $("#adm-my-password").value }),
+    });
+    $("#adm-my-password").value = "";
+    toast("Contraseña guardada");
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+bootstrapApp();
