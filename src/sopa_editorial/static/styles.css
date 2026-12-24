@@ -545,93 +545,70 @@ textarea:focus {
   border-top: 1px solid var(--border);
 }
 
-/* Popover de acciones estilo elementary OS (⋯) */
-.popover-wrap {
-  position: relative;
+/* Panel unificado de Acciones del tema (estilo elementary OS) */
+.modal-workspace {
+  max-width: 1040px;
+  width: 94vw;
 }
-.btn-icon-more {
-  width: 30px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid transparent;
-  background: transparent;
-  border-radius: 6px;
-  color: var(--ink-secondary);
-  font-size: 16px;
-  line-height: 1;
+.workspace-body {
+  padding: 20px 22px;
 }
-.btn-icon-more:hover,
-.btn-icon-more.open {
-  background: var(--slate-bg);
-  border-color: var(--border);
-  color: var(--ink);
+.ta-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
 }
-.popover-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  min-width: 215px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 5px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
-  z-index: 40;
+.ta-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
-.popover-item {
-  width: 100%;
-  justify-content: flex-start;
-  background: transparent;
-  border: none;
-  padding: 7px 10px;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--ink);
-  text-align: left;
-}
-.popover-item:hover {
-  background: #e9f2fd;
-  color: #1659a8;
-}
-.popover-sep {
-  height: 1px;
-  background: var(--border);
-  margin: 4px 6px;
-}
-
-/* Selector de 6 epígrafes */
-.epigraph-toolbar {
+.ta-curation-box {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 14px 0 14px;
-  padding: 10px 12px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
 }
-.epigraph-options-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  max-height: 60vh;
+.ta-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 70vh;
+}
+.ta-sidebar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ta-sidebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ta-epigraph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   overflow-y: auto;
-  padding-right: 2px;
+  padding-right: 4px;
 }
 .epigraph-option-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: 8px;
+  padding: 12px 13px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--surface);
   transition: border-color 0.14s, background 0.14s;
 }
@@ -650,17 +627,24 @@ textarea:focus {
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--ink);
 }
 .epigraph-option-meta {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-secondary);
 }
-@media (max-width: 720px) {
-  .epigraph-options-grid {
+.field-flash {
+  border-color: var(--mint) !important;
+  box-shadow: 0 0 0 2px rgba(40, 163, 117, 0.2) !important;
+}
+@media (max-width: 860px) {
+  .ta-layout {
     grid-template-columns: 1fr;
+  }
+  .ta-sidebar {
+    max-height: none;
   }
 }
 

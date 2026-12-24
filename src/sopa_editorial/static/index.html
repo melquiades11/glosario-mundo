@@ -381,29 +381,69 @@
       </div>
     </dialog>
 
-    <!-- Modal: Selector de 6 epígrafes -->
-    <dialog id="modal-epigraphs" class="modal modal-wide">
-      <div class="modal-body">
-        <div class="modal-header-row">
+    <!-- Modal unificado: Acciones del tema (edición + curación + barra lateral de 6 epígrafes) -->
+    <dialog id="modal-theme-actions" class="modal modal-workspace">
+      <div class="modal-body workspace-body">
+        <div class="modal-header-row" style="margin-bottom:14px">
           <div>
-            <h2 id="epigraph-modal-title" style="margin:0">Explorar epígrafes</h2>
-            <p class="muted" style="font-size:12.5px; margin-top:2px">Elige entre 3 citas literarias en dominio público y 3 redacciones originales estilo «Glosario del mundo».</p>
+            <div id="ta-badge" class="issue-num">Tema 01</div>
+            <h2 id="ta-heading" style="margin:2px 0 0">Acciones del tema</h2>
           </div>
-          <button type="button" id="btn-close-epigraphs" class="btn-subtle btn-sm">Cerrar</button>
+          <button type="button" id="btn-close-ta" class="btn-subtle btn-sm">Cerrar</button>
         </div>
 
-        <div class="epigraph-toolbar">
-          <label class="inline-check" style="font-size:12.5px">
-            <input id="chk-epigraph-wikiquote" type="checkbox" />
-            Incluir búsqueda en Wikiquote (es)
-          </label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap">
-            <button type="button" id="btn-epigraph-shuffle" class="btn-subtle btn-sm" data-tip="Rotar a otro conjunto de 6 propuestas">Otras 6 opciones</button>
-            <button type="button" id="btn-epigraph-ai" class="btn-subtle btn-sm" data-tip="Usa agy CLI local para redactar 3 epígrafes originales a medida de este tema">Redactar 3 con agy CLI</button>
-          </div>
-        </div>
+        <div class="ta-layout">
+          <!-- Columna izquierda: edición directa + curación Nivel 3 -->
+          <div class="ta-main">
+            <label>Título del tema (máx. 32 caracteres para 1 línea)
+              <input id="ta-title" type="text" maxlength="48" />
+            </label>
+            <label>Intención sensorial (referencia «Glosario del mundo»)
+              <textarea id="ta-brief" rows="3" placeholder="Sonidos, olores, texturas y gestos cotidianos..."></textarea>
+            </label>
+            <label>Epígrafe (portada de sección)
+              <textarea id="ta-epigraph" rows="4" placeholder="Escribe un epígrafe o elige una de las 6 propuestas de la barra lateral..."></textarea>
+            </label>
+            <label>Autor / obra del epígrafe (opcional; déjalo vacío si es original)
+              <input id="ta-epigraph-author" type="text" placeholder="Ej. Antonio Machado · Campos de Castilla" />
+            </label>
 
-        <div id="epigraph-options-grid" class="epigraph-options-grid"></div>
+            <div class="actions-end" style="margin-top:4px">
+              <button type="button" id="btn-ta-save" class="btn-primary" data-tip="Guarda título, intención sensorial, epígrafe y autor de este tema">Guardar cambios</button>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="ta-curation-box">
+              <div>
+                <h3 style="margin:0 0 3px">Curación de las 10 listas (Nivel 3)</h3>
+                <p class="muted" style="font-size:12.5px">Genera o importa las 10 listas × 20 palabras de este tema.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button type="button" id="btn-ta-run-agy" class="btn-subtle" data-tip="Ejecuta agy CLI en este equipo para curar las 10 listas de este tema">Curar listas con agy CLI</button>
+                <button type="button" id="btn-ta-prompt-json" class="btn-subtle" data-tip="Copia el prompt literario de Nivel 3 o pega el JSON de otro modelo">Prompt / JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra lateral derecha: selector de 6 epígrafes -->
+          <aside class="ta-sidebar">
+            <div class="ta-sidebar-head">
+              <div>
+                <h3 style="margin:0">Propuestas de epígrafe (6)</h3>
+                <p class="muted" style="font-size:12px">3 citas en dominio público + 3 originales</p>
+              </div>
+              <div class="ta-sidebar-controls">
+                <label class="inline-check" style="font-size:11.5px; color:var(--ink-secondary)">
+                  <input id="chk-ta-wikiquote" type="checkbox" /> Wikiquote
+                </label>
+                <button type="button" id="btn-ta-shuffle" class="btn-subtle btn-sm" data-tip="Ver otras 6 propuestas de epígrafe">Otras 6</button>
+                <button type="button" id="btn-ta-epigraph-ai" class="btn-subtle btn-sm" data-tip="Redactar 3 epígrafes originales a medida usando agy CLI">3 con agy</button>
+              </div>
+            </div>
+            <div id="ta-epigraph-list" class="ta-epigraph-list"></div>
+          </aside>
+        </div>
       </div>
     </dialog>
 
