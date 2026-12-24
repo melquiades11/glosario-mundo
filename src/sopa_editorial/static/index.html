@@ -23,10 +23,11 @@
       </div>
 
       <nav id="issue-tabs" class="segmented hidden" aria-label="Flujo editorial">
-        <button data-tab="meta" class="seg-btn active" data-tip-pos="bottom" data-tip="Datos del número, enlaces de Amazon/TikTok Shop y ajustes de preprensa A5 CMYK">Ficha y ventas</button>
+        <button data-tab="meta" class="seg-btn active" data-tip-pos="bottom" data-tip="Datos del número, enlaces de Amazon/TikTok Shop y ajustes de preprensa CMYK">Ficha y ventas</button>
         <button data-tab="themes" class="seg-btn" data-tip-pos="bottom" data-tip="Ver o editar los 8 temas, epígrafes y lanzar curación con agy CLI">1. Temas (8)</button>
         <button data-tab="lists" class="seg-btn" data-tip-pos="bottom" data-tip="Revisar, editar y dar visto bueno a las 80 listas de 20 palabras">2. Visto bueno (80)</button>
-        <button data-tab="export" class="seg-btn" data-tip-pos="bottom" data-tip="Generar rejillas 15×15, portadas, hojas punteadas y paquete Affinity Publisher CMYK en Media Carta y A5">3. Producción</button>
+        <button data-tab="anecdote" class="seg-btn" data-tip-pos="bottom" data-tip="Escribir la anécdota (1 a 3 páginas) que va entre las sopas de letras y las respuestas">3. Anécdota</button>
+        <button data-tab="export" class="seg-btn" data-tip-pos="bottom" data-tip="Generar rejillas 15×15, portadas, anécdota, hojas punteadas y paquete Affinity Publisher CMYK">4. Producción</button>
       </nav>
 
       <div class="headerbar-right">
@@ -118,6 +119,23 @@
                 </div>
               </form>
               <div id="adm-new-invite-box" class="alert-item alert-info hidden" style="margin-top:12px"></div>
+            </div>
+
+            <div class="card">
+              <h2>Correo de contacto para anécdotas</h2>
+              <p class="muted" style="margin-bottom:10px">Se imprime al final de la anécdota en todos los números (PDF y Affinity Publisher).</p>
+              <form id="form-editorial-settings">
+                <label>Correo electrónico de contacto
+                  <input id="adm-contact-email" type="email" placeholder="anecdotas@glosariodelmundo.com (opcional por ahora)" />
+                </label>
+                <label>Leyenda de invitación al lector
+                  <input id="adm-anecdote-cta" type="text" placeholder="Comparte tus anécdotas a nuestro correo" />
+                </label>
+                <p id="adm-cta-preview" class="hint" style="margin:0 0 10px"></p>
+                <div class="actions-end">
+                  <button type="submit" class="btn-primary btn-sm">Guardar contacto</button>
+                </div>
+              </form>
             </div>
 
             <div class="card">
@@ -283,7 +301,67 @@
           </div>
         </div>
 
-        <!-- Tab: 3. Producción (Media Carta y A5) -->
+        <!-- Tab: 3. Anécdota (entre sopas y respuestas) -->
+        <div id="tab-anecdote" class="tab-panel hidden">
+          <div class="anecdote-layout">
+            <div class="card">
+              <div class="actions-between" style="margin-bottom:12px">
+                <div>
+                  <h2 style="margin:0 0 2px">Anécdota del número</h2>
+                  <p class="muted" style="font-size:12.5px">Texto breve (1 a 3 páginas) ubicado entre la sopa Nº 80 y la portada de respuestas.</p>
+                </div>
+                <label class="inline-check" data-tip="Activa o desactiva esta sección en el PDF y paquete de Affinity Publisher">
+                  <input id="anec-enabled" type="checkbox" checked /> Incluir
+                </label>
+              </div>
+
+              <label>Título de la anécdota
+                <input id="anec-title" type="text" placeholder="Ej. El café que olvidamos en la esquina" />
+              </label>
+
+              <label>Cuerpo del texto (separa párrafos con una línea en blanco)
+                <textarea id="anec-body" rows="16" placeholder="Escribe aquí la anécdota... El maquetador la acomodará automáticamente entre 1 y 3 páginas en Media Carta y A5."></textarea>
+              </label>
+
+              <div class="form-row two-col" style="align-items:center">
+                <label style="margin:0">Límite de páginas
+                  <select id="anec-max-pages">
+                    <option value="1">Hasta 1 página</option>
+                    <option value="2">Hasta 2 páginas</option>
+                    <option value="3" selected>Hasta 3 páginas</option>
+                  </select>
+                </label>
+                <div id="anec-stats" class="muted" style="font-size:12.5px">0 palabras · 0 páginas</div>
+              </div>
+
+              <div class="anec-cta-box">
+                <span class="theme-field-label">Leyenda al final de la anécdota</span>
+                <p id="anec-cta-preview" class="theme-read-epigraph" style="margin-top:4px"></p>
+                <span class="hint" style="margin:4px 0 0">Puedes cambiar el correo en <strong>Equipo y acceso → Correo de contacto</strong>.</span>
+              </div>
+
+              <div class="actions-between" style="margin-top:14px">
+                <button id="btn-anec-preview" class="btn-subtle" data-tip="Previsualizar cómo quedan las páginas de la anécdota en Media Carta o A5">Actualizar vista previa</button>
+                <button id="btn-anec-save" class="btn-primary" data-tip="Guardar título y texto de la anécdota en este número">Guardar anécdota</button>
+              </div>
+            </div>
+
+            <div class="card viewer-stage anecdote-preview-stage">
+              <div class="actions-between" style="width:100%; margin-bottom:10px">
+                <strong style="font-size:13px">Vista previa editorial</strong>
+                <select id="anec-preview-format" style="font-size:12px; padding:4px 8px">
+                  <option value="MEDIA_CARTA">Media Carta (139.7 × 215.9 mm)</option>
+                  <option value="A5">A5 (148 × 210 mm)</option>
+                </select>
+              </div>
+              <div id="anec-svg-stage" class="anec-pages-stack">
+                <p class="muted">Escribe tu anécdota y pulsa «Actualizar vista previa» para ver cómo fluye en las páginas impresas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: 4. Producción (Media Carta y A5) -->
         <div id="tab-export" class="tab-panel hidden">
           <div class="card export-banner">
             <div>
@@ -315,6 +393,7 @@
               </label>
               <div class="viewer-group">
                 <button class="viewer-item" data-asset="cover-main">Portada principal</button>
+                <button class="viewer-item" data-asset="anecdote">Anécdota (1–3 págs.)</button>
                 <button class="viewer-item" data-asset="cover-solutions">Portada de respuestas</button>
                 <button class="viewer-item" data-asset="dotted-page">Hoja punteada (Notas)</button>
               </div>
@@ -381,69 +460,29 @@
       </div>
     </dialog>
 
-    <!-- Modal unificado: Acciones del tema (edición + curación + barra lateral de 6 epígrafes) -->
-    <dialog id="modal-theme-actions" class="modal modal-workspace">
-      <div class="modal-body workspace-body">
-        <div class="modal-header-row" style="margin-bottom:14px">
+    <!-- Modal: Selector de 6 epígrafes -->
+    <dialog id="modal-epigraphs" class="modal modal-wide">
+      <div class="modal-body">
+        <div class="modal-header-row">
           <div>
-            <div id="ta-badge" class="issue-num">Tema 01</div>
-            <h2 id="ta-heading" style="margin:2px 0 0">Acciones del tema</h2>
+            <h2 id="epigraph-modal-title" style="margin:0">Explorar epígrafes</h2>
+            <p class="muted" style="font-size:12.5px; margin-top:2px">Elige entre 3 citas literarias en dominio público y 3 redacciones originales estilo «Glosario del mundo».</p>
           </div>
-          <button type="button" id="btn-close-ta" class="btn-subtle btn-sm">Cerrar</button>
+          <button type="button" id="btn-close-epigraphs" class="btn-subtle btn-sm">Cerrar</button>
         </div>
 
-        <div class="ta-layout">
-          <!-- Columna izquierda: edición directa + curación Nivel 3 -->
-          <div class="ta-main">
-            <label>Título del tema (máx. 32 caracteres para 1 línea)
-              <input id="ta-title" type="text" maxlength="48" />
-            </label>
-            <label>Intención sensorial (referencia «Glosario del mundo»)
-              <textarea id="ta-brief" rows="3" placeholder="Sonidos, olores, texturas y gestos cotidianos..."></textarea>
-            </label>
-            <label>Epígrafe (portada de sección)
-              <textarea id="ta-epigraph" rows="4" placeholder="Escribe un epígrafe o elige una de las 6 propuestas de la barra lateral..."></textarea>
-            </label>
-            <label>Autor / obra del epígrafe (opcional; déjalo vacío si es original)
-              <input id="ta-epigraph-author" type="text" placeholder="Ej. Antonio Machado · Campos de Castilla" />
-            </label>
-
-            <div class="actions-end" style="margin-top:4px">
-              <button type="button" id="btn-ta-save" class="btn-primary" data-tip="Guarda título, intención sensorial, epígrafe y autor de este tema">Guardar cambios</button>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="ta-curation-box">
-              <div>
-                <h3 style="margin:0 0 3px">Curación de las 10 listas (Nivel 3)</h3>
-                <p class="muted" style="font-size:12.5px">Genera o importa las 10 listas × 20 palabras de este tema.</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap">
-                <button type="button" id="btn-ta-run-agy" class="btn-subtle" data-tip="Ejecuta agy CLI en este equipo para curar las 10 listas de este tema">Curar listas con agy CLI</button>
-                <button type="button" id="btn-ta-prompt-json" class="btn-subtle" data-tip="Copia el prompt literario de Nivel 3 o pega el JSON de otro modelo">Prompt / JSON</button>
-              </div>
-            </div>
+        <div class="epigraph-toolbar">
+          <label class="inline-check" style="font-size:12.5px">
+            <input id="chk-epigraph-wikiquote" type="checkbox" />
+            Incluir búsqueda en Wikiquote (es)
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <button type="button" id="btn-epigraph-shuffle" class="btn-subtle btn-sm" data-tip="Rotar a otro conjunto de 6 propuestas">Otras 6 opciones</button>
+            <button type="button" id="btn-epigraph-ai" class="btn-subtle btn-sm" data-tip="Usa agy CLI local para redactar 3 epígrafes originales a medida de este tema">Redactar 3 con agy CLI</button>
           </div>
-
-          <!-- Barra lateral derecha: selector de 6 epígrafes -->
-          <aside class="ta-sidebar">
-            <div class="ta-sidebar-head">
-              <div>
-                <h3 style="margin:0">Propuestas de epígrafe (6)</h3>
-                <p class="muted" style="font-size:12px">3 citas en dominio público + 3 originales</p>
-              </div>
-              <div class="ta-sidebar-controls">
-                <label class="inline-check" style="font-size:11.5px; color:var(--ink-secondary)">
-                  <input id="chk-ta-wikiquote" type="checkbox" /> Wikiquote
-                </label>
-                <button type="button" id="btn-ta-shuffle" class="btn-subtle btn-sm" data-tip="Ver otras 6 propuestas de epígrafe">Otras 6</button>
-                <button type="button" id="btn-ta-epigraph-ai" class="btn-subtle btn-sm" data-tip="Redactar 3 epígrafes originales a medida usando agy CLI">3 con agy</button>
-              </div>
-            </div>
-            <div id="ta-epigraph-list" class="ta-epigraph-list"></div>
-          </aside>
         </div>
+
+        <div id="epigraph-options-grid" class="epigraph-options-grid"></div>
       </div>
     </dialog>
 

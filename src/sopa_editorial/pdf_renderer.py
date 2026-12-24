@@ -21,6 +21,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from .models import GeneratedIssueBundle, GeneratedPuzzle, Issue, Theme
+from .svg_renderer import paginate_anecdote_text
 
 # Paleta DeviceCMYK pura en canal K (evita registro borroso en 4 tintas y negro compuesto)
 CMYK_BLACK = CMYKColor(0.0, 0.0, 0.0, 1.0)
@@ -626,12 +627,126 @@ def _draw_dotted_notes_page(c: canvas.Canvas, ctx: PrepressPageContext) -> None:
     ctx.end_page(c)
 
 
+def _draw_anecdote_pages(
+    c: canvas.Canvas,
+    issue: Issue,
+    ctx: PrepressPageContext,
+    cta_line: str,
+) -> int:
+    """Dibuja de 1 a 3 páginas de anécdota en DeviceCMYK entre las sopas y las respuestas."""
+    if not issue.anecdote.enabled or not issue.anecdote.body.strip():
+        return 0
+
+    w, h = ctx.trim_w, ctx.trim_h
+    margin = (18.0 if issue.specs.page_width_mm < 144.0 else 20.0) * mm
+    max_text_w = w - 2 * margin
+    pages = paginate_anecdote_text(
+        issue.anecdote.body,
+        page_w=issue.specs.page_width_mm,
+        page_h=issue.specs.page_height_mm,
+        max_pages=issue.anecdote.max_pages,
+    )
+    if not pages:
+        return 0
+
+    title = issue.anecdote.title.strip() or "Anécdota"
+    title_lines = _wrap_lines(c, title, _FONT_SERIF_BOLD, 19, max_text_w)
+
+    for p_num, lines in enumerate(pages, start=1):
+        ctx.begin_page(c)
+        is_first = p_num == 1
+        is_last = p_num == len(pages)
+
+        c.setFont(_FONT_SANS, 7.5)
+        c.setFillColor(CMYK_MUTED)
+        c.drawString(margin, h - 17.5 * mm, "INTERLUDIO  ·  ANÉCDOTA")
+        c.drawRightString(w - margin, h - 17.5 * mm, f"{p_num} / {len(pages)}")
+        c.setStrokeColor(CMYK_HAIRLINE)
+        c.setLineWidth(0.7)
+        c.line(margin, h - 20.5 * mm, w - margin, h - 20.5 * mm)
+
+        y = h - 34 * mm
+        if is_first:
+            c.setFont(_FONT_SERIF_BOLD, 19)
+            _set_text_black(c, ctx.overprint_black)
+            for tline in title_lines[:2]:
+                c.drawString(margin, y, tline)
+                y -= 9.0 * mm
+            _reset_overprint(c)
+            c.setStrokeColor(CMYK_BLACK)
+            c.setLineWidth(1.2)
+            c.line(margin, y + 2.5 * mm, margin + 22 * mm, y + 2.5 * mm)
+            y -= 7.0 * mm
+        else:
+            y = h - 33 * mm
+
+        c.setFont(_FONT_SERIF, 10.0)
+        _set_text_black(c, ctx.overprint_black)
+        for line in lines:
+            if line == "":
+                y -= 3.6 * mm
+                continue
+            c.drawString(margin, y, line)
+            y -= 5.5 * mm
+        _reset_overprint(c)
+
+        if is_last and cta_line.strip():
+            cta_y = 32 * mm
+            c.setStrokeColor(CMYK_HAIRLINE)
+            c.setLineWidth(0.6)
+            c.line(margin, cta_y + 5.5 * mm, w - margin, cta_y + 5.5 * mm)
+            c.setFont(_FONT_SERIF_ITALIC, 8.8)
+            c.setFillColor(CMYK_SECONDARY)
+            cy = cta_y
+            for cline in _wrap_lines(c, cta_line.strip(), _FONT_SERIF_ITALIC, 8.8, max_text_w)[:2]:
+                c.drawString(margin, cy, cline)
+                cy -= 4.6 * mm
+
+        c.setFont(_FONT_SANS, 7)
+        c.setFillColor(CMYK_MUTED)
+        c.drawCentredString(w / 2, 9.5 * mm, f"{issue.title}  ·  Anécdota")
+        ctx.end_page(c)
+
+    return len(pages)
+
+
+def export_anecdote_cmyk_pdfs(
+    issue: Issue,
+    output_dir: Path,
+    cta_line: str,
+) -> list[Path]:
+    """Exporta cada página de la anécdota (1 a 3) como PDF DeviceCMYK individual con rebase y guías."""
+    if not issue.anecdote.enabled or not issue.anecdote.body.strip():
+        return []
+    _register_fonts()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ctx = PrepressPageContext(issue)
+    pages = paginate_anecdote_text(
+        issue.anecdote.body,
+        page_w=issue.specs.page_width_mm,
+        page_h=issue.specs.page_height_mm,
+        max_pages=issue.anecdote.max_pages,
+    )
+    if not pages:
+        return []
+
+    written: list[Path] = []
+    # Exportar un PDF multi-página limpio de la anécdota completa para colocar directo en Affinity Publisher
+    full_path = output_dir / "anecdote-full.pdf"
+    c = canvas.Canvas(str(full_path), pagesize=(ctx.media_w, ctx.media_h))
+    _draw_anecdote_pages(c, issue, ctx, cta_line)
+    c.save()
+    written.append(full_path)
+    return written
+
+
 def build_a5_preview_pdf(
     issue: Issue,
     bundle: GeneratedIssueBundle,
     output_pdf: Path,
+    cta_line: str = "",
 ) -> Path:
-    """Genera el PDF vectorial completo A5 en DeviceCMYK (sin ICC) con rebase y guías de corte."""
+    """Genera el PDF vectorial completo en DeviceCMYK (sin ICC) con rebase y guías de corte."""
     _register_fonts()
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     ctx = PrepressPageContext(issue)
@@ -652,6 +767,8 @@ def build_a5_preview_pdf(
             puzzles_by_theme.get(theme.index, []), key=lambda item: item.list_index
         ):
             _draw_puzzle_page(c, puzzle, issue, ctx)
+
+    _draw_anecdote_pages(c, issue, ctx, cta_line)
 
     _draw_solutions_cover(c, issue, ctx)
     _draw_solutions_pages(

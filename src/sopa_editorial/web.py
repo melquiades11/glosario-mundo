@@ -30,6 +30,7 @@ from .exporter import export_issue_formats, export_issue_package
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
 from .models import (
     Issue,
+    IssueAnecdote,
     IssueLinks,
     IssueSpecs,
     IssueStatus,
@@ -38,10 +39,13 @@ from .models import (
     issue_with_page_format,
     resolve_page_preset,
 )
+from .settings import EditorialSettings, SettingsStore
 from .solver import generate_issue_puzzles, generate_puzzle
 from .spanish import clean_display_word, normalize_for_grid, slugify
 from .storage import IssueStore
 from .svg_renderer import (
+    paginate_anecdote_text,
+    render_anecdote_pages_svg,
     render_dotted_notes_page_svg,
     render_full_puzzle_page_svg,
     render_grid_only_svg,
@@ -58,6 +62,7 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 store = IssueStore()
 auth = AuthManager()
+settings_store = SettingsStore()
 
 
 class CreateIssueRequest(BaseModel):
@@ -140,6 +145,18 @@ class UpdateUserRequest(BaseModel):
     role: Optional[UserRole] = None
     status: Optional[UserStatus] = None
     name: Optional[str] = None
+
+
+class UpdateSettingsRequest(BaseModel):
+    contact_email: Optional[str] = None
+    anecdote_cta_text: Optional[str] = None
+
+
+class UpdateAnecdoteRequest(BaseModel):
+    enabled: Optional[bool] = None
+    title: Optional[str] = None
+    body: Optional[str] = None
+    max_pages: Optional[int] = None
 
 
 def _is_https_request(request: Request) -> bool:
@@ -352,6 +369,31 @@ def api_admin_update_user(
     return _public_user_dict(updated)
 
 
+@app.get("/api/settings")
+def api_get_settings(_: UserRecord = Depends(require_user)) -> dict:
+    s = settings_store.load()
+    return {
+        **s.model_dump(mode="json"),
+        "formatted_anecdote_cta": s.formatted_anecdote_cta(),
+    }
+
+
+@app.patch("/api/admin/settings")
+def api_admin_update_settings(
+    req: UpdateSettingsRequest, _: UserRecord = Depends(require_admin)
+) -> dict:
+    s = settings_store.load()
+    if req.contact_email is not None:
+        s.contact_email = req.contact_email.strip()
+    if req.anecdote_cta_text is not None and req.anecdote_cta_text.strip():
+        s.anecdote_cta_text = req.anecdote_cta_text.strip()
+    settings_store.save(s)
+    return {
+        **s.model_dump(mode="json"),
+        "formatted_anecdote_cta": s.formatted_anecdote_cta(),
+    }
+
+
 # ==================== ISSUES & WORKFLOW ====================
 
 
@@ -389,6 +431,7 @@ def api_get_issue(issue_id: str, _: UserRecord = Depends(require_user)) -> dict:
     if not pdf_a5_path.exists():
         pdf_a5_path = out_dir / "preview" / f"{issue_id}-a5-preview.pdf"
     pdf_mc_path = out_dir / "media-carta" / "preview" / f"{issue_id}-media-carta-preview.pdf"
+    ed_settings = settings_store.load()
     return {
         "issue": issue.model_dump(mode="json"),
         "validation": validation,
@@ -399,6 +442,10 @@ def api_get_issue(issue_id: str, _: UserRecord = Depends(require_user)) -> dict:
         "pdfs_ready": {
             "a5": pdf_a5_path.exists(),
             "media-carta": pdf_mc_path.exists(),
+        },
+        "editorial_settings": {
+            **ed_settings.model_dump(mode="json"),
+            "formatted_anecdote_cta": ed_settings.formatted_anecdote_cta(),
         },
     }
 
@@ -760,6 +807,53 @@ def api_svg_solutions_cover(
     if page_format:
         issue = issue_with_page_format(issue, page_format)
     return Response(content=render_solutions_cover_svg(issue), media_type="image/svg+xml")
+
+
+@app.patch("/api/issues/{issue_id}/anecdote")
+def api_update_anecdote(
+    issue_id: str,
+    req: UpdateAnecdoteRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    if req.enabled is not None:
+        issue.anecdote.enabled = req.enabled
+    if req.title is not None:
+        issue.anecdote.title = req.title.strip()
+    if req.body is not None:
+        issue.anecdote.body = req.body.strip()
+    if req.max_pages is not None:
+        issue.anecdote.max_pages = max(1, min(3, int(req.max_pages)))
+    store.save_issue(issue)
+    pages_mc = len(
+        paginate_anecdote_text(
+            issue.anecdote.body, page_w=139.7, page_h=215.9, max_pages=issue.anecdote.max_pages
+        )
+    )
+    pages_a5 = len(
+        paginate_anecdote_text(
+            issue.anecdote.body, page_w=148.0, page_h=210.0, max_pages=issue.anecdote.max_pages
+        )
+    )
+    return {
+        "anecdote": issue.anecdote.model_dump(mode="json"),
+        "pages_media_carta": pages_mc,
+        "pages_a5": pages_a5,
+    }
+
+
+@app.get("/api/issues/{issue_id}/svg/anecdote")
+def api_svg_anecdote(
+    issue_id: str,
+    page_format: Optional[str] = None,
+    _: UserRecord = Depends(require_user),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    if page_format:
+        issue = issue_with_page_format(issue, page_format)
+    cta_line = settings_store.load().formatted_anecdote_cta()
+    svgs = render_anecdote_pages_svg(issue, cta_line=cta_line)
+    return {"pages": svgs, "cta_line": cta_line, "count": len(svgs)}
 
 
 @app.get("/api/issues/{issue_id}/svg/dotted-page")

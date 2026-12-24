@@ -281,6 +281,52 @@ def test_epigraph_six_options_and_author_on_section_cover(tmp_path: Path, monkey
     assert f"— {chosen['author']}" in svg
 
 
+def test_anecdote_pagination_contact_email_and_export(tmp_path: Path, monkeypatch) -> None:
+    from sopa_editorial import web
+    from sopa_editorial.settings import SettingsStore
+
+    test_store = IssueStore(tmp_path / "issues")
+    test_settings = SettingsStore(tmp_path / "issues")
+    monkeypatch.setattr(web, "store", test_store)
+    monkeypatch.setattr(web, "settings_store", test_settings)
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+    client = TestClient(app)
+
+    r_set = client.patch(
+        "/api/admin/settings",
+        json={"contact_email": "anecdotas@glosario.mx"},
+    )
+    assert r_set.status_code == 200
+    assert "anecdotas@glosario.mx" in r_set.json()["formatted_anecdote_cta"]
+
+    r = client.post(
+        "/api/issues",
+        json={"number": 1, "title": "Glosario", "themes": ["Café"]},
+    )
+    issue_id = r.json()["id"]
+
+    long_para = (
+        "Aquel martes de lluvia fina nos sentamos junto al ventanal de la panadería con dos tazas "
+        "humeantes y un cuaderno abierto. Mientras el agua dibujaba líneas oblicuas sobre el vidrio, "
+        "fuimos anotando las palabras que nadie escribe cuando tiene prisa. "
+    )
+    body = "\n\n".join([long_para * 3 for _ in range(4)])
+
+    r_anec = client.patch(
+        f"/api/issues/{issue_id}/anecdote",
+        json={"enabled": True, "title": "El cuaderno de los martes", "body": body, "max_pages": 3},
+    )
+    assert r_anec.status_code == 200
+    assert 2 <= r_anec.json()["pages_media_carta"] <= 3
+
+    r_svg = client.get(f"/api/issues/{issue_id}/svg/anecdote?page_format=MEDIA_CARTA")
+    assert r_svg.status_code == 200
+    pages = r_svg.json()["pages"]
+    assert 2 <= len(pages) <= 3
+    assert "El cuaderno de los martes" in pages[0]
+    assert "anecdotas@glosario.mx" in pages[-1]
+
+
 def test_cloudflare_tunnel_requires_session_and_allows_direct_invite(
     tmp_path: Path, monkeypatch
 ) -> None:

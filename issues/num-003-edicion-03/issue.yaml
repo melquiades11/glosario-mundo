@@ -41,6 +41,7 @@ themes:
   sensory_brief: Ráfagas en ventanas, hojas arrastradas, veletas, silbidos, nubarrones y calma súbita.
   epigraph: El aire no tiene forma, pero esculpe cada copa, cada nube y cada tejado que atraviesa. Escuchar
     el viento es asistir a la geografía invisible del cielo cuando decide hablar en voz alta.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -319,6 +320,7 @@ themes:
   epigraph: Hornear galletas es medir la tarde en tazas de harina, golpes de rodillo y minutos que huelen
     a vainilla. Cuando el horno se abre, toda la casa recuerda de pronto que la felicidad cabe en una
     miga tibia.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -596,6 +598,7 @@ themes:
   sensory_brief: Leña chisporroteando, brasas, relatos en voz baja, mantas tejidas y sombras danzantes.
   epigraph: Mientras el fuego deshace los leños en lumbre y ceniza, la casa se repliega alrededor de una
     sola voz. Contar historias junto a la chimenea es guardar el invierno afuera y darle tiempo a la memoria.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -874,6 +877,7 @@ themes:
   epigraph: Acampar es reducir la casa a un techo de lona tensa y descubrir cuánto espacio cabe en la
     intemperie. Cuando la noche cierra sobre los pinos, el cielo deja de ser un fondo y vuelve a mirarnos
     de cerca.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -1152,6 +1156,7 @@ themes:
   epigraph: Caminar sin prisa por una ciudad es leer sus estratos con las suelas de los zapatos. Entre
     la piedra gastada, el vaho de una esquina y la luz oblicua de los terrados, cada cuadra guarda una
     crónica mínima.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -1430,6 +1435,7 @@ themes:
   epigraph: 'Una receta heredada rara vez se mide en gramos exactos: se calcula al tacto, al olor del
     sofrito y al silencio que precede al primer bocado. En cada libreta manchada sobrevive una memoria
     tibia que todavía humea.'
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -1707,6 +1713,7 @@ themes:
   sensory_brief: Cuadernos cerrados, mochilas ligeras, carreteras, veranos largos, sol alto y libertad.
   epigraph: Cuando suena el último timbre, el año escolar se cierra como un cuaderno gastado y el calendario
     entero se abre al rumor ancho del verano.
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -1984,6 +1991,7 @@ themes:
   sensory_brief: Voces quedas, crujidos, murmullos, chasquidos, ecos, zumbidos y texturas del sonido.
   epigraph: 'Antes de nombrar las cosas, la lengua aprendió a imitarlas: en cada crujido, tintineo o susurro
     sobrevive la memoria física del sonido.'
+  epigraph_author: ''
   accent_color: ''
   lists:
   - index: 1
@@ -2257,4 +2265,4 @@ themes:
     reviewer_note: ''
     seed: null
 created_at: '2026-12-24T05:27:15+00:00'
-updated_at: '2026-12-24T15:00:04+00:00'
+updated_at: '2026-12-24T16:28:04+00:00'

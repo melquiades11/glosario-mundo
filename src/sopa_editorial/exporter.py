@@ -16,11 +16,14 @@ from .models import (
 )
 from .pdf_renderer import (
     build_a5_preview_pdf,
+    export_anecdote_cmyk_pdfs,
     export_single_cover_cmyk_pdf,
     export_single_grid_cmyk_pdf,
 )
 from .prepress import inspect_pdf_prepress
+from .settings import SettingsStore
 from .svg_renderer import (
+    render_anecdote_pages_svg,
     render_dotted_notes_page_svg,
     render_full_puzzle_page_svg,
     render_grid_only_svg,
@@ -106,6 +109,8 @@ def export_issue_package(
     pdf_grids = output_dir / "pdf-cmyk" / "grids"
     pdf_solutions = output_dir / "pdf-cmyk" / "solutions"
     pdf_notes = output_dir / "pdf-cmyk" / "notes"
+    pdf_anecdote = output_dir / "pdf-cmyk" / "anecdote"
+    svg_anecdote = output_dir / "svg" / "anecdote"
 
     affinity_dir = output_dir / "affinity"
     preview_dir = output_dir / "preview"
@@ -116,10 +121,12 @@ def export_issue_package(
         svg_pages,
         svg_solutions,
         svg_notes,
+        svg_anecdote,
         pdf_covers,
         pdf_grids,
         pdf_solutions,
         pdf_notes,
+        pdf_anecdote,
         affinity_dir,
         preview_dir,
     ):
@@ -322,9 +329,23 @@ def export_issue_package(
         _affinity_guide_markdown(sized_issue, preset), encoding="utf-8"
     )
 
-    # 4. PDF maestro DeviceCMYK sin ICC con rebase y guías de corte
+    # 4. Anécdota (entre sopas y respuestas: 1 a 3 páginas + texto plano para Affinity)
+    cta_line = SettingsStore().load().formatted_anecdote_cta()
+    anecdote_svgs = render_anecdote_pages_svg(sized_issue, cta_line=cta_line)
+    for idx_a, a_svg in enumerate(anecdote_svgs, start=1):
+        (svg_anecdote / f"anecdote-page-{idx_a:02d}.svg").write_text(a_svg, encoding="utf-8")
+    if anecdote_svgs:
+        export_anecdote_cmyk_pdfs(sized_issue, pdf_anecdote, cta_line=cta_line)
+        (affinity_dir / "anecdote.txt").write_text(
+            f"{sized_issue.anecdote.title.strip() or 'Anécdota'}\n\n"
+            f"{sized_issue.anecdote.body.strip()}\n\n"
+            f"{cta_line}\n",
+            encoding="utf-8",
+        )
+
+    # 5. PDF maestro DeviceCMYK sin ICC con rebase y guías de corte
     pdf_path = preview_dir / f"{sized_issue.id}-{slug}-preview.pdf"
-    build_a5_preview_pdf(sized_issue, bundle, pdf_path)
+    build_a5_preview_pdf(sized_issue, bundle, pdf_path, cta_line=cta_line)
     prepress_check = inspect_pdf_prepress(pdf_path)
 
     return {
@@ -335,6 +356,7 @@ def export_issue_package(
         "pdf_path": str(pdf_path.resolve()),
         "puzzles_exported": len(puzzles_sorted),
         "sections_exported": len(section_rows),
+        "anecdote_pages": len(anecdote_svgs),
         "dotted_pages": sized_issue.specs.dotted_pages_count,
         "affinity_csv": str((affinity_dir / "puzzles-data-merge.csv").resolve()),
         "prepress": prepress_check,

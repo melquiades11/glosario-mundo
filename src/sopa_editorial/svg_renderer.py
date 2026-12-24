@@ -456,3 +456,143 @@ def render_dotted_notes_page_svg(
         + "\n".join(els)
         + "\n</svg>\n"
     )
+
+
+def paginate_anecdote_text(
+    body: str,
+    page_w: float = 139.7,
+    page_h: float = 215.9,
+    max_pages: int = 3,
+) -> list[list[str]]:
+    """Divide el texto de la anécdota en 1 a 3 páginas con líneas equilibradas para impresión."""
+    paragraphs = [p.strip() for p in body.strip().split("\n\n") if p.strip()]
+    if not paragraphs:
+        return []
+
+    max_chars = 46 if page_w < 144.0 else 50
+    stream: list[str] = []
+    for p_idx, para in enumerate(paragraphs):
+        single = " ".join(line.strip() for line in para.splitlines() if line.strip())
+        stream.extend(_wrap_text(single, max_chars))
+        if p_idx < len(paragraphs) - 1:
+            stream.append("")
+
+    cap_first = 21 if page_h >= 215.0 else 20
+    cap_other = 27 if page_h >= 215.0 else 25
+
+    pages: list[list[str]] = []
+    idx = 0
+    while idx < len(stream) and len(pages) < max_pages:
+        cap = cap_first if not pages else cap_other
+        if len(pages) == max_pages - 1:
+            cap = max(10, cap - 3)
+        chunk = stream[idx : idx + cap]
+        while chunk and chunk[0] == "":
+            chunk.pop(0)
+        while chunk and chunk[-1] == "":
+            chunk.pop()
+        if chunk:
+            pages.append(chunk)
+        idx += cap
+
+    if len(pages) == 1 and len(pages[0]) > cap_first - 4 and max_pages >= 2:
+        split_at = cap_first - 4
+        pages = [pages[0][:split_at], pages[0][split_at:]]
+
+    return pages
+
+
+def render_anecdote_pages_svg(
+    issue: Issue,
+    cta_line: str,
+) -> list[str]:
+    """Renderiza las páginas (1 a 3) de la anécdota en SVG (Media Carta o A5)."""
+    if not issue.anecdote.enabled or not issue.anecdote.body.strip():
+        return []
+
+    page_w, page_h = _page_dims(issue)
+    margin = 18.0 if page_w < 144.0 else 20.0
+    pages = paginate_anecdote_text(
+        issue.anecdote.body,
+        page_w=page_w,
+        page_h=page_h,
+        max_pages=issue.anecdote.max_pages,
+    )
+    if not pages:
+        return []
+
+    title = issue.anecdote.title.strip() or "Anécdota"
+    title_lines = _wrap_text(title, 26 if page_w < 144.0 else 28)
+    svgs: list[str] = []
+
+    for p_num, lines in enumerate(pages, start=1):
+        is_first = p_num == 1
+        is_last = p_num == len(pages)
+
+        els: list[str] = [
+            f'<rect x="0" y="0" width="{page_w:.1f}" height="{page_h:.1f}" fill="#FFFFFF" />',
+            f'<text x="{margin:.1f}" y="17.5" font-family="{FONT_SANS}" font-size="2.7" '
+            f'letter-spacing="0.5" fill="{INK_MUTED}">INTERLUDIO  ·  ANÉCDOTA</text>',
+            f'<text x="{page_w - margin:.1f}" y="17.5" text-anchor="end" font-family="{FONT_SANS}" '
+            f'font-size="2.7" fill="{INK_MUTED}">{p_num} / {len(pages)}</text>',
+            f'<line x1="{margin:.1f}" y1="20.5" x2="{page_w - margin:.1f}" y2="20.5" '
+            f'stroke="{HAIRLINE}" stroke-width="0.3" />',
+        ]
+
+        y = 34.0
+        if is_first:
+            for tline in title_lines[:2]:
+                els.append(
+                    f'<text x="{margin:.1f}" y="{y:.1f}" font-family="{FONT_SERIF}" font-size="7.4" '
+                    f'font-weight="600" fill="{INK_PRIMARY}">{escape(tline)}</text>'
+                )
+                y += 9.0
+            els.append(
+                f'<line x1="{margin:.1f}" y1="{y - 2.0:.1f}" x2="{margin + 22:.1f}" y2="{y - 2.0:.1f}" '
+                f'stroke="{INK_PRIMARY}" stroke-width="0.55" />'
+            )
+            y += 7.5
+        else:
+            y = 33.0
+
+        for line in lines:
+            if line == "":
+                y += 3.6
+                continue
+            els.append(
+                f'<text x="{margin:.1f}" y="{y:.1f}" font-family="{FONT_SERIF}" font-size="3.65" '
+                f'fill="{INK_PRIMARY}">{escape(line)}</text>'
+            )
+            y += 5.5
+
+        if is_last and cta_line.strip():
+            cta_y = page_h - 32.0
+            cta_wrapped = _wrap_text(cta_line.strip(), 42 if page_w < 144.0 else 46)
+            els.append(
+                f'<line x1="{margin:.1f}" y1="{cta_y - 5.5:.1f}" x2="{page_w - margin:.1f}" y2="{cta_y - 5.5:.1f}" '
+                f'stroke="{HAIRLINE}" stroke-width="0.3" />'
+            )
+            cy = cta_y + 0.5
+            for cline in cta_wrapped[:2]:
+                els.append(
+                    f'<text x="{margin:.1f}" y="{cy:.1f}" font-family="{FONT_SANS}" font-style="italic" '
+                    f'font-size="3.0" fill="{INK_SECONDARY}">{escape(cline)}</text>'
+                )
+                cy += 4.6
+
+        els.append(
+            f'<text x="{page_w / 2:.2f}" y="{page_h - 9.5:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_SANS}" font-size="2.4" fill="{INK_MUTED}">'
+            f'{escape(issue.title)}  ·  Anécdota</text>'
+        )
+
+        svgs.append(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{page_w:.1f}mm" height="{page_h:.1f}mm" '
+            f'viewBox="0 0 {page_w:.1f} {page_h:.1f}">\n'
+            + "\n".join(els)
+            + "\n</svg>\n"
+        )
+
+    return svgs

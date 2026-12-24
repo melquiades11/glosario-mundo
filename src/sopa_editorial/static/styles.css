@@ -545,70 +545,94 @@ textarea:focus {
   border-top: 1px solid var(--border);
 }
 
-/* Panel unificado de Acciones del tema (estilo elementary OS) */
-.modal-workspace {
-  max-width: 1040px;
-  width: 94vw;
+/* Popover de acciones estilo elementary OS (⋯) */
+.popover-wrap {
+  position: relative;
 }
-.workspace-body {
-  padding: 20px 22px;
+.btn-icon-more {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1;
 }
-.ta-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 20px;
-  align-items: start;
+.btn-icon-more:hover,
+.btn-icon-more.open {
+  background: var(--slate-bg);
+  border-color: var(--border);
+  color: var(--ink);
 }
-.ta-main {
-  display: flex;
-  flex-direction: column;
-}
-.ta-curation-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+.popover-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 225px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-}
-.ta-sidebar {
+  padding: 5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  z-index: 80;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  max-height: 70vh;
+  gap: 2px;
 }
-.ta-sidebar-head {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
+.popover-item {
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
 }
-.ta-sidebar-controls {
+.popover-item:hover {
+  background: #e9f2fd;
+  color: #1659a8;
+}
+.popover-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+
+/* Selector de 6 epígrafes */
+.epigraph-toolbar {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
+  margin: 14px 0 14px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
 }
-.ta-epigraph-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.epigraph-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-height: 60vh;
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 2px;
 }
 .epigraph-option-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 13px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--surface);
   transition: border-color 0.14s, background 0.14s;
 }
@@ -627,24 +651,60 @@ textarea:focus {
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: var(--ink);
 }
 .epigraph-option-meta {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-secondary);
 }
-.field-flash {
-  border-color: var(--mint) !important;
-  box-shadow: 0 0 0 2px rgba(40, 163, 117, 0.2) !important;
-}
-@media (max-width: 860px) {
-  .ta-layout {
+@media (max-width: 720px) {
+  .epigraph-options-grid {
     grid-template-columns: 1fr;
   }
-  .ta-sidebar {
-    max-height: none;
+}
+
+/* Tab: 3. Anécdota */
+.anecdote-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.anec-cta-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+}
+.anecdote-preview-stage {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 540px;
+}
+.anec-pages-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.anec-pages-stack svg {
+  background: #fff;
+  box-shadow: var(--shadow-page);
+  border-radius: 3px;
+  max-width: 100%;
+  height: auto;
+  max-height: 68vh;
+}
+@media (max-width: 960px) {
+  .anecdote-layout {
+    grid-template-columns: 1fr;
   }
 }
 

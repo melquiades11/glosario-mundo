@@ -119,6 +119,13 @@ class Theme(BaseModel):
     lists: list[WordList] = Field(default_factory=list)
 
 
+class IssueAnecdote(BaseModel):
+    enabled: bool = True
+    title: str = ""
+    body: str = ""
+    max_pages: int = Field(default=3, ge=1, le=3)
+
+
 class Issue(BaseModel):
     id: str
     number: int = 1
@@ -133,6 +140,7 @@ class Issue(BaseModel):
     links: IssueLinks = Field(default_factory=IssueLinks)
     notes: str = ""
     specs: IssueSpecs = Field(default_factory=IssueSpecs)
+    anecdote: IssueAnecdote = Field(default_factory=IssueAnecdote)
     themes: list[Theme] = Field(default_factory=list)
     created_at: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
