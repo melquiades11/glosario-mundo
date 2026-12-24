@@ -3,7 +3,7 @@ number: 2
 title: Glosario del mundo · Nº 02
 subtitle: Ochenta sopas de letras para leer despacio
 tagline: Para resolverse despacio, con lápiz y café.
-status: borrador
+status: visto_bueno
 edition_date: '2026'
 isbn: ''
 sku: GLOS-002
@@ -39,610 +39,2222 @@ themes:
 - index: 1
   title: Infusiones y otras pociones
   sensory_brief: Hojas secas, vapor aromático, teteras, hierbas medicinales, miel y calma en taza caliente.
-  epigraph: ''
+  epigraph: 'Toda infusión es una forma doméstica de la espera: el agua interroga a la hoja seca hasta
+    arrancarle su memoria vegetal. Beber despacio es aceptar que el calor también tiene su propia gramática.'
   accent_color: ''
   lists:
   - index: 1
-    title: Infusiones y otras pociones — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Hierbas secas y tisana
+    subtitle: Hojas crujientes que guardan veranos
+    words:
+    - tisana
+    - hierba
+    - hojarasca
+    - manzanilla
+    - menta
+    - poleo
+    - tomillo
+    - salvia
+    - romero
+    - cedrón
+    - melisa
+    - orégano
+    - ruda
+    - boldo
+    - manojo
+    - estragón
+    - albahaca
+    - toronjil
+    - mejorana
+    - brizna
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Infusiones y otras pociones — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Vapor y agua hirviendo
+    subtitle: Burbujas lentas antes del primer sorbo
+    words:
+    - vapor
+    - hervor
+    - ebullición
+    - burbuja
+    - borboteo
+    - vaho
+    - humareda
+    - voluta
+    - caldera
+    - hervidor
+    - silbido
+    - fogón
+    - hornilla
+    - tibieza
+    - sorbo
+    - remolino
+    - escaldar
+    - reposo
+    - empañar
+    - templar
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Infusiones y otras pociones — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Teteras de barro y porcelana
+    subtitle: Asas calientes en vajilla de sobremesa
+    words:
+    - tetera
+    - porcelana
+    - barro
+    - loza
+    - arcilla
+    - tazón
+    - platillo
+    - colador
+    - infusor
+    - pitorro
+    - tapadera
+    - vidriado
+    - esmalte
+    - gres
+    - cuenco
+    - cucharilla
+    - bandeja
+    - paño
+    - grieta
+    - pátina
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Infusiones y otras pociones — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Especias y raíces
+    subtitle: Cortezas molidas con fuego contenido
+    words:
+    - canela
+    - jengibre
+    - cardamomo
+    - clavo
+    - anís
+    - cúrcuma
+    - regaliz
+    - hinojo
+    - pimienta
+    - nuez
+    - raíz
+    - azafrán
+    - vainilla
+    - corteza
+    - rizoma
+    - galanga
+    - enebro
+    - coriandro
+    - comino
+    - macis
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Infusiones y otras pociones — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Miel y cítricos tibios
+    subtitle: Gajos dorados que endulzan la garganta
+    words:
+    - miel
+    - limón
+    - naranja
+    - bergamota
+    - mandarina
+    - pomelo
+    - toronja
+    - cáscara
+    - ralladura
+    - gajo
+    - néctar
+    - panal
+    - melaza
+    - azúcar
+    - piloncillo
+    - almíbar
+    - acidez
+    - zumo
+    - lima
+    - propóleo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Infusiones y otras pociones — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Botica casera y alquimia lenta
+    subtitle: Frascos etiquetados con paciencia de oficio
+    words:
+    - botica
+    - alquimia
+    - mortero
+    - macerado
+    - tintura
+    - elixir
+    - frasco
+    - gotero
+    - alambique
+    - destilado
+    - esencia
+    - remedio
+    - jarabe
+    - brebaje
+    - ungüento
+    - recetario
+    - balanza
+    - etiqueta
+    - matraz
+    - decocción
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Infusiones y otras pociones — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tés orientales y ceremonia
+    subtitle: Silencio medido en gestos de bambú
+    words:
+    - matcha
+    - oolong
+    - sencha
+    - camelia
+    - rooibos
+    - chai
+    - bambú
+    - batidor
+    - ceremonia
+    - cosecha
+    - brote
+    - hebra
+    - oxidado
+    - tostado
+    - tatami
+    - ofrenda
+    - quietud
+    - ritual
+    - austeridad
+    - samovar
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Infusiones y otras pociones — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Flores en infusión
+    subtitle: Pétalos abiertos al contacto del agua
+    words:
+    - pétalo
+    - jazmín
+    - hibisco
+    - jamaica
+    - lavanda
+    - azahar
+    - caléndula
+    - malva
+    - amapola
+    - violeta
+    - escaramujo
+    - crisantemo
+    - saúco
+    - cempasúchil
+    - verbena
+    - aciano
+    - capullo
+    - corola
+    - cáliz
+    - borraja
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Infusiones y otras pociones — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Aromas nocturnos para dormir
+    subtitle: Infusiones suaves que apagan la vigilia
+    words:
+    - valeriana
+    - pasiflora
+    - tila
+    - lúpulo
+    - bálsamo
+    - sosiego
+    - modorra
+    - letargo
+    - penumbra
+    - vigilia
+    - sopor
+    - alivio
+    - calma
+    - velada
+    - duermevela
+    - remanso
+    - sedante
+    - efluvio
+    - aliento
+    - descanso
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Infusiones y otras pociones — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Pócimas de invierno
+    subtitle: Caldos especiados contra el frío gris
+    words:
+    - pócima
+    - ponche
+    - atole
+    - cacao
+    - champurrado
+    - tejocote
+    - guayaba
+    - tamarindo
+    - caña
+    - sidra
+    - abrigo
+    - chimenea
+    - brasa
+    - helada
+    - rescoldo
+    - calidez
+    - consomé
+    - caldo
+    - manzana
+    - invierno
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 2
   title: Infancia, juegos y canciones
   sensory_brief: Patios de recreo, rondas, canicas, escondidas, risas de tarde y juguetes sencillos.
-  epigraph: ''
+  epigraph: En la infancia todo espacio es un tablero y cualquier tarde basta para fundar una república
+    de reglas secretas. Lo que se aprende saltando la cuerda o cantando en corro permanece intacto bajo
+    la piel adulta.
   accent_color: ''
   lists:
   - index: 1
-    title: Infancia, juegos y canciones — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Patios de recreo y gis
+    subtitle: Cuadros trazados sobre cemento al sol
+    words:
+    - patio
+    - recreo
+    - rayuela
+    - tiza
+    - gises
+    - tejo
+    - casilla
+    - cemento
+    - timbre
+    - campana
+    - barda
+    - lonchera
+    - almuerzo
+    - mandil
+    - uniforme
+    - avión
+    - salto
+    - equilibrio
+    - polvillo
+    - baldosa
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Infancia, juegos y canciones — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Canicas y trompos
+    subtitle: Esferas de vidrio y giros de cordel
+    words:
+    - canica
+    - trompo
+    - balero
+    - yoyo
+    - ágata
+    - trébol
+    - bolita
+    - hoyo
+    - tiro
+    - cuerda
+    - cordel
+    - punta
+    - peonza
+    - zumbido
+    - pirinola
+    - matatena
+    - resortera
+    - vidrio
+    - giro
+    - choque
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Infancia, juegos y canciones — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Escondidas al caer la tarde
+    subtitle: Pasos veloces antes del llamado materno
+    words:
+    - escondidas
+    - escondite
+    - carrera
+    - atrapadas
+    - encantados
+    - persecución
+    - conteo
+    - esquina
+    - seto
+    - zaguán
+    - sombra
+    - agazapado
+    - jadeo
+    - emboscada
+    - resguardo
+    - tregua
+    - meta
+    - pista
+    - escape
+    - ocaso
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Infancia, juegos y canciones — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Rondas y palmas
+    subtitle: Círculos cantados al compás de manos
+    words:
+    - ronda
+    - corro
+    - palmas
+    - aplauso
+    - rueda
+    - víbora
+    - puente
+    - estribillo
+    - retahíla
+    - trabalenguas
+    - adivinanza
+    - sorteo
+    - prenda
+    - vuelta
+    - pareja
+    - chascarrillo
+    - cantinela
+    - reverencia
+    - algarabía
+    - alborozo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Infancia, juegos y canciones — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Columpios y resbaladillas
+    subtitle: Vuelo breve sostenido por dos cadenas
+    words:
+    - columpio
+    - resbaladilla
+    - tobogán
+    - subibaja
+    - carrusel
+    - pasamanos
+    - cadena
+    - impulso
+    - vaivén
+    - balanceo
+    - vértigo
+    - parque
+    - arenero
+    - escalera
+    - barandal
+    - asiento
+    - rampa
+    - pendular
+    - zancada
+    - pirueta
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Infancia, juegos y canciones — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cuentos antes de dormir
+    subtitle: Lámparas encendidas frente a bosques lejanos
+    words:
+    - cuento
+    - fábula
+    - relato
+    - dragón
+    - duende
+    - hechizo
+    - castillo
+    - bosque
+    - princesa
+    - gigante
+    - lámpara
+    - cobija
+    - almohada
+    - moraleja
+    - travesía
+    - prodigio
+    - monstruo
+    - linterna
+    - susurro
+    - párpado
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Infancia, juegos y canciones — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Piedritas y estampas
+    subtitle: Tesoros menudos guardados en cajas metálicas
+    words:
+    - piedrita
+    - estampa
+    - álbum
+    - cromo
+    - guijarro
+    - corcholata
+    - botón
+    - concha
+    - semilla
+    - pluma
+    - moneda
+    - cajita
+    - tesoro
+    - bolsillo
+    - trueque
+    - repetida
+    - reliquia
+    - hallazgo
+    - calcomanía
+    - chuchería
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Infancia, juegos y canciones — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Bicicletas y rodillas raspadas
+    subtitle: Cuestas abajo con el viento de frente
+    words:
+    - bicicleta
+    - manubrio
+    - pedal
+    - llanta
+    - freno
+    - rodilla
+    - raspadura
+    - costra
+    - curita
+    - venda
+    - banqueta
+    - cuesta
+    - bajada
+    - patineta
+    - triciclo
+    - casco
+    - sillín
+    - corneta
+    - rasguño
+    - moretón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Infancia, juegos y canciones — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Canciones de lluvia y cuna
+    subtitle: Nanas suaves tras el cristal mojado
+    words:
+    - nana
+    - cuna
+    - arrullo
+    - canción
+    - llovizna
+    - ventana
+    - cristal
+    - mecer
+    - bostezo
+    - sábana
+    - manta
+    - regazo
+    - tarareo
+    - copla
+    - estrellita
+    - lucero
+    - sueño
+    - ternura
+    - caricia
+    - pijama
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Infancia, juegos y canciones — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Madera y papel doblado
+    subtitle: Oficio minúsculo de pliegues y engranajes
+    words:
+    - juguete
+    - madera
+    - barquito
+    - pajarita
+    - rehilete
+    - cometa
+    - papalote
+    - marioneta
+    - títere
+    - muñeca
+    - caballito
+    - bloque
+    - pliegue
+    - doblez
+    - cartón
+    - pegamento
+    - tijera
+    - papiroflexia
+    - trenecito
+    - sonaja
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 3
   title: Primeras lluvias
   sensory_brief: Cambio de estación, olor a tierra recién mojada, nubes bajas, brotes y techos sonoros.
-  epigraph: ''
+  epigraph: Antes de que caiga la primera gota, el aire cambia de peso y la tierra seca recuerda un nombre
+    olvidado. Basta un chubasco breve para que tejados, patios y cerros vuelvan a respirar.
   accent_color: ''
   lists:
   - index: 1
-    title: Primeras lluvias — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cielo que cambia tras la sequía
+    subtitle: Luz plomiza antes del primer aguacero
+    words:
+    - plomizo
+    - encapotado
+    - bochorno
+    - sequía
+    - calima
+    - estiaje
+    - sombrío
+    - nublado
+    - lívido
+    - ventarrón
+    - ráfaga
+    - tormenta
+    - presagio
+    - relámpago
+    - trueno
+    - nubarrón
+    - borrasca
+    - ceniciento
+    - turbión
+    - centella
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Primeras lluvias — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Olor a tierra recién mojada
+    subtitle: Polvo antiguo despertado por el agua
+    words:
+    - petricor
+    - tierra
+    - barrizal
+    - arenisca
+    - vaharada
+    - frescor
+    - fragancia
+    - vereda
+    - calzada
+    - empedrado
+    - polvo
+    - limo
+    - charco
+    - adoquín
+    - cuneta
+    - soplo
+    - rastro
+    - terrón
+    - guija
+    - asfalto
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Primeras lluvias — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Chubasco breve de mayo y junio
+    subtitle: Aguacero fugaz que refresca la tarde
+    words:
+    - chubasco
+    - aguacero
+    - lluvia
+    - chaparrón
+    - gota
+    - chispeo
+    - diluvio
+    - brisa
+    - mayo
+    - junio
+    - tarde
+    - fugaz
+    - repentino
+    - cortina
+    - garúa
+    - escampada
+    - orballo
+    - sirimiri
+    - calabobos
+    - chapoteo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Primeras lluvias — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tejados y canaletas despertando
+    subtitle: Agua que corre por barro y zinc
+    words:
+    - tejado
+    - canaleta
+    - alero
+    - gárgola
+    - bajante
+    - goterón
+    - chorro
+    - golpeteo
+    - chapa
+    - desagüe
+    - cornisa
+    - gotera
+    - tamborileo
+    - hilillo
+    - voladizo
+    - azotea
+    - cumbrera
+    - aljibe
+    - runrún
+    - canalón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Primeras lluvias — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Patios lavados y tiestos llenos
+    subtitle: Baldosas limpias y agua rebosando
+    words:
+    - terraza
+    - azulejo
+    - tiesto
+    - jardinera
+    - losa
+    - pila
+    - lavadero
+    - rejilla
+    - espejo
+    - lustre
+    - rebose
+    - fuente
+    - escoba
+    - baldeo
+    - limpieza
+    - pretil
+    - corredor
+    - umbral
+    - poyete
+    - brocal
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Primeras lluvias — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Insectos y ranas al anochecer
+    subtitle: Coro húmedo cuando cae la noche
+    words:
+    - rana
+    - sapo
+    - grillo
+    - luciérnaga
+    - polilla
+    - chicharra
+    - mosquito
+    - croar
+    - zancudo
+    - hormiga
+    - escarabajo
+    - libélula
+    - anochecer
+    - farol
+    - bicho
+    - cigarra
+    - renacuajo
+    - parpadeo
+    - chirrido
+    - vespertino
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Primeras lluvias — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Ropa tendida recogida deprisa
+    subtitle: Pinzas que saltan bajo gotas apuradas
+    words:
+    - tendedero
+    - pinza
+    - soga
+    - colcha
+    - camisa
+    - toalla
+    - cesta
+    - brazada
+    - prisa
+    - premura
+    - revuelo
+    - alambre
+    - blusa
+    - dobladillo
+    - franela
+    - percal
+    - gancho
+    - canasto
+    - funda
+    - pantalón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Primeras lluvias — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Nubes bajas sobre los cerros
+    subtitle: Neblina espesa abrazando cada ladera
+    words:
+    - cerro
+    - neblina
+    - ladera
+    - cumbre
+    - bruma
+    - nubosidad
+    - crestón
+    - serranía
+    - collado
+    - cañada
+    - niebla
+    - cerrazón
+    - velo
+    - barranca
+    - cordillera
+    - cima
+    - loma
+    - quebrada
+    - peñasco
+    - monte
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Primeras lluvias — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Humedad templada en el aire
+    subtitle: Cristales empañados y calma tibia
+    words:
+    - humedad
+    - templado
+    - rocío
+    - templanza
+    - aire
+    - empañado
+    - vidriera
+    - alféizar
+    - hálito
+    - relente
+    - sereno
+    - suavidad
+    - atmósfera
+    - manto
+    - persiana
+    - visillo
+    - postigo
+    - consuelo
+    - traslúcido
+    - bonanza
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Primeras lluvias — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Verdor súbito del día siguiente
+    subtitle: Mañana clara que estrena brotes nuevos
+    words:
+    - verdor
+    - pimpollo
+    - musgo
+    - césped
+    - pasto
+    - vergel
+    - helecho
+    - follaje
+    - retoño
+    - jade
+    - alborada
+    - diáfano
+    - renuevo
+    - pradera
+    - alfombra
+    - frescura
+    - lozanía
+    - savia
+    - clorofila
+    - grama
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 4
   title: Tarde de jardinería
   sensory_brief: Tierra negra en las manos, macetas de barro, podadoras, regadera, semillas y brotes.
-  epigraph: ''
+  epigraph: Quien hunde las manos en la tierra oscura aprende una paciencia que no cabe en los relojes.
+    Cada poda, cada semilla y cada riego lento son una conversación silenciosa con lo que apenas empieza
+    a crecer.
   accent_color: ''
   lists:
   - index: 1
-    title: Tarde de jardinería — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tierra negra entre los dedos
+    subtitle: Sustrato húmedo deshecho con las manos
+    words:
+    - humus
+    - sustrato
+    - mantillo
+    - turba
+    - terruño
+    - grumo
+    - surco
+    - puñado
+    - dedo
+    - palma
+    - nudillo
+    - tacto
+    - textura
+    - blandura
+    - labranza
+    - migaja
+    - mullido
+    - mineral
+    - terroso
+    - raicilla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Tarde de jardinería — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Macetas de barro y trasplante
+    subtitle: Barro poroso para raíces con espacio
+    words:
+    - maceta
+    - greda
+    - alfarería
+    - trasplante
+    - cepellón
+    - drenaje
+    - grava
+    - plato
+    - tinaja
+    - cazuela
+    - cerámica
+    - radícula
+    - poroso
+    - alcorque
+    - holgura
+    - vasija
+    - mudanza
+    - perlita
+    - cascajo
+    - arraigo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Tarde de jardinería — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tijeras de podar y esquejes
+    subtitle: Cortes limpios que multiplican la vida
+    words:
+    - tijerón
+    - podadora
+    - esqueje
+    - tallo
+    - rama
+    - corte
+    - filo
+    - vástago
+    - chupón
+    - nudo
+    - sesgo
+    - estaca
+    - injerto
+    - acodo
+    - cizalla
+    - navaja
+    - serrucho
+    - médula
+    - cicatriz
+    - sarmiento
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Tarde de jardinería — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Regadera y rociador de tarde
+    subtitle: Lluvia mansa medida a pulso lento
+    words:
+    - regadera
+    - rociador
+    - riego
+    - manguera
+    - boquilla
+    - aspersor
+    - alcachofa
+    - atomizador
+    - caudal
+    - cubeta
+    - balde
+    - grifo
+    - llave
+    - tiento
+    - empapar
+    - salpicar
+    - humedecer
+    - centelleo
+    - caño
+    - latón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Tarde de jardinería — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Semillas y almácigos pacientes
+    subtitle: Sobres de papel y brotes diminutos
+    words:
+    - pepita
+    - almácigo
+    - semillero
+    - germen
+    - siembra
+    - plántula
+    - cotiledón
+    - bulbo
+    - estolón
+    - tubérculo
+    - charola
+    - marbete
+    - tegumento
+    - embrión
+    - germinar
+    - vaina
+    - simiente
+    - espora
+    - vivero
+    - invernadero
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Tarde de jardinería — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Compost y hojas secas
+    subtitle: Descomposición lenta que nutre el suelo
+    words:
+    - compost
+    - broza
+    - abono
+    - estiércol
+    - paja
+    - aserrín
+    - astilla
+    - rastrojo
+    - acolchado
+    - bagazo
+    - fermento
+    - ceniza
+    - rastrillo
+    - horquilla
+    - montón
+    - nutriente
+    - criba
+    - tamiz
+    - pala
+    - crujido
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Tarde de jardinería — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Plantas aromáticas de patio
+    subtitle: Hojas frotadas que perfuman los dedos
+    words:
+    - hierbabuena
+    - laurel
+    - perejil
+    - cilantro
+    - eneldo
+    - cebollino
+    - geranio
+    - espliego
+    - epazote
+    - citronela
+    - hierbaluisa
+    - alhucema
+    - arrayán
+    - mirto
+    - aroma
+    - ajedrea
+    - hisopo
+    - santolina
+    - cantueso
+    - perifollo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Tarde de jardinería — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Trepadoras y enredaderas
+    subtitle: Zarcillos verdes escalando cada muro
+    words:
+    - hiedra
+    - buganvilla
+    - campanilla
+    - madreselva
+    - glicina
+    - clemátide
+    - pasionaria
+    - parra
+    - zarcillo
+    - pérgola
+    - celosía
+    - enrejado
+    - tutor
+    - guía
+    - muro
+    - tapiz
+    - espaldera
+    - bejuco
+    - guirnalda
+    - enramada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Tarde de jardinería — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Lombrices y aliados del jardín
+    subtitle: Fauna diminuta que trabaja en silencio
+    words:
+    - lombriz
+    - mariquita
+    - abeja
+    - abejorro
+    - mantis
+    - crisopa
+    - caracol
+    - cochinilla
+    - araña
+    - avispa
+    - milpiés
+    - tijereta
+    - larva
+    - crisálida
+    - polen
+    - enjambre
+    - colmena
+    - galería
+    - catarina
+    - oruga
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Tarde de jardinería — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Manos manchadas y reposo
+    subtitle: Luz dorada sobre el cansancio sereno
+    words:
+    - guante
+    - delantal
+    - mugre
+    - jabón
+    - cepillo
+    - resol
+    - sillón
+    - porche
+    - placidez
+    - bienestar
+    - crepúsculo
+    - dorado
+    - cansancio
+    - holganza
+    - atardecer
+    - hamaca
+    - mecedora
+    - sombrero
+    - serenidad
+    - plenitud
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 5
   title: Nubes, acuario y zoológico
   sensory_brief: Formas en el cielo, agua tras el vidrio, peces lentos, plumas, huellas y asombro.
-  epigraph: ''
+  epigraph: 'Levantar la vista hacia el cielo o pegarla al vidrio azul de un estanque es practicar el
+    mismo asombro: descubrir que el mundo rebosa de criaturas que no piden permiso para existir. Entre
+    nubes lentas, aletas traslúcidas y pasos antiguos, mirar se vuelve una forma de reverencia.'
   accent_color: ''
   lists:
   - index: 1
-    title: Nubes, acuario y zoológico — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Arquitectura del cielo abierto
+    subtitle: Nubes lentas que cambian de forma
+    words:
+    - cúmulo
+    - cirro
+    - estrato
+    - celaje
+    - firmamento
+    - bóveda
+    - cenit
+    - vellón
+    - jirón
+    - estela
+    - horizonte
+    - altura
+    - deriva
+    - arrebol
+    - nimbo
+    - nube
+    - cielo
+    - éter
+    - penacho
+    - dosel
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Nubes, acuario y zoológico — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tras el cristal del acuario
+    subtitle: Claridad sumergida en salas de penumbra
+    words:
+    - acuario
+    - ventanal
+    - pecera
+    - estanque
+    - umbría
+    - reflejo
+    - destello
+    - trasluz
+    - hondura
+    - túnel
+    - refracción
+    - cabrilleo
+    - corriente
+    - iridiscencia
+    - vitrina
+    - claridad
+    - ondulación
+    - silueta
+    - fulgor
+    - abismo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Nubes, acuario y zoológico — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Peces lentos y medusas
+    subtitle: Danza sin peso en aguas serenas
+    words:
+    - medusa
+    - aleta
+    - escama
+    - branquia
+    - cardumen
+    - tentáculo
+    - mantarraya
+    - hipocampo
+    - morena
+    - tiburón
+    - anguila
+    - carpa
+    - esturión
+    - pulpo
+    - calamar
+    - nautilo
+    - beluga
+    - delfín
+    - flotar
+    - umbela
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Nubes, acuario y zoológico — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Corales, algas y burbujas
+    subtitle: Jardines de cal bajo corrientes suaves
+    words:
+    - coral
+    - burbujeo
+    - arrecife
+    - anémona
+    - alga
+    - esponja
+    - pólipo
+    - espuma
+    - caracola
+    - bivalvo
+    - nácar
+    - erizo
+    - estrella
+    - oxígeno
+    - madrépora
+    - sargazo
+    - posidonia
+    - atolón
+    - plancton
+    - molusco
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Nubes, acuario y zoológico — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Senderos del zoológico temprano
+    subtitle: Caminos frescos antes del bullicio
+    words:
+    - sendero
+    - zoológico
+    - recinto
+    - baranda
+    - mirador
+    - gravilla
+    - portón
+    - taquilla
+    - plano
+    - letrero
+    - banca
+    - foso
+    - andador
+    - pabellón
+    - cuidador
+    - arboleda
+    - reja
+    - pasarela
+    - recorrido
+    - mañana
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Nubes, acuario y zoológico — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Grandes felinos y mirada quieta
+    subtitle: Músculo en reposo y pupilas encendidas
+    words:
+    - felino
+    - león
+    - tigre
+    - jaguar
+    - pantera
+    - leopardo
+    - guepardo
+    - melena
+    - zarpa
+    - garra
+    - pupila
+    - sigilo
+    - acecho
+    - rugido
+    - pelaje
+    - puma
+    - lince
+    - colmillo
+    - ronroneo
+    - fiereza
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Nubes, acuario y zoológico — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Aviario y plumajes exóticos
+    subtitle: Alas de color entre ramas altas
+    words:
+    - aviario
+    - plumaje
+    - tucán
+    - guacamayo
+    - flamenco
+    - cacatúa
+    - quetzal
+    - pelícano
+    - percha
+    - aleteo
+    - pico
+    - cresta
+    - graznido
+    - vuelo
+    - bandada
+    - garza
+    - cóndor
+    - colibrí
+    - tornasol
+    - faisán
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Nubes, acuario y zoológico — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Reptiles sobre piedra tibia
+    subtitle: Escamas inmóviles bajo el sol lento
+    words:
+    - reptil
+    - iguana
+    - camaleón
+    - tortuga
+    - cocodrilo
+    - serpiente
+    - lagarto
+    - terrario
+    - caparazón
+    - piedra
+    - laja
+    - siesta
+    - muda
+    - caimán
+    - crótalo
+    - galápago
+    - pitón
+    - varano
+    - lentitud
+    - resolana
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Nubes, acuario y zoológico — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Elefantes y huellas pesadas
+    subtitle: Gigantes de polvo, trompa y memoria
+    words:
+    - elefante
+    - trompa
+    - marfil
+    - huella
+    - pisada
+    - manada
+    - paquidermo
+    - barrito
+    - llanura
+    - polvareda
+    - abrevadero
+    - arruga
+    - coloso
+    - jirafa
+    - rinoceronte
+    - hipopótamo
+    - pesadez
+    - lodo
+    - cría
+    - mole
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Nubes, acuario y zoológico — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: El asombro de mirar otras vidas
+    subtitle: Contemplación serena ante criaturas distintas
+    words:
+    - asombro
+    - mirada
+    - criatura
+    - fauna
+    - instinto
+    - paciencia
+    - curiosidad
+    - misterio
+    - especie
+    - hábitat
+    - latido
+    - vitalidad
+    - entorno
+    - maravilla
+    - cercanía
+    - embeleso
+    - recogimiento
+    - encuentro
+    - presencia
+    - contemplar
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 6
   title: Epístolas e historias de vida
   sensory_brief: Sobres de papel, estampillas, caligrafía, diarios íntimos, retratos y memoria familiar.
-  epigraph: ''
+  epigraph: Cada carta doblada en su sobre y cada fotografía con fecha al dorso sostienen un puente contra
+    el olvido. Contar una vida con tinta lenta es descubrir que las pequeñas costumbres son nuestra verdadera
+    historia.
   accent_color: ''
   lists:
   - index: 1
-    title: Epístolas e historias de vida — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sobres de papel y lacre
+    subtitle: Pliegos doblados bajo sello de cera
+    words:
+    - sobre
+    - lacre
+    - sello
+    - pliego
+    - papel
+    - solapa
+    - plegado
+    - abrecartas
+    - cera
+    - membrete
+    - verjurado
+    - pergamino
+    - algodón
+    - filigrana
+    - remite
+    - gramaje
+    - borde
+    - esquela
+    - carpeta
+    - resma
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Epístolas e historias de vida — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Estampillas y matasellos
+    subtitle: Pequeños grabados que cruzan fronteras
+    words:
+    - estampilla
+    - matasellos
+    - correo
+    - buzón
+    - cartero
+    - franqueo
+    - filatelia
+    - dentado
+    - fechador
+    - valija
+    - saca
+    - certificado
+    - envío
+    - tarifa
+    - oficina
+    - estafeta
+    - paquete
+    - porte
+    - adhesivo
+    - tránsito
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Epístolas e historias de vida — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Caligrafía y carta manuscrita
+    subtitle: Tinta pausada que dibuja el pulso
+    words:
+    - caligrafía
+    - carta
+    - epístola
+    - manuscrito
+    - tinta
+    - floritura
+    - plumilla
+    - tintero
+    - cursiva
+    - renglón
+    - margen
+    - párrafo
+    - rúbrica
+    - secante
+    - borrón
+    - escrito
+    - rasgo
+    - garabato
+    - tachadura
+    - misiva
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Epístolas e historias de vida — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Postales desde lejos
+    subtitle: Paisajes breves escritos al dorso
+    words:
+    - postal
+    - dorso
+    - lejanía
+    - paisaje
+    - destino
+    - extranjero
+    - saludo
+    - periplo
+    - frontera
+    - estación
+    - puerto
+    - viajero
+    - itinerario
+    - añoranza
+    - distancia
+    - escala
+    - rumbo
+    - anverso
+    - nostalgia
+    - noticia
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Epístolas e historias de vida — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Diarios íntimos con fecha
+    subtitle: Cuadernos privados de páginas fechadas
+    words:
+    - diario
+    - cuaderno
+    - libreta
+    - fecha
+    - página
+    - confidencia
+    - intimidad
+    - candado
+    - llavecita
+    - apunte
+    - secreto
+    - desvelo
+    - bitácora
+    - folio
+    - desahogo
+    - anotación
+    - lomo
+    - soliloquio
+    - reflexión
+    - cuartilla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Epístolas e historias de vida — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Álbumes de fotos y retratos
+    subtitle: Rostros detenidos en papel mate
+    words:
+    - fotograma
+    - retrato
+    - fotografía
+    - sepia
+    - instante
+    - negativo
+    - revelado
+    - encuadre
+    - perfil
+    - gesto
+    - pose
+    - rostro
+    - sonrisa
+    - marco
+    - carrete
+    - daguerrotipo
+    - fisonomía
+    - enfoque
+    - película
+    - semblante
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Epístolas e historias de vida — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sobremesa de anécdotas
+    subtitle: Voces queridas alrededor del mantel
+    words:
+    - sobremesa
+    - anécdota
+    - plática
+    - charla
+    - tertulia
+    - familia
+    - abuelo
+    - estirpe
+    - parentesco
+    - mantel
+    - memoria
+    - carcajada
+    - leyenda
+    - origen
+    - costumbre
+    - herencia
+    - linaje
+    - hogar
+    - narrar
+    - apodo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Epístolas e historias de vida — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cajas de recuerdos guardados
+    subtitle: Pequeños tesoros al fondo del ropero
+    words:
+    - caja
+    - baúl
+    - cofre
+    - recuerdo
+    - relicario
+    - atado
+    - listón
+    - medallón
+    - broche
+    - boleto
+    - guardapelo
+    - cajón
+    - desván
+    - camafeo
+    - amuleto
+    - vestigio
+    - legado
+    - archivo
+    - hojalata
+    - pañuelo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Epístolas e historias de vida — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Biografías y cronologías
+    subtitle: Capítulos que ordenan el paso del tiempo
+    words:
+    - biografía
+    - cronología
+    - crónica
+    - capítulo
+    - etapa
+    - época
+    - década
+    - hito
+    - trayectoria
+    - testimonio
+    - genealogía
+    - semblanza
+    - anales
+    - juventud
+    - madurez
+    - efeméride
+    - prólogo
+    - epílogo
+    - devenir
+    - andadura
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Epístolas e historias de vida — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Despedidas y posdatas
+    subtitle: Últimas líneas antes de doblar la hoja
+    words:
+    - despedida
+    - posdata
+    - firma
+    - abrazo
+    - adiós
+    - afecto
+    - cariño
+    - promesa
+    - regreso
+    - respuesta
+    - espera
+    - ausencia
+    - gratitud
+    - querencia
+    - cierre
+    - partida
+    - reencuentro
+    - cordial
+    - suspiro
+    - anhelo
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 7
   title: Dibujo, colores y formas
   sensory_brief: Lápices de madera, acuarela, carboncillo, trazos, pigmentos, papel grueso y geometría.
-  epigraph: ''
+  epigraph: 'Dibujar es aprender a demorarse en un contorno: antes de nombrar el mundo, la mano mide su
+    peso en grafito, agua y sombra.'
   accent_color: ''
   lists:
   - index: 1
-    title: Dibujo, colores y formas — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Grafito y boceto rápido
+    subtitle: mina suave, trazos sueltos y borrador
+    words:
+    - grafito
+    - lápiz
+    - boceto
+    - esbozo
+    - croquis
+    - trazo
+    - mina
+    - bisel
+    - borrador
+    - goma
+    - sacapuntas
+    - viruta
+    - esquema
+    - alzado
+    - contorno
+    - encaje
+    - bosquejo
+    - rayado
+    - escorzo
+    - cedro
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Dibujo, colores y formas — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Acuarela y agua teñida
+    subtitle: transparencia líquida, veladuras y humedad
+    words:
+    - acuarela
+    - aguada
+    - veladura
+    - lavado
+    - mancha
+    - goteo
+    - húmedo
+    - dilución
+    - transparencia
+    - pocillo
+    - pastilla
+    - godete
+    - enjuague
+    - degradado
+    - aureola
+    - salpicadura
+    - fluidez
+    - desteñido
+    - escurrimiento
+    - cerco
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Dibujo, colores y formas — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Carboncillo y difuminado
+    subtitle: polvo negro, yemas manchadas y bruma
+    words:
+    - carboncillo
+    - difumino
+    - hollín
+    - tizón
+    - tizne
+    - sanguina
+    - bistre
+    - creta
+    - crayón
+    - pastel
+    - frotado
+    - esfumado
+    - fijador
+    - yema
+    - manchón
+    - ahumado
+    - sauce
+    - trapo
+    - miga
+    - negrura
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Dibujo, colores y formas — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Paleta de pigmentos y ocres
+    subtitle: tierras minerales, óleos y matices vivos
+    words:
+    - paleta
+    - pigmento
+    - ocre
+    - siena
+    - carmín
+    - bermellón
+    - añil
+    - cobalto
+    - ultramar
+    - esmeralda
+    - turquesa
+    - magenta
+    - ámbar
+    - cadmio
+    - matiz
+    - índigo
+    - terracota
+    - albayalde
+    - púrpura
+    - cinabrio
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Dibujo, colores y formas — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Pinceles y cerdas húmedas
+    subtitle: virola metálica, mango de madera y óleo
+    words:
+    - pincel
+    - cerda
+    - brocha
+    - virola
+    - mango
+    - marta
+    - espátula
+    - óleo
+    - temple
+    - barniz
+    - trementina
+    - linaza
+    - empaste
+    - lienzo
+    - caballete
+    - bastidor
+    - imprimación
+    - encáustica
+    - guache
+    - rodillo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Dibujo, colores y formas — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Geometría y líneas puras
+    subtitle: regla, escuadra, ángulos y proporción áurea
+    words:
+    - geometría
+    - línea
+    - recta
+    - curva
+    - círculo
+    - ángulo
+    - rombo
+    - elipse
+    - espiral
+    - paralela
+    - diagonal
+    - simetría
+    - escuadra
+    - cartabón
+    - vértice
+    - arista
+    - radio
+    - tangente
+    - polígono
+    - proporción
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Dibujo, colores y formas — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Luces y claroscuros
+    subtitle: sombras hondas, destellos y volumen quieto
+    words:
+    - claroscuro
+    - oscuridad
+    - sombreado
+    - vislumbre
+    - albor
+    - brillo
+    - contraluz
+    - contraste
+    - volumen
+    - relieve
+    - diafanidad
+    - esplendor
+    - resplandor
+    - profundidad
+    - luminosidad
+    - tenebrismo
+    - halo
+    - refulgencia
+    - opacidad
+    - nitidez
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Dibujo, colores y formas — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Texturas de papel algodón
+    subtitle: grano grueso, fibras vegetales y gramaje
+    words:
+    - pulpa
+    - tersura
+    - espesor
+    - grano
+    - fibra
+    - celulosa
+    - acanalado
+    - satinado
+    - rugoso
+    - lámina
+    - cartulina
+    - vitela
+    - cáñamo
+    - trama
+    - porosidad
+    - gofrado
+    - barba
+    - prensado
+    - lino
+    - estucado
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Dibujo, colores y formas — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tinta china y plumilla
+    subtitle: trazo firme, achurado y negro indeleble
+    words:
+    - grabado
+    - punzón
+    - plumín
+    - pipeta
+    - cálamo
+    - estilete
+    - achurado
+    - punteado
+    - aguafuerte
+    - estilógrafo
+    - rotulador
+    - indeleble
+    - trazado
+    - negro
+    - caligrama
+    - xilografía
+    - buril
+    - talla
+    - gubia
+    - linóleo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Dibujo, colores y formas — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cuaderno de apuntes de viaje
+    subtitle: bitácora cosida, plazas y vistas rápidas
+    words:
+    - cuadernillo
+    - morral
+    - bloc
+    - viñeta
+    - campanario
+    - fachada
+    - cúpula
+    - glorieta
+    - balcón
+    - plaza
+    - pórtico
+    - callejón
+    - perspectiva
+    - estuche
+    - elástico
+    - anillado
+    - cosido
+    - cartapacio
+    - mochila
+    - panorámica
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 8
   title: Ritmo, versos y acordes
   sensory_brief: Cadencia poética, instrumentos acústicos, compás, melodía, silencio entre notas y rima.
-  epigraph: ''
+  epigraph: 'La música y el poema comparten un mismo pulso: ambos miden el aire con acentos, ecos y pausas
+    donde el sentido aprende a respirar.'
   accent_color: ''
   lists:
   - index: 1
-    title: Ritmo, versos y acordes — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Métrica y cadencia del poema
+    subtitle: sílabas contadas, acentos y pausas líricas
+    words:
+    - métrica
+    - cadencia
+    - poema
+    - verso
+    - estrofa
+    - sílaba
+    - acento
+    - cesura
+    - soneto
+    - terceto
+    - cuarteto
+    - décima
+    - alejandrino
+    - endecasílabo
+    - hemistiquio
+    - sinalefa
+    - elegía
+    - romance
+    - lira
+    - redondilla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Ritmo, versos y acordes — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cuerdas pulsadas de guitarra
+    subtitle: madera resonante, trastes y arpegios tibios
+    words:
+    - guitarra
+    - trémolo
+    - traste
+    - diapasón
+    - clavija
+    - mástil
+    - armónico
+    - roseta
+    - cejilla
+    - rasgueo
+    - punteo
+    - arpegio
+    - plectro
+    - bordón
+    - laúd
+    - requinto
+    - charango
+    - bandurria
+    - mandolina
+    - vibrato
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Ritmo, versos y acordes — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Teclas de piano y pedal
+    subtitle: marfil, ébano, martillos y cola resonante
+    words:
+    - piano
+    - tecla
+    - resonancia
+    - macillo
+    - ébano
+    - martillo
+    - fieltro
+    - octava
+    - dinámica
+    - nocturno
+    - preludio
+    - taburete
+    - atril
+    - sordina
+    - digitación
+    - sonatina
+    - estudio
+    - clavicordio
+    - espineta
+    - apagador
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Ritmo, versos y acordes — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Compás y percusión sutil
+    subtitle: pulso constante, escobillas y madera seca
+    words:
+    - compás
+    - ritmo
+    - pulso
+    - percusión
+    - metrónomo
+    - síncopa
+    - baqueta
+    - escobilla
+    - pandero
+    - bongó
+    - marimba
+    - timbal
+    - címbalo
+    - redoble
+    - contratiempo
+    - xilófono
+    - tamboril
+    - cencerro
+    - triángulo
+    - repique
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Ritmo, versos y acordes — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Silencios entre frases
+    subtitle: calderón suspenso, respiro y eco tenue
+    words:
+    - silencio
+    - pausa
+    - calderón
+    - respiro
+    - mutismo
+    - mudez
+    - intervalo
+    - suspenso
+    - demora
+    - cese
+    - detención
+    - paréntesis
+    - inmovilidad
+    - vacío
+    - exhalación
+    - apagamiento
+    - latencia
+    - murmullo
+    - acallado
+    - reverberación
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Ritmo, versos y acordes — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Voz cantada y coros
+    subtitle: sopranos, tenores, garganta y polifonía
+    words:
+    - coro
+    - canto
+    - soprano
+    - contralto
+    - tenor
+    - barítono
+    - solista
+    - polifonía
+    - melisma
+    - falsete
+    - registro
+    - garganta
+    - canturreo
+    - cantata
+    - madrigal
+    - tesitura
+    - motete
+    - aria
+    - unísono
+    - entonación
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Ritmo, versos y acordes — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Partituras y claves
+    subtitle: pentagrama, corcheas, sostenidos y signos
+    words:
+    - partitura
+    - pentagrama
+    - clave
+    - nota
+    - corchea
+    - blanca
+    - redonda
+    - fusa
+    - sostenido
+    - bemol
+    - becuadro
+    - ligadura
+    - armadura
+    - solfeo
+    - adagio
+    - andante
+    - trino
+    - puntillo
+    - coda
+    - alteración
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Ritmo, versos y acordes — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Rima y sonoridad verbal
+    subtitle: asonancia, ecos vocálicos y música hablada
+    words:
+    - rima
+    - asonancia
+    - consonancia
+    - aliteración
+    - eufonía
+    - sonoridad
+    - dicción
+    - prosodia
+    - recitado
+    - declamación
+    - pareado
+    - onomatopeya
+    - vocal
+    - paronomasia
+    - cacofonía
+    - salmodia
+    - acentuación
+    - jitanjáfora
+    - inflexión
+    - modulación
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Ritmo, versos y acordes — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Improvisación y armonía
+    subtitle: acordes abiertos, variaciones y contrapunto
+    words:
+    - armonía
+    - acorde
+    - melodía
+    - contrapunto
+    - variación
+    - fuga
+    - canon
+    - tónica
+    - dominante
+    - disonancia
+    - semitono
+    - tríada
+    - improvisación
+    - motivo
+    - desarrollo
+    - fraseo
+    - resolución
+    - cromatismo
+    - fantasía
+    - balada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Ritmo, versos y acordes — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Concierto íntimo de cámara
+    subtitle: violonchelo, cuartetos y acústica de salón
+    words:
+    - concierto
+    - cámara
+    - violín
+    - viola
+    - violonchelo
+    - contrabajo
+    - flauta
+    - oboe
+    - clarinete
+    - fagot
+    - arpa
+    - arco
+    - resina
+    - acústica
+    - salón
+    - auditorio
+    - recital
+    - ovación
+    - escenario
+    - sonata
+    status: borrador
     reviewer_note: ''
     seed: null
 created_at: '2026-12-24T05:27:15+00:00'
-updated_at: '2026-12-24T05:27:15+00:00'
+updated_at: '2026-12-24T06:03:59+00:00'

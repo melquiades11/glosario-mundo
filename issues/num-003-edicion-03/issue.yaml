@@ -3,7 +3,7 @@ number: 3
 title: Glosario del mundo · Nº 03
 subtitle: Ochenta sopas de letras para leer despacio
 tagline: Para resolverse despacio, con lápiz y café.
-status: borrador
+status: visto_bueno
 edition_date: '2026'
 isbn: ''
 sku: GLOS-003
@@ -39,610 +39,2222 @@ themes:
 - index: 1
   title: 'Viento: rumor y tormenta'
   sensory_brief: Ráfagas en ventanas, hojas arrastradas, veletas, silbidos, nubarrones y calma súbita.
-  epigraph: ''
+  epigraph: El aire no tiene forma, pero esculpe cada copa, cada nube y cada tejado que atraviesa. Escuchar
+    el viento es asistir a la geografía invisible del cielo cuando decide hablar en voz alta.
   accent_color: ''
   lists:
   - index: 1
-    title: 'Viento: rumor y tormenta — Lista 01'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Primera brisa en las copas
+    subtitle: Hojas jóvenes despertando al alba
+    words:
+    - brisa
+    - ramaje
+    - fronda
+    - follaje
+    - álamo
+    - abedul
+    - sauce
+    - fresno
+    - vaivén
+    - mecida
+    - temblor
+    - trémulo
+    - arboleda
+    - tallo
+    - brote
+    - alameda
+    - aliento
+    - soplo
+    - oreo
+    - cimbreo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: 'Viento: rumor y tormenta — Lista 02'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Remolinos de hojas secas
+    subtitle: Giros veloces por patios y senderos
+    words:
+    - remolino
+    - hojarasca
+    - espiral
+    - torbellino
+    - vórtice
+    - arrastre
+    - giro
+    - danza
+    - peciolo
+    - nervadura
+    - roble
+    - castaño
+    - arce
+    - ocre
+    - cobrizo
+    - voltereta
+    - revuelo
+    - caracol
+    - brizna
+    - rincón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: 'Viento: rumor y tormenta — Lista 03'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Silbidos en rendijas y postigos
+    subtitle: Aire colado por marcos de madera
+    words:
+    - silbido
+    - rendija
+    - postigo
+    - ventanal
+    - contraventana
+    - bisagra
+    - cerrojo
+    - aldaba
+    - resquicio
+    - corriente
+    - dintel
+    - alféizar
+    - portazo
+    - cristal
+    - marco
+    - jamba
+    - celosía
+    - umbral
+    - persiana
+    - ulular
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: 'Viento: rumor y tormenta — Lista 04'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Veletas y ropa tendida
+    subtitle: Telas hinchadas señalando el rumbo
+    words:
+    - veleta
+    - tendedero
+    - sábana
+    - cordel
+    - pinza
+    - lienzo
+    - bandera
+    - gallardete
+    - aleteo
+    - ondeo
+    - pliegue
+    - cortina
+    - toldo
+    - azotea
+    - flecha
+    - estandarte
+    - brújula
+    - rumbo
+    - camisa
+    - tejado
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: 'Viento: rumor y tormenta — Lista 05'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Nubarrones a toda marcha
+    subtitle: Cielos plomizos cerrando el horizonte
+    words:
+    - nubarrón
+    - cúmulo
+    - estrato
+    - cirro
+    - celaje
+    - plomizo
+    - cárdeno
+    - encapotado
+    - proceloso
+    - horizonte
+    - bóveda
+    - frente
+    - penumbra
+    - vellón
+    - yunque
+    - barómetro
+    - presagio
+    - galope
+    - cenit
+    - cerrazón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: 'Viento: rumor y tormenta — Lista 06'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Ráfagas sobre el llano
+    subtitle: Espigas inclinadas sin refugio cercano
+    words:
+    - ráfaga
+    - llanura
+    - estepa
+    - pradera
+    - páramo
+    - meseta
+    - espiga
+    - trigal
+    - hierba
+    - rastrojo
+    - molino
+    - aspa
+    - empuje
+    - embate
+    - intemperie
+    - pampero
+    - barbecho
+    - maleza
+    - cebada
+    - oleada
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: 'Viento: rumor y tormenta — Lista 07'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Polvo antes del trueno
+    subtitle: Tierra suspendida y olor a lluvia
+    words:
+    - polvareda
+    - trueno
+    - relámpago
+    - rayo
+    - centella
+    - petricor
+    - bochorno
+    - tolvanera
+    - tierra
+    - arenilla
+    - terroso
+    - calima
+    - estruendo
+    - retumbo
+    - ozono
+    - descarga
+    - fragor
+    - goterón
+    - sequedad
+    - tensión
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: 'Viento: rumor y tormenta — Lista 08'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Vendaval de otoño
+    subtitle: Ramas quebradas bajo cielos de octubre
+    words:
+    - vendaval
+    - otoño
+    - octubre
+    - ventarrón
+    - racha
+    - tormenta
+    - tempestad
+    - chubasco
+    - aguacero
+    - paraguas
+    - gabardina
+    - bufanda
+    - equinoccio
+    - ímpetu
+    - furia
+    - noviembre
+    - tronco
+    - huracán
+    - ciclón
+    - azote
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: 'Viento: rumor y tormenta — Lista 09'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Vientos de mar y sierra
+    subtitle: Nombres antiguos que cruzan costas y cumbres
+    words:
+    - mistral
+    - tramontana
+    - levante
+    - poniente
+    - alisio
+    - cierzo
+    - galerna
+    - siroco
+    - ábrego
+    - céfiro
+    - bóreas
+    - virazón
+    - terral
+    - cumbre
+    - salitre
+    - cordillera
+    - desfiladero
+    - acantilado
+    - solano
+    - ventisquero
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: 'Viento: rumor y tormenta — Lista 10'
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Calma súbita tras la borrasca
+    subtitle: Aire lavado y quietud recién nacida
+    words:
+    - borrasca
+    - calma
+    - bonanza
+    - escampada
+    - claro
+    - sosiego
+    - quietud
+    - tregua
+    - respiro
+    - pausa
+    - nitidez
+    - diáfano
+    - frescor
+    - charco
+    - arcoíris
+    - remanso
+    - serenidad
+    - mansedumbre
+    - claridad
+    - templanza
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 2
   title: Tarde de galletas
   sensory_brief: Horno tibio, mantequilla, vainilla, harina en la mesa, latas metálicas y migas dulces.
-  epigraph: ''
+  epigraph: Hornear galletas es medir la tarde en tazas de harina, golpes de rodillo y minutos que huelen
+    a vainilla. Cuando el horno se abre, toda la casa recuerda de pronto que la felicidad cabe en una
+    miga tibia.
   accent_color: ''
   lists:
   - index: 1
-    title: Tarde de galletas — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Harina cernida sobre la mesa
+    subtitle: Nube blanca cayendo del tamiz fino
+    words:
+    - harina
+    - tamiz
+    - cernidor
+    - colador
+    - trigo
+    - avena
+    - centeno
+    - polvillo
+    - puñado
+    - volcán
+    - encimera
+    - mármol
+    - báscula
+    - gramo
+    - medida
+    - espolvoreo
+    - salvado
+    - sémola
+    - almidón
+    - fécula
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Tarde de galletas — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Mantequilla batida y vainilla
+    subtitle: Crema suave que perfuma el cuenco
+    words:
+    - mantequilla
+    - vainilla
+    - batidora
+    - varilla
+    - cuenco
+    - azúcar
+    - mascabado
+    - pomada
+    - cremoso
+    - yema
+    - clara
+    - huevo
+    - esencia
+    - extracto
+    - espátula
+    - vaina
+    - bicarbonato
+    - levadura
+    - pizca
+    - mezcla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Tarde de galletas — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Rodillo y cortadores de latón
+    subtitle: Masa extendida en siluetas precisas
+    words:
+    - rodillo
+    - cortador
+    - latón
+    - molde
+    - masa
+    - estirado
+    - espesor
+    - silueta
+    - estrella
+    - corazón
+    - luna
+    - borde
+    - festoneado
+    - sello
+    - recorte
+    - palote
+    - tabla
+    - boleado
+    - plancha
+    - figura
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Tarde de galletas — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Especias dulces y ralladura
+    subtitle: Aromas cítricos y tibieza de canela
+    words:
+    - canela
+    - jengibre
+    - cardamomo
+    - clavo
+    - anís
+    - moscada
+    - ralladura
+    - rallador
+    - naranja
+    - limón
+    - mandarina
+    - cáscara
+    - cítrico
+    - melaza
+    - piloncillo
+    - miel
+    - azahar
+    - pimienta
+    - bergamota
+    - fragancia
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Tarde de galletas — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Charola recién salida del horno
+    subtitle: Vapor dulce detrás del cristal tibio
+    words:
+    - charola
+    - bandeja
+    - horno
+    - rejilla
+    - manopla
+    - guante
+    - pergamino
+    - encerado
+    - termómetro
+    - temporizador
+    - calor
+    - vapor
+    - tanda
+    - hornada
+    - precalentar
+    - cocción
+    - puerta
+    - templado
+    - tibieza
+    - aroma
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Tarde de galletas — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Crujido y miga dorada
+    subtitle: Bordes tostados con centro tierno
+    words:
+    - crujido
+    - crujiente
+    - miga
+    - dorado
+    - tostado
+    - tierno
+    - esponjoso
+    - quebradizo
+    - hojaldrado
+    - caramelo
+    - corteza
+    - grieta
+    - craquelado
+    - suave
+    - textura
+    - bocado
+    - mordisco
+    - paladar
+    - bizcocho
+    - sabroso
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Tarde de galletas — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Chocolate derretido y nueces
+    subtitle: Chispas tibias y frutos secos tostados
+    words:
+    - chocolate
+    - cacao
+    - nuez
+    - avellana
+    - almendra
+    - pistache
+    - pecana
+    - macadamia
+    - arándano
+    - cobertura
+    - fundido
+    - trozo
+    - gota
+    - praliné
+    - tableta
+    - glaseado
+    - piñón
+    - coco
+    - amargo
+    - derretido
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Tarde de galletas — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Latas metálicas de cocina
+    subtitle: Cajas guardadas en la alacena fresca
+    words:
+    - hojalata
+    - galletero
+    - frasco
+    - tarro
+    - tapa
+    - alacena
+    - despensa
+    - estante
+    - repisa
+    - etiqueta
+    - hermético
+    - esmaltado
+    - estaño
+    - cofre
+    - cajita
+    - relieve
+    - pátina
+    - listón
+    - delantal
+    - envase
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Tarde de galletas — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Merienda con leche y café
+    subtitle: Tazas humeantes al caer la tarde
+    words:
+    - merienda
+    - leche
+    - café
+    - taza
+    - pocillo
+    - jarra
+    - tetera
+    - infusión
+    - cucharita
+    - espuma
+    - crema
+    - sorbo
+    - remojar
+    - molinillo
+    - cerámica
+    - porcelana
+    - loza
+    - azucarero
+    - humeante
+    - tisana
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Tarde de galletas — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Platos tibios al atardecer
+    subtitle: Galletas compartidas bajo luz dorada
+    words:
+    - galleta
+    - plato
+    - platillo
+    - fuente
+    - mantel
+    - servilleta
+    - atardecer
+    - ocaso
+    - vespertino
+    - charla
+    - risa
+    - compañía
+    - convite
+    - agasajo
+    - reparto
+    - postre
+    - dulzura
+    - anfitrión
+    - tertulia
+    - calidez
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 3
   title: Narraciones al calor de la chimenea
   sensory_brief: Leña chisporroteando, brasas, relatos en voz baja, mantas tejidas y sombras danzantes.
-  epigraph: ''
+  epigraph: Mientras el fuego deshace los leños en lumbre y ceniza, la casa se repliega alrededor de una
+    sola voz. Contar historias junto a la chimenea es guardar el invierno afuera y darle tiempo a la memoria.
   accent_color: ''
   lists:
   - index: 1
-    title: Narraciones al calor de la chimenea — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Leños apilados y chispas
+    subtitle: Corteza seca, atizador y primeras chispas
+    words:
+    - chimenea
+    - leño
+    - chispa
+    - astilla
+    - morillo
+    - atizador
+    - fuelle
+    - hollín
+    - lumbre
+    - hogar
+    - encina
+    - sarmiento
+    - yesca
+    - flama
+    - tenaza
+    - humero
+    - chamuscar
+    - crepitar
+    - tiraje
+    - pavesa
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Narraciones al calor de la chimenea — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Calor en mejillas y manos
+    subtitle: Rubor tibio junto al fuego vivo
+    words:
+    - cálido
+    - rubor
+    - mejilla
+    - palma
+    - ardor
+    - sofoco
+    - arrimo
+    - amparo
+    - deshielo
+    - regazo
+    - caricia
+    - pómulo
+    - nudillo
+    - muñeca
+    - entibiar
+    - arrebol
+    - hormigueo
+    - abrigo
+    - frotar
+    - consuelo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Narraciones al calor de la chimenea — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Mantas tejidas y sillón hondo
+    subtitle: Lana gruesa, cojines y refugio tapizado
+    words:
+    - manta
+    - sillón
+    - orejero
+    - cojín
+    - fleco
+    - punto
+    - lana
+    - estambre
+    - alfombra
+    - escabel
+    - terciopelo
+    - pana
+    - tapiz
+    - poltrona
+    - almohadón
+    - frazada
+    - urdimbre
+    - respaldo
+    - reposabrazos
+    - acolchado
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Narraciones al calor de la chimenea — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sombras largas en el muro
+    subtitle: Siluetas trémulas sobre la pared encalada
+    words:
+    - sombra
+    - escorzo
+    - trasluz
+    - claroscuro
+    - muro
+    - pared
+    - ondular
+    - reflejo
+    - destello
+    - perfil
+    - titileo
+    - difuso
+    - cornisa
+    - viga
+    - recoveco
+    - zócalo
+    - parpadeo
+    - fulgor
+    - vislumbre
+    - umbría
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Narraciones al calor de la chimenea — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Fábulas y leyendas antiguas
+    subtitle: Mitos heredados, prodigios y memoria oral
+    words:
+    - fábula
+    - leyenda
+    - mito
+    - prodigio
+    - moraleja
+    - hechizo
+    - conjuro
+    - duende
+    - espectro
+    - linaje
+    - quimera
+    - oráculo
+    - héroe
+    - augurio
+    - enigma
+    - sortilegio
+    - estirpe
+    - portento
+    - vestigio
+    - bestiario
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Narraciones al calor de la chimenea — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Voz grave que narra sin prisa
+    subtitle: Cadencia lenta y pausas que hipnotizan
+    words:
+    - cadencia
+    - timbre
+    - relato
+    - cesura
+    - énfasis
+    - entonación
+    - acento
+    - narrador
+    - cuento
+    - prólogo
+    - epílogo
+    - digresión
+    - inflexión
+    - mesura
+    - escucha
+    - dicción
+    - elocuencia
+    - compás
+    - silencio
+    - embeleso
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Narraciones al calor de la chimenea — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sobremesa de invierno
+    subtitle: Copas tibias, nueces y conversación demorada
+    words:
+    - sobremesa
+    - invierno
+    - castaña
+    - dátil
+    - coñac
+    - tila
+    - coloquio
+    - salvilla
+    - copa
+    - membrillo
+    - sidra
+    - candelabro
+    - velada
+    - anécdota
+    - confidencia
+    - licor
+    - cascanueces
+    - turrón
+    - brindis
+    - moscatel
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Narraciones al calor de la chimenea — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Relatos de viajeros y mapas
+    subtitle: Bitácoras viejas, puertos lejanos y travesías
+    words:
+    - bitácora
+    - mapa
+    - astrolabio
+    - travesía
+    - atlas
+    - puerto
+    - carta
+    - derrotero
+    - frontera
+    - navío
+    - archipiélago
+    - confín
+    - crónica
+    - odisea
+    - singladura
+    - sextante
+    - bergantín
+    - escala
+    - meridiano
+    - expedición
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Narraciones al calor de la chimenea — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: El reloj en la medianoche
+    subtitle: Péndulo constante, campanadas y hora quieta
+    words:
+    - reloj
+    - medianoche
+    - péndulo
+    - campanada
+    - aguja
+    - esfera
+    - cuerda
+    - vigilia
+    - minuto
+    - latido
+    - segundero
+    - sonería
+    - carillón
+    - desvelo
+    - trasnoche
+    - horario
+    - madrugada
+    - engranaje
+    - cuarto
+    - bostezo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Narraciones al calor de la chimenea — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Rescoldos apagándose despacio
+    subtitle: Ceniza blanca, última brasa y calma
+    words:
+    - rescoldo
+    - brasa
+    - ceniza
+    - ascua
+    - tizón
+    - humo
+    - menguar
+    - sopor
+    - reposo
+    - letargo
+    - dormitar
+    - sueño
+    - mortecino
+    - alivio
+    - apacible
+    - adormecer
+    - extinguir
+    - languidez
+    - sosegar
+    - párpado
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 4
   title: Noche acampando
   sensory_brief: Tienda de lona, linterna, pinos oscuros, fogata, rocío nocturno y cielo abierto.
-  epigraph: ''
+  epigraph: Acampar es reducir la casa a un techo de lona tensa y descubrir cuánto espacio cabe en la
+    intemperie. Cuando la noche cierra sobre los pinos, el cielo deja de ser un fondo y vuelve a mirarnos
+    de cerca.
   accent_color: ''
   lists:
   - index: 1
-    title: Noche acampando — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Armar la tienda de lona
+    subtitle: Estacas firmes y techo de lona
+    words:
+    - tienda
+    - carpa
+    - lona
+    - estaca
+    - pértiga
+    - tensor
+    - mástil
+    - cremallera
+    - sobretecho
+    - mosquitero
+    - mazo
+    - anclaje
+    - soga
+    - nudo
+    - faldón
+    - ojal
+    - clavija
+    - hebilla
+    - solapa
+    - cobijo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Noche acampando — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Saco de dormir y colchoneta
+    subtitle: Plumón mullido, aislante y abrigo nocturno
+    words:
+    - saco
+    - colchoneta
+    - aislante
+    - plumón
+    - capucha
+    - esterilla
+    - forro
+    - franela
+    - polar
+    - calcetín
+    - gorro
+    - mullido
+    - almohada
+    - acurrucar
+    - funda
+    - edredón
+    - jergón
+    - merino
+    - embozar
+    - refugio
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Noche acampando — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Fogata rodeada de piedras
+    subtitle: Círculo de cantos y ramas encendidas
+    words:
+    - fogata
+    - hoguera
+    - piedra
+    - canto
+    - leña
+    - ramita
+    - llamarada
+    - chispear
+    - fogón
+    - tocón
+    - ocote
+    - ahumado
+    - cerilla
+    - pedernal
+    - candela
+    - carbonizar
+    - chamiza
+    - ardiente
+    - humareda
+    - piña
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Noche acampando — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Linterna y haces de luz
+    subtitle: Conos blancos cortando la espesura nocturna
+    words:
+    - linterna
+    - frontal
+    - farol
+    - alumbrar
+    - foco
+    - fanal
+    - cono
+    - batería
+    - pila
+    - filamento
+    - pantalla
+    - bengala
+    - luciérnaga
+    - candil
+    - resplandor
+    - aureola
+    - halo
+    - rastro
+    - encender
+    - guiño
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Noche acampando — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Bosque oscuro alrededor
+    subtitle: Espesura cerrada, musgo y sombras vegetales
+    words:
+    - bosque
+    - espesura
+    - floresta
+    - breña
+    - matorral
+    - sendero
+    - vereda
+    - helecho
+    - musgo
+    - abeto
+    - ciprés
+    - enebro
+    - lobreguez
+    - dosel
+    - raíz
+    - lindero
+    - maraña
+    - zarzal
+    - liquen
+    - tiniebla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Noche acampando — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Rocío nocturno sobre el pasto
+    subtitle: Hierba fría, gotas menudas y humedad
+    words:
+    - rocío
+    - pasto
+    - trébol
+    - junco
+    - humedad
+    - sereno
+    - orvallo
+    - relente
+    - escarcha
+    - prado
+    - césped
+    - empapado
+    - relucir
+    - niebla
+    - bruma
+    - aljófar
+    - perlado
+    - helada
+    - llano
+    - neblina
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Noche acampando — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cielo abierto sin farolas
+    subtitle: Bóveda oscura y constelaciones sin ciudad
+    words:
+    - cielo
+    - cúpula
+    - bólido
+    - constelación
+    - galaxia
+    - lucero
+    - cometa
+    - meteoro
+    - plenilunio
+    - menguante
+    - rutilar
+    - firmamento
+    - astro
+    - órbita
+    - infinito
+    - nebulosa
+    - titilar
+    - sideral
+    - estela
+    - cosmos
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Noche acampando — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Café hervido en jarro de peltre
+    subtitle: Metal esmaltado y primer sorbo caliente
+    words:
+    - molienda
+    - peltre
+    - jarro
+    - hervir
+    - hornillo
+    - jícara
+    - borra
+    - trago
+    - grano
+    - amargor
+    - termo
+    - cantimplora
+    - cazo
+    - esmalte
+    - tiznado
+    - pava
+    - caldera
+    - filtro
+    - cuchara
+    - fragante
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Noche acampando — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sonidos del claro del bosque
+    subtitle: Grillos, lechuzas y pulso nocturno
+    words:
+    - grillo
+    - búho
+    - lechuza
+    - chicharra
+    - rana
+    - sapo
+    - aullido
+    - bramido
+    - roce
+    - pisada
+    - calvero
+    - arroyo
+    - riachuelo
+    - ciervo
+    - zorro
+    - tejón
+    - coyote
+    - chotacabras
+    - alimaña
+    - guarida
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Noche acampando — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Despertar frío con olor a pino
+    subtitle: Alba helada, resina y primer respiro
+    words:
+    - alba
+    - amanecer
+    - pino
+    - resina
+    - acícula
+    - gélido
+    - vaho
+    - alborada
+    - aurora
+    - cresta
+    - valle
+    - trementina
+    - mañana
+    - petate
+    - bota
+    - descampado
+    - desarmar
+    - lejanía
+    - balsámico
+    - matinal
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 5
   title: Caminando por la ciudad
   sensory_brief: Adoquines, escaparates, semáforos, cafés de esquina, fachadas antiguas y paso urbano.
-  epigraph: ''
+  epigraph: Caminar sin prisa por una ciudad es leer sus estratos con las suelas de los zapatos. Entre
+    la piedra gastada, el vaho de una esquina y la luz oblicua de los terrados, cada cuadra guarda una
+    crónica mínima.
   accent_color: ''
   lists:
   - index: 1
-    title: Caminando por la ciudad — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Adoquines y banquetas gastadas
+    subtitle: Piedra pulida bajo pasos cotidianos
+    words:
+    - adoquín
+    - banqueta
+    - acera
+    - bordillo
+    - baldosa
+    - loseta
+    - fisura
+    - desnivel
+    - alcantarilla
+    - sumidero
+    - alcorque
+    - empedrado
+    - zancada
+    - suela
+    - calzada
+    - verdín
+    - pavimento
+    - bolardo
+    - guarnición
+    - desgaste
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Caminando por la ciudad — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Fachadas antiguas y balcones
+    subtitle: Hierro forjado, cal y molduras altas
+    words:
+    - fachada
+    - balcón
+    - friso
+    - moldura
+    - barandal
+    - forja
+    - balaustrada
+    - frontón
+    - portal
+    - portón
+    - rejería
+    - alero
+    - estuco
+    - sillar
+    - ménsula
+    - vitral
+    - gárgola
+    - picaporte
+    - pilastra
+    - rosetón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Caminando por la ciudad — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Escaparates y librerías de paso
+    subtitle: Vitrinas iluminadas y papel de viejo
+    words:
+    - escaparate
+    - vitrina
+    - librería
+    - rótulo
+    - marquesina
+    - mostrador
+    - anaquel
+    - volumen
+    - edición
+    - portada
+    - catálogo
+    - maniquí
+    - cristalera
+    - neón
+    - cartel
+    - folleto
+    - imprenta
+    - quiosco
+    - baratija
+    - anticuario
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Caminando por la ciudad — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Plazas y bancas a la sombra
+    subtitle: Fuentes quietas y descanso bajo tilos
+    words:
+    - plaza
+    - escaño
+    - glorieta
+    - pilón
+    - brocal
+    - estatua
+    - pedestal
+    - pérgola
+    - paloma
+    - soportal
+    - tilo
+    - jacaranda
+    - olmo
+    - explanada
+    - transeúnte
+    - corrillo
+    - solana
+    - receso
+    - atrio
+    - farola
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Caminando por la ciudad — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Mercados y puestos de esquina
+    subtitle: Lonas tensadas, pregones y canastos
+    words:
+    - mercado
+    - puesto
+    - esquina
+    - pregón
+    - regateo
+    - balanza
+    - marchante
+    - florería
+    - huacal
+    - canasto
+    - mercancía
+    - racimo
+    - manojo
+    - costal
+    - carretilla
+    - bazar
+    - lonja
+    - ajetreo
+    - trajín
+    - tendero
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Caminando por la ciudad — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Semáforos y cruces peatonales
+    subtitle: Luces intermitentes y pausas de esquina
+    words:
+    - semáforo
+    - crucero
+    - peatón
+    - cebra
+    - señal
+    - bocacalle
+    - ámbar
+    - baliza
+    - camellón
+    - bocina
+    - tráfico
+    - viraje
+    - atajo
+    - desvío
+    - avenida
+    - bulevar
+    - rotonda
+    - carril
+    - barrera
+    - espera
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Caminando por la ciudad — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Aromas callejeros y panaderías
+    subtitle: Humo de café y pan recién hecho
+    words:
+    - panadería
+    - hogaza
+    - rosca
+    - bollo
+    - tahona
+    - cafetín
+    - barquillo
+    - churro
+    - empanada
+    - buñuelo
+    - obrador
+    - fermento
+    - mollete
+    - ajonjolí
+    - vaharada
+    - efluvio
+    - tueste
+    - panadero
+    - hojaldre
+    - tostadero
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Caminando por la ciudad — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Transporte y ritmo urbano
+    subtitle: Rieles metálicos, boletos y transbordos
+    words:
+    - tranvía
+    - autobús
+    - metro
+    - vagón
+    - andén
+    - riel
+    - billete
+    - tarifa
+    - parada
+    - terminal
+    - transbordo
+    - torniquete
+    - pasajero
+    - bicicleta
+    - ciclovía
+    - estación
+    - taquilla
+    - túnel
+    - catenaria
+    - circuito
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Caminando por la ciudad — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Parques interiores entre edificios
+    subtitle: Jardines ocultos rodeados de cemento
+    words:
+    - parque
+    - jardín
+    - andador
+    - verja
+    - seto
+    - estanque
+    - cenador
+    - grama
+    - hiedra
+    - enredadera
+    - palmera
+    - gorrión
+    - mirlo
+    - ardilla
+    - gravilla
+    - pajarera
+    - invernadero
+    - parterre
+    - magnolia
+    - oasis
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Caminando por la ciudad — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Atardecer sobre las azoteas
+    subtitle: Contornos bermejos y techos encendidos
+    words:
+    - terrado
+    - techumbre
+    - cimborrio
+    - torreón
+    - antena
+    - claraboya
+    - pararrayos
+    - pretil
+    - ático
+    - contorno
+    - contraluz
+    - crepúsculo
+    - bermellón
+    - púrpura
+    - lucernario
+    - anochecer
+    - carmín
+    - campanario
+    - buhardilla
+    - palomar
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 6
   title: Las recetas de la abuela
   sensory_brief: Ollas de barro, especias, cuadernos manchados, fuego lento, sopas y sobremesa familiar.
-  epigraph: ''
+  epigraph: 'Una receta heredada rara vez se mide en gramos exactos: se calcula al tacto, al olor del
+    sofrito y al silencio que precede al primer bocado. En cada libreta manchada sobrevive una memoria
+    tibia que todavía humea.'
   accent_color: ''
   lists:
   - index: 1
-    title: Las recetas de la abuela — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cuaderno de cocina manchado
+    subtitle: Tinta deslavada y medidas al tanteo
+    words:
+    - recetario
+    - cartapacio
+    - margen
+    - caligrafía
+    - tinta
+    - borrón
+    - pliego
+    - glosa
+    - cuartilla
+    - anotación
+    - porción
+    - cucharada
+    - ración
+    - tanteo
+    - memoria
+    - folio
+    - rúbrica
+    - legado
+    - renglón
+    - mancha
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Las recetas de la abuela — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Ollas de barro y cazuelas
+    subtitle: Barro curado y madera de uso diario
+    words:
+    - olla
+    - cazuela
+    - barro
+    - comal
+    - puchero
+    - perol
+    - sartén
+    - cacerola
+    - anafre
+    - tapadera
+    - espumadera
+    - escurridor
+    - cucharón
+    - hornilla
+    - trinchador
+    - paila
+    - marmita
+    - cedazo
+    - tinaja
+    - cuchilla
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Las recetas de la abuela — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sofrito lento y cebolla
+    subtitle: Aceite tibio, ajo y paciencia temprana
+    words:
+    - sofrito
+    - cebolla
+    - tomate
+    - aceite
+    - oliva
+    - pimiento
+    - puerro
+    - chalota
+    - acitronado
+    - pochado
+    - rehogado
+    - salteado
+    - juliana
+    - rodaja
+    - manteca
+    - pimentón
+    - achiote
+    - vinagre
+    - reducción
+    - aderezo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Las recetas de la abuela — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Hierbas de olor y molcajete
+    subtitle: Tallos frescos molidos en piedra volcánica
+    words:
+    - molcajete
+    - tejolote
+    - mortero
+    - cilantro
+    - perejil
+    - laurel
+    - tomillo
+    - orégano
+    - romero
+    - epazote
+    - mejorana
+    - albahaca
+    - comino
+    - estragón
+    - cúrcuma
+    - hierbabuena
+    - salvia
+    - azafrán
+    - eneldo
+    - hinojo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Las recetas de la abuela — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Caldos humeantes de domingo
+    subtitle: Hervor manso servido en plato hondo
+    words:
+    - caldo
+    - sopa
+    - consomé
+    - borbotón
+    - ebullición
+    - elote
+    - sustancia
+    - fideo
+    - zanahoria
+    - calabaza
+    - chayote
+    - patata
+    - tuétano
+    - hueso
+    - apio
+    - cocido
+    - potaje
+    - repollo
+    - lima
+    - tazón
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Las recetas de la abuela — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Guisos a fuego manso
+    subtitle: Salsas espesas que piden paciencia
+    words:
+    - guiso
+    - estofado
+    - adobo
+    - mole
+    - recaudo
+    - salsa
+    - braseado
+    - escabeche
+    - caldereta
+    - albóndiga
+    - temple
+    - sazón
+    - espeso
+    - untuoso
+    - estufa
+    - macerado
+    - marinada
+    - picadillo
+    - pisto
+    - meloso
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Las recetas de la abuela — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Despensa de frascos y granos
+    subtitle: Fresquera ordenada con orzas y legumbres
+    words:
+    - fresquera
+    - especiero
+    - damajuana
+    - orza
+    - conserva
+    - legumbre
+    - lenteja
+    - garbanzo
+    - frijol
+    - alubia
+    - arroz
+    - mijo
+    - quinua
+    - maíz
+    - chancaca
+    - panela
+    - salero
+    - aceitera
+    - encurtido
+    - víveres
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Las recetas de la abuela — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Manteles bordados y vajilla
+    subtitle: Hilo de lino, talavera y deshilados
+    words:
+    - mantelería
+    - bordado
+    - encaje
+    - deshilado
+    - lino
+    - vajilla
+    - talavera
+    - mayólica
+    - sopera
+    - salsera
+    - platón
+    - cubierto
+    - tenedor
+    - cuchillo
+    - escudilla
+    - vaso
+    - damasco
+    - puntilla
+    - cristalería
+    - apresto
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Las recetas de la abuela — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Postres caseros de fruta
+    subtitle: Almíbar lento, compotas y fruta cocida
+    words:
+    - compota
+    - almíbar
+    - albaricoque
+    - jalea
+    - mermelada
+    - dulce
+    - guayaba
+    - durazno
+    - manzana
+    - pera
+    - ciruela
+    - higo
+    - tejocote
+    - natillas
+    - flan
+    - torrija
+    - capirotada
+    - arrope
+    - confitura
+    - cajeta
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Las recetas de la abuela — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Sobremesa larga en familia
+    subtitle: Atole tibio, sonrisas y chascarrillos
+    words:
+    - convivio
+    - familia
+    - abuela
+    - chascarrillo
+    - plática
+    - conversación
+    - afecto
+    - ágape
+    - atole
+    - ponche
+    - manzanilla
+    - cariño
+    - apapacho
+    - nostalgia
+    - reunión
+    - álbum
+    - parentesco
+    - ternura
+    - concordia
+    - comensal
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 7
   title: Fin de clases, inicio de vacaciones
   sensory_brief: Cuadernos cerrados, mochilas ligeras, carreteras, veranos largos, sol alto y libertad.
-  epigraph: ''
+  epigraph: Cuando suena el último timbre, el año escolar se cierra como un cuaderno gastado y el calendario
+    entero se abre al rumor ancho del verano.
   accent_color: ''
   lists:
   - index: 1
-    title: Fin de clases, inicio de vacaciones — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: El último timbre del año
+    subtitle: aulas desiertas, tiza y silencio final
+    words:
+    - timbrazo
+    - campana
+    - aula
+    - pupitre
+    - pizarrón
+    - tiza
+    - borrador
+    - vestíbulo
+    - casillero
+    - corredor
+    - cortinilla
+    - pestillo
+    - clausura
+    - boleta
+    - diploma
+    - estrado
+    - cartelera
+    - colegio
+    - escuela
+    - cancel
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Fin de clases, inicio de vacaciones — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Cuadernos cerrados y mochila
+    subtitle: útiles guardados, lápices cortos y alivio
+    words:
+    - cuaderno
+    - mochila
+    - carpeta
+    - estuche
+    - lápiz
+    - anillado
+    - regla
+    - transportador
+    - escuadra
+    - sacapuntas
+    - agenda
+    - resumen
+    - tarea
+    - temario
+    - examen
+    - bolígrafo
+    - cartuchera
+    - correa
+    - tirante
+    - ligereza
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Fin de clases, inicio de vacaciones — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Despedidas en el patio
+    subtitle: abrazos breves, firmas y promesas
+    words:
+    - patio
+    - palmadita
+    - despedida
+    - adiós
+    - uniforme
+    - firma
+    - anuario
+    - instantánea
+    - pandilla
+    - amistad
+    - recreo
+    - graderío
+    - cancha
+    - portería
+    - júbilo
+    - saludo
+    - compañero
+    - alboroto
+    - dedicatoria
+    - algazara
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Fin de clases, inicio de vacaciones — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Mañanas sin despertador
+    subtitle: sábanas tibias, claridad y pereza
+    words:
+    - despertador
+    - cobertor
+    - colchón
+    - colcha
+    - modorra
+    - pereza
+    - desperezo
+    - somnolencia
+    - matutino
+    - mañanita
+    - desayuno
+    - pijama
+    - pantufla
+    - desahogo
+    - holgura
+    - duermevela
+    - laxitud
+    - paréntesis
+    - placidez
+    - demora
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Fin de clases, inicio de vacaciones — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Maletas sobre la cama
+    subtitle: ropa doblada, mapas y equipaje listo
+    words:
+    - maleta
+    - equipaje
+    - valija
+    - neceser
+    - pasaporte
+    - pasaje
+    - itinerario
+    - plano
+    - sandalia
+    - sombrero
+    - bañador
+    - toalla
+    - cámara
+    - marbete
+    - dobladillo
+    - bolsillo
+    - candado
+    - cinturón
+    - camiseta
+    - excursión
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Fin de clases, inicio de vacaciones — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Carretera y ventanilla
+    subtitle: paisaje fugaz, curvas y kilometraje
+    words:
+    - carretera
+    - ventanilla
+    - asfalto
+    - autopista
+    - peaje
+    - caseta
+    - curva
+    - lontananza
+    - paisaje
+    - kilómetro
+    - volante
+    - tablero
+    - retrovisor
+    - mojón
+    - parador
+    - recorrido
+    - arcén
+    - viaducto
+    - gasolinera
+    - odómetro
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Fin de clases, inicio de vacaciones — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Verano largo y sol alto
+    subtitle: mediodía ardiente, chicharras y frescor
+    words:
+    - verano
+    - estío
+    - solsticio
+    - solazo
+    - canícula
+    - relumbre
+    - calina
+    - cigarra
+    - saucedal
+    - emparrado
+    - mediodía
+    - resolana
+    - sombrilla
+    - abanico
+    - limonada
+    - sandía
+    - helado
+    - paleta
+    - siesta
+    - girasol
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Fin de clases, inicio de vacaciones — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Alberca y río de mediodía
+    subtitle: agua fresca, clavados y piedra tibia
+    words:
+    - alberca
+    - piscina
+    - clavado
+    - trampolín
+    - flotador
+    - brazada
+    - zambullida
+    - ribera
+    - arroyuelo
+    - poza
+    - guijarro
+    - orilla
+    - frescura
+    - cristalino
+    - espejeo
+    - nado
+    - buceo
+    - cascada
+    - recodo
+    - balneario
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Fin de clases, inicio de vacaciones — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tardes ociosas de lectura
+    subtitle: hamaca lenta, páginas y ensueño
+    words:
+    - hamaca
+    - lectura
+    - novela
+    - capítulo
+    - trama
+    - página
+    - separador
+    - mecedora
+    - porche
+    - tumbona
+    - ocio
+    - ensueño
+    - deleite
+    - aventura
+    - historieta
+    - folletín
+    - prefacio
+    - colofón
+    - ejemplar
+    - divagación
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Fin de clases, inicio de vacaciones — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Promesa de volver distinto
+    subtitle: crecer despacio, asombro y nuevo ciclo
+    words:
+    - promesa
+    - regreso
+    - cambio
+    - mudanza
+    - estatura
+    - madurez
+    - recuerdo
+    - añoranza
+    - porvenir
+    - asombro
+    - hallazgo
+    - libertad
+    - amuleto
+    - postal
+    - estreno
+    - víspera
+    - renuevo
+    - brío
+    - impulso
+    - metamorfosis
+    status: borrador
     reviewer_note: ''
     seed: null
 - index: 8
   title: Susurros y otras onomatopeyas
   sensory_brief: Voces quedas, crujidos, murmullos, chasquidos, ecos, zumbidos y texturas del sonido.
-  epigraph: ''
+  epigraph: 'Antes de nombrar las cosas, la lengua aprendió a imitarlas: en cada crujido, tintineo o susurro
+    sobrevive la memoria física del sonido.'
   accent_color: ''
   lists:
   - index: 1
-    title: Susurros y otras onomatopeyas — Lista 01
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Voces quedas y confidencias
+    subtitle: secretos al oído y aliento tibio
+    words:
+    - susurro
+    - confesión
+    - secreto
+    - velado
+    - oído
+    - sigilo
+    - recato
+    - alcoba
+    - intimidad
+    - sordina
+    - suspiro
+    - hálito
+    - jadeo
+    - musitar
+    - cercanía
+    - callado
+    - quedo
+    - tenue
+    - complicidad
+    - mutismo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 2
-    title: Susurros y otras onomatopeyas — Lista 02
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Crujidos y chasquidos
+    subtitle: duelas viejas, vigas y madera seca
+    words:
+    - crujir
+    - chasquido
+    - chirrido
+    - rechinar
+    - duela
+    - tarima
+    - puntal
+    - quicio
+    - gozne
+    - esquirla
+    - hendidura
+    - madera
+    - tablón
+    - escalón
+    - nogal
+    - carcoma
+    - estallido
+    - quiebre
+    - tronido
+    - travesaño
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 3
-    title: Susurros y otras onomatopeyas — Lista 03
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Zumbidos y aleteos breves
+    subtitle: alas diminutas en el aire quieto
+    words:
+    - zumbido
+    - aletear
+    - abeja
+    - avispa
+    - abejorro
+    - mosquito
+    - libélula
+    - colibrí
+    - polilla
+    - saltamontes
+    - moscardón
+    - escarabajo
+    - revoloteo
+    - fricción
+    - vibración
+    - enjambre
+    - tábano
+    - zángano
+    - mariposa
+    - estridulación
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 4
-    title: Susurros y otras onomatopeyas — Lista 04
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Chapoteos y burbujeo
+    subtitle: gotas, chorros y agua en movimiento
+    words:
+    - chapoteo
+    - burbujeo
+    - gorgoteo
+    - borboteo
+    - gotera
+    - salpicar
+    - chorro
+    - regato
+    - rezumar
+    - chisguete
+    - acequia
+    - desagüe
+    - hilillo
+    - gluglú
+    - chapuzón
+    - escurrir
+    - cántaro
+    - oleaje
+    - buche
+    - caudal
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 5
-    title: Susurros y otras onomatopeyas — Lista 05
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Tintineos de vidrio y metal
+    subtitle: copas, llaves y pequeños destellos
+    words:
+    - tintineo
+    - campanilla
+    - cascabel
+    - cencerro
+    - vidrio
+    - garrafa
+    - cáliz
+    - campaneo
+    - moneda
+    - llavero
+    - cucharilla
+    - címbalo
+    - bronce
+    - níquel
+    - argolla
+    - badajo
+    - diapasón
+    - triángulo
+    - eslabón
+    - sonajero
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 6
-    title: Susurros y otras onomatopeyas — Lista 06
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Silbidos y soplos suaves
+    subtitle: aire entre labios, flautas y rendijas
+    words:
+    - silbar
+    - soplido
+    - bufido
+    - chiflido
+    - siseo
+    - ceceo
+    - flauta
+    - ocarina
+    - quena
+    - zampoña
+    - boquilla
+    - ranura
+    - abertura
+    - aspiración
+    - exhalar
+    - silbato
+    - pífano
+    - caramillo
+    - bocanada
+    - resuello
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 7
-    title: Susurros y otras onomatopeyas — Lista 07
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Murmullos y cuchicheos
+    subtitle: voces entrelazadas a media sala
+    words:
+    - murmullo
+    - cuchicheo
+    - bisbiseo
+    - runrún
+    - balbuceo
+    - farfullar
+    - mascullar
+    - barullo
+    - vocerío
+    - parloteo
+    - charloteo
+    - chisme
+    - habladuría
+    - rezongo
+    - refunfuño
+    - canturreo
+    - tarareo
+    - cháchara
+    - tartamudeo
+    - salmodia
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 8
-    title: Susurros y otras onomatopeyas — Lista 08
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Golpeteos y tamborileo
+    subtitle: nudillos, dedos y pulsos rítmicos
+    words:
+    - golpeteo
+    - tamborileo
+    - repique
+    - redoble
+    - traqueteo
+    - tableteo
+    - tictac
+    - pálpito
+    - pulso
+    - síncopa
+    - baqueta
+    - castañuela
+    - llamador
+    - martilleo
+    - taconeo
+    - zapateo
+    - paloteo
+    - palmada
+    - percusión
+    - metrónomo
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 9
-    title: Susurros y otras onomatopeyas — Lista 09
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Ecos y resonancias breves
+    subtitle: bóvedas, muros y estelas acústicas
+    words:
+    - resonancia
+    - retumbar
+    - reverbero
+    - réplica
+    - acústica
+    - ábside
+    - anfiteatro
+    - gruta
+    - caverna
+    - cañón
+    - aljibe
+    - claustro
+    - galería
+    - armónico
+    - frecuencia
+    - onda
+    - rebote
+    - pórtico
+    - nicho
+    - oquedad
+    status: borrador
     reviewer_note: ''
     seed: null
   - index: 10
-    title: Susurros y otras onomatopeyas — Lista 10
-    subtitle: ''
-    words: []
-    status: pendiente
+    title: Palabras que imitan el mundo
+    subtitle: onomatopeyas vivas en nuestra lengua
+    words:
+    - onomatopeya
+    - quiquiriquí
+    - zigzag
+    - pimpón
+    - cucú
+    - ronroneo
+    - maullido
+    - ladrido
+    - cacareo
+    - croar
+    - graznido
+    - relincho
+    - mugido
+    - balido
+    - arrullo
+    - gruñido
+    - ronquido
+    - estornudo
+    - carcajada
+    - hipo
+    status: borrador
     reviewer_note: ''
     seed: null
 created_at: '2026-12-24T05:27:15+00:00'
-updated_at: '2026-12-24T05:27:15+00:00'
+updated_at: '2026-12-24T06:03:59+00:00'
