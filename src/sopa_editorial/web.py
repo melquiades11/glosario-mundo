@@ -104,6 +104,11 @@ class GenerateRequest(BaseModel):
     only_approved: bool = False
 
 
+class ResetListsStatusRequest(BaseModel):
+    status: ListApprovalStatus = ListApprovalStatus.BORRADOR
+    theme_index: Optional[int] = None
+
+
 class LoginRequest(BaseModel):
     email: str
     password: str
@@ -206,6 +211,11 @@ def _public_user_dict(user: UserRecord) -> dict:
 @app.get("/invite/{token}", response_class=HTMLResponse)
 def index_page(token: str = "") -> HTMLResponse:
     return HTMLResponse((STATIC_DIR / "index.html").read_text(encoding="utf-8"))
+
+
+@app.get("/favicon.ico")
+def favicon_ico() -> FileResponse:
+    return FileResponse(str(STATIC_DIR / "brand" / "favicon.ico"), media_type="image/x-icon")
 
 
 @app.get("/api/health")
@@ -484,6 +494,27 @@ def api_approve_valid_in_theme(
             approved += 1
     store.save_issue(issue)
     return {"approved": approved}
+
+
+@app.post("/api/issues/{issue_id}/reset-lists-status")
+def api_reset_lists_status(
+    issue_id: str,
+    req: ResetListsStatusRequest,
+    _: UserRecord = Depends(require_editor),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    changed = 0
+    for theme in issue.themes:
+        if req.theme_index is not None and theme.index != req.theme_index:
+            continue
+        for wl in theme.lists:
+            wl.status = req.status
+            changed += 1
+    if req.theme_index is None and req.status != ListApprovalStatus.APROBADA:
+        if issue.status == IssueStatus.EN_FORMACION:
+            issue.status = IssueStatus.VISTO_BUENO
+    store.save_issue(issue)
+    return {"updated": changed, "status": req.status.value}
 
 
 @app.get("/api/issues/{issue_id}/prompts/large/{theme_index}")

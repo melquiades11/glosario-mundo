@@ -14,7 +14,7 @@ from .curation import (
 )
 from .exporter import export_issue_package
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
-from .models import create_empty_issue
+from .models import IssueStatus, ListApprovalStatus, create_empty_issue
 from .prepress import check_image_prepress, inspect_pdf_prepress
 from .solver import generate_issue_puzzles
 from .spanish import slugify
@@ -171,6 +171,25 @@ def _cmd_check_pdf(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
+def _cmd_reset_status(args: argparse.Namespace) -> int:
+    store = IssueStore()
+    issue = store.load_issue(args.issue_id)
+    target = ListApprovalStatus(args.to)
+    changed = 0
+    for theme in issue.themes:
+        if args.theme is not None and theme.index != args.theme:
+            continue
+        for wl in theme.lists:
+            wl.status = target
+            changed += 1
+    if args.theme is None and target != ListApprovalStatus.APROBADA:
+        if issue.status == IssueStatus.EN_FORMACION:
+            issue.status = IssueStatus.VISTO_BUENO
+    store.save_issue(issue)
+    print(f"[{issue.id}] {changed} listas cambiadas a estado '{target.value}'.")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="sopa",
@@ -239,6 +258,12 @@ def main() -> None:
     p_pdf = sub.add_parser("check-pdf", help="Audita un PDF (DeviceCMYK, sin RGB, sin ICC, TrimBox/BleedBox)")
     p_pdf.add_argument("pdf_path")
     p_pdf.set_defaults(func=_cmd_check_pdf)
+
+    p_rst = sub.add_parser("reset-status", help="Cambia el estado de visto bueno de las listas de un número")
+    p_rst.add_argument("issue_id")
+    p_rst.add_argument("--to", choices=["pendiente", "borrador", "revision", "aprobada"], default="borrador")
+    p_rst.add_argument("--theme", type=int, default=None, help="Solo un tema específico (1..8)")
+    p_rst.set_defaults(func=_cmd_reset_status)
 
     args = parser.parse_args()
     raise SystemExit(args.func(args))

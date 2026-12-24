@@ -3,34 +3,37 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Glosario — Estudio Editorial de Sopas de Letras</title>
+    <title>Glosario del mundo — Estudio Editorial</title>
+    <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/apple-touch-icon.png" />
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
     <header class="headerbar">
       <div class="headerbar-left">
-        <button id="btn-back-catalog" class="btn-subtle hidden" title="Volver al repositorio">
+        <button id="btn-back-catalog" class="btn-subtle hidden" data-tip-pos="bottom" data-tip="Volver al catálogo de números de la revista">
           ← Números
         </button>
-        <div class="brand">
-          <span class="brand-dot"></span>
-          <span id="header-title" class="brand-title">Repositorio Editorial</span>
+        <div class="brand" id="brand-home" title="Glosario del mundo">
+          <img src="/static/brand/favicon.svg" alt="Glosario del mundo" class="brand-logo" />
+          <span id="header-title" class="brand-title">Glosario del mundo</span>
           <span id="header-subtitle" class="brand-subtitle">A5 · 15×15 · Affinity Publisher</span>
         </div>
       </div>
 
       <nav id="issue-tabs" class="segmented hidden" aria-label="Flujo editorial">
-        <button data-tab="meta" class="seg-btn active">Ficha y ventas</button>
-        <button data-tab="themes" class="seg-btn">1. Temas (8)</button>
-        <button data-tab="lists" class="seg-btn">2. Visto bueno (80)</button>
-        <button data-tab="export" class="seg-btn">3. Producción A5</button>
+        <button data-tab="meta" class="seg-btn active" data-tip-pos="bottom" data-tip="Datos del número, enlaces de Amazon/TikTok Shop y ajustes de preprensa A5 CMYK">Ficha y ventas</button>
+        <button data-tab="themes" class="seg-btn" data-tip-pos="bottom" data-tip="Ver o editar los 8 temas, epígrafes y lanzar curación con agy CLI">1. Temas (8)</button>
+        <button data-tab="lists" class="seg-btn" data-tip-pos="bottom" data-tip="Revisar, editar y dar visto bueno a las 80 listas de 20 palabras">2. Visto bueno (80)</button>
+        <button data-tab="export" class="seg-btn" data-tip-pos="bottom" data-tip="Generar rejillas 15×15, portadas, hojas punteadas y paquete Affinity Publisher CMYK">3. Producción A5</button>
       </nav>
 
       <div class="headerbar-right">
-        <button id="btn-open-admin" class="btn-subtle hidden">Equipo y acceso</button>
+        <button id="btn-open-admin" class="btn-subtle hidden" data-tip-pos="bottom" data-tip="Invitar colaboradores, asignar roles y consultar estado de seguridad">Equipo y acceso</button>
         <span id="user-pill" class="user-pill hidden"></span>
-        <button id="btn-logout" class="btn-subtle btn-sm hidden">Salir</button>
-        <button id="btn-new-issue" class="btn-primary">+ Nuevo número</button>
+        <button id="btn-logout" class="btn-subtle btn-sm hidden" data-tip-pos="bottom" data-tip="Cerrar sesión en este navegador">Salir</button>
+        <button id="btn-new-issue" class="btn-primary" data-tip-pos="bottom" data-tip="Crear un nuevo número vacío con 8 temas y 80 listas">+ Nuevo número</button>
       </div>
     </header>
 
@@ -39,8 +42,8 @@
       <section id="view-auth" class="view hidden">
         <div class="auth-shell">
           <div id="auth-card-login" class="card auth-card hidden">
-            <div class="issue-num">Glosario del mundo</div>
-            <h1 style="margin:4px 0 8px">Acceso editorial</h1>
+            <img src="/static/brand/imagotipo-horizontal-claro.svg" alt="Glosario del mundo" class="auth-brand-banner" />
+            <h1 style="margin:6px 0 8px">Acceso editorial</h1>
             <p class="muted" style="margin-bottom:16px">Estudio privado solo por invitación para colaboradores de la revista.</p>
             <form id="form-login">
               <label>Correo electrónico
@@ -57,8 +60,8 @@
           </div>
 
           <div id="auth-card-invite" class="card auth-card hidden">
-            <div class="issue-num">Invitación editorial</div>
-            <h1 style="margin:4px 0 8px">Bienvenido al equipo</h1>
+            <img src="/static/brand/imagotipo-horizontal-claro.svg" alt="Glosario del mundo" class="auth-brand-banner" />
+            <h1 style="margin:6px 0 8px">Bienvenido al equipo</h1>
             <p id="invite-summary" class="muted" style="margin-bottom:16px"></p>
             <form id="form-accept-invite">
               <label>Tu nombre
@@ -232,7 +235,7 @@
               </div>
 
               <div class="actions-end">
-                <button id="btn-save-meta" class="btn-primary">Guardar cambios</button>
+                <button id="btn-save-meta" class="btn-primary" data-tip="Guarda título, estado, enlaces de venta y parámetros de preprensa A5">Guardar cambios</button>
               </div>
             </div>
           </div>
@@ -258,9 +261,10 @@
               <div class="progress-track"><div id="approval-bar" class="progress-fill"></div></div>
             </div>
             <div class="topbar-actions">
-              <button id="btn-run-small-api" class="btn-subtle">Limpiar vía API (Nivel 2)</button>
-              <button id="btn-small-prompt" class="btn-subtle">Prompt Nivel 2</button>
-              <button id="btn-approve-theme" class="btn-subtle">Aprobar válidas del tema</button>
+              <button id="btn-run-small-api" class="btn-subtle" data-tip="Ejecuta el modelo pequeño vía API (.env) para corregir alertas o duplicados automáticamente">Limpiar vía API (Nivel 2)</button>
+              <button id="btn-small-prompt" class="btn-subtle" data-tip="Copia el prompt de limpieza de Nivel 2 o pega parches JSON manualmente">Prompt Nivel 2</button>
+              <button id="btn-approve-theme" class="btn-subtle" data-tip="Marca como aprobadas todas las listas sin errores del tema actualmente abierto">Aprobar válidas del tema</button>
+              <button id="btn-reset-draft" class="btn-subtle" data-tip="Regresa todas las 80 listas de este número al estado «Borrador» para revisarlas de nuevo">Regresar a borrador</button>
             </div>
           </div>
 
@@ -282,9 +286,9 @@
               <p id="export-path-info" class="mono-hint"></p>
             </div>
             <div class="export-controls">
-              <label class="inline-check"><input id="chk-only-approved" type="checkbox" /> Solo listas aprobadas</label>
-              <button id="btn-run-generate" class="btn-primary">Generar y exportar paquete A5</button>
-              <a id="btn-open-pdf" class="btn-subtle hidden" target="_blank" rel="noopener">Abrir PDF A5</a>
+              <label class="inline-check" data-tip="Si está marcado, solo incluye listas con visto bueno aprobado"><input id="chk-only-approved" type="checkbox" /> Solo listas aprobadas</label>
+              <button id="btn-run-generate" class="btn-primary" data-tip="Genera las 80 sopas 15×15, portadas, solucionario, CSV Data Merge y PDF maestro A5 en DeviceCMYK">Generar y exportar paquete A5</button>
+              <a id="btn-open-pdf" class="btn-subtle hidden" target="_blank" rel="noopener" data-tip="Abre o descarga el PDF A5 de 120 páginas en DeviceCMYK con rebase y guías de corte">Abrir PDF A5</a>
             </div>
           </div>
 

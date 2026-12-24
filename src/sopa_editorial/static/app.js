@@ -151,7 +151,7 @@ function showCatalogView() {
   $("#view-issue").classList.add("hidden");
   $("#btn-back-catalog").classList.add("hidden");
   $("#issue-tabs").classList.add("hidden");
-  $("#header-title").textContent = "Repositorio Editorial";
+  $("#header-title").textContent = "Glosario del mundo";
   $("#header-subtitle").textContent = "A5 · 15×15 · Affinity Publisher";
   loadCatalog();
 }
@@ -168,6 +168,7 @@ function applyRoleChrome() {
   const canEdit = user?.role === "admin" || user?.role === "editor";
   $("#btn-open-admin").classList.toggle("hidden", !isAdmin);
   $("#btn-new-issue").classList.toggle("hidden", !canEdit);
+  $("#btn-reset-draft")?.classList.toggle("hidden", !canEdit);
   $("#btn-logout").classList.toggle("hidden", !user || !state.authMeta?.auth_required);
   if (user) {
     $("#user-pill").textContent = `${user.name} · ${roleLabel(user.role)}`;
@@ -499,7 +500,7 @@ function renderThemesTab() {
           <div class="stack" style="gap:10px">
             <div class="theme-card-head">
               <span class="theme-badge">Tema ${String(t.index).padStart(2, "0")} · ${approved}/10 aprobadas (${curated} listas)</span>
-              <button class="btn-subtle btn-sm" data-edit-theme="${t.index}">Editar</button>
+              <button class="btn-subtle btn-sm" data-edit-theme="${t.index}" data-tip="Editar título, intención sensorial y epígrafe de este tema">Editar</button>
             </div>
             <h3 class="theme-read-title">${escapeHtml(t.title)}</h3>
             <div class="theme-field-block">
@@ -513,10 +514,10 @@ function renderThemesTab() {
           </div>
           <div class="theme-card-footer">
             <div class="btn-group">
-              <button class="btn-subtle btn-sm" data-run-agy="${t.index}">Curar con agy CLI</button>
-              <button class="btn-subtle btn-sm" data-open-large-prompt="${t.index}">Prompt / JSON</button>
+              <button class="btn-subtle btn-sm" data-run-agy="${t.index}" data-tip="Nivel 3: genera las 10 listas de 20 palabras y el epígrafe usando agy CLI en este equipo">Curar con agy CLI</button>
+              <button class="btn-subtle btn-sm" data-open-large-prompt="${t.index}" data-tip="Copia el prompt literario de Nivel 3 o pega el JSON resultante manualmente">Prompt / JSON</button>
             </div>
-            <button class="btn-subtle btn-sm" data-goto-theme-lists="${t.index}">Ver listas →</button>
+            <button class="btn-subtle btn-sm" data-goto-theme-lists="${t.index}" data-tip="Abrir las 10 listas de este tema en la pestaña de visto bueno">Ver listas →</button>
           </div>
         </article>
       `;
@@ -758,11 +759,11 @@ function renderSelectedListEditor() {
 
     <div class="actions-between" style="margin-top:10px; flex-wrap:wrap">
       <div style="display:flex; gap:8px">
-        <button id="btn-preview-wl" class="btn-subtle">Previsualizar sopa 15×15</button>
-        <button id="btn-save-wl" class="btn-subtle">Guardar lista</button>
+        <button id="btn-preview-wl" class="btn-subtle" data-tip="Genera una vista previa instantánea de esta sopa 15×15 seleccionando 15 de tus 20 palabras">Previsualizar sopa 15×15</button>
+        <button id="btn-save-wl" class="btn-subtle" data-tip="Guarda tus cambios y valida longitud, Ñ y duplicados sin cambiar de lista">Guardar lista</button>
       </div>
       <div style="display:flex; gap:8px">
-        <button id="btn-approve-next" class="btn-mint">Aprobar y siguiente →</button>
+        <button id="btn-approve-next" class="btn-mint" data-tip="Marca esta lista como aprobada y avanza automáticamente a la siguiente">Aprobar y siguiente →</button>
       </div>
     </div>
   `;
@@ -942,6 +943,9 @@ async function openSmallPromptModal() {
 /* ==================== EVENTOS GLOBALES ==================== */
 
 $("#btn-back-catalog").addEventListener("click", showCatalogView);
+$("#brand-home").addEventListener("click", () => {
+  if (state.user) showCatalogView();
+});
 
 $$("#status-filters .pill-filter").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1012,6 +1016,22 @@ $("#btn-approve-theme").addEventListener("click", async () => {
   );
   toast(`${res.approved} listas válidas aprobadas en el tema ${String(state.selectedTheme).padStart(2, "0")}`);
   await openIssue(state.currentIssueId, true);
+});
+
+$("#btn-reset-draft").addEventListener("click", async () => {
+  if (!confirm("¿Regresar todas las 80 listas de este número al estado «Borrador»? Las palabras y títulos se conservarán intactos.")) {
+    return;
+  }
+  try {
+    const res = await api(`/api/issues/${state.currentIssueId}/reset-lists-status`, {
+      method: "POST",
+      body: JSON.stringify({ status: "borrador" }),
+    });
+    toast(`${res.updated} listas regresadas a borrador`);
+    await openIssue(state.currentIssueId, true);
+  } catch (err) {
+    toast(err.message);
+  }
 });
 
 $("#btn-close-prompt").addEventListener("click", () => $("#modal-prompt").close());
