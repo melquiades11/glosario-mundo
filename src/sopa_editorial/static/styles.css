@@ -566,6 +566,10 @@ textarea:focus {
   border-color: var(--border);
   color: var(--ink);
 }
+.btn-icon-more.open::after {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
 .popover-menu {
   position: absolute;
   top: calc(100% + 6px);

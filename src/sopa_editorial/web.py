@@ -60,6 +60,14 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 app = FastAPI(title="Glosario del mundo — Estudio Editorial")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
+
+@app.middleware("http")
+async def _no_stale_static_cache(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/") and request.url.path.endswith((".css", ".js")):
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return response
+
 store = IssueStore()
 auth = AuthManager()
 settings_store = SettingsStore()
