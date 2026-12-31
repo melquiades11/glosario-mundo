@@ -120,6 +120,57 @@ def validate_word_list(
                 )
                 break
 
+    # Validar palabra secreta (opcional; por defecto vacía)
+    sw_disp = clean_display_word(word_list.secret_word) if word_list.secret_word else ""
+    if sw_disp:
+        sw_grid = normalize_for_grid(sw_disp)
+        if not is_valid_grid_word(sw_grid, min_len=3, max_len=grid_size):
+            alerts.append(
+                ValidationAlert(
+                    level="error",
+                    code="invalid_secret_word",
+                    message=(
+                        f"Palabra secreta '{sw_disp}' ({sw_grid}) inválida: "
+                        f"debe tener entre 3 y {grid_size} letras en español (sin espacios ni números)."
+                    ),
+                    theme_index=theme_index,
+                    list_index=word_list.index,
+                    word=sw_disp,
+                )
+            )
+        else:
+            visible_without_secret = [(d, g) for d, g in valid_words if g != sw_grid]
+            if len(visible_without_secret) < words_per_puzzle:
+                alerts.append(
+                    ValidationAlert(
+                        level="error",
+                        code="insufficient_words_with_secret",
+                        message=(
+                            f"Al reservar '{sw_disp}' como palabra secreta quedan solo "
+                            f"{len(visible_without_secret)} palabras visibles; se requieren {words_per_puzzle}."
+                        ),
+                        theme_index=theme_index,
+                        list_index=word_list.index,
+                        word=sw_disp,
+                    )
+                )
+            for disp_w, grid_w in visible_without_secret:
+                if sw_grid in grid_w or grid_w in sw_grid:
+                    alerts.append(
+                        ValidationAlert(
+                            level="warning",
+                            code="secret_substring_overlap",
+                            message=(
+                                f"La palabra secreta '{sw_disp}' coincide como subcadena con '{disp_w}'; "
+                                "el motor evitará incluir esa palabra si hay reserva disponible."
+                            ),
+                            theme_index=theme_index,
+                            list_index=word_list.index,
+                            word=sw_disp,
+                        )
+                    )
+                    break
+
     return alerts
 
 

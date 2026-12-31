@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/static/styles.css?v=20261230-1" />
+    <link rel="stylesheet" href="/static/styles.css?v=20261230-2" />
   </head>
   <body>
     <header class="headerbar">
@@ -295,6 +295,7 @@
               <div class="progress-track"><div id="approval-bar" class="progress-fill"></div></div>
             </div>
             <div class="topbar-actions">
+              <button id="btn-open-secret-words" class="btn-subtle" data-tip="Interfaz especial para definir palabras secretas ocultas en algunas sopas (nunca salen en la lista ni en respuestas)">✦ Palabras secretas</button>
               <button id="btn-run-small-api" class="btn-subtle" data-tip="Ejecuta el modelo pequeño vía API (.env) para corregir alertas o duplicados automáticamente">Limpiar vía API (Nivel 2)</button>
               <button id="btn-small-prompt" class="btn-subtle" data-tip="Copia el prompt de limpieza de Nivel 2 o pega parches JSON manualmente">Prompt Nivel 2</button>
               <button id="btn-approve-theme" class="btn-subtle" data-tip="Marca como aprobadas todas las listas sin errores del tema actualmente abierto">Aprobar válidas del tema</button>
@@ -378,6 +379,7 @@
               <h2>Producción determinística y paquete Affinity Publisher</h2>
               <p class="muted">Genera las 80 sopas 15×15 (eligiendo 15 palabras de tus 20 curadas), portadas, solucionario, hojas punteadas, CSVs de Fusión de Datos y los PDFs maestros en <strong>DeviceCMYK sin ICC</strong> con rebase y guías de corte.</p>
               <p id="export-path-info" class="mono-hint"></p>
+              <div id="export-secret-summary" class="export-secret-row"></div>
             </div>
             <div class="export-controls">
               <select id="export-format-select" data-tip="Elige exportar en Media Carta (México), A5 o ambos tamaños al mismo tiempo">
@@ -496,7 +498,38 @@
       </div>
     </dialog>
 
+    <!-- Modal: Interfaz especial de Palabras secretas -->
+    <dialog id="modal-secret-words" class="modal modal-secret">
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+              <h2 style="margin:0">✦ Palabras secretas</h2>
+              <span id="secret-modal-count" class="status-badge status-borrador">0 / 80 activas</span>
+            </div>
+            <p class="muted" style="font-size:12.5px; margin-top:3px">Se ocultan dentro de la rejilla 15×15 elegida, pero <strong>nunca aparecen en la lista a buscar ni en el solucionario</strong>. Por defecto ninguna sopa tiene una.</p>
+          </div>
+          <button type="button" id="btn-close-secret-words" class="btn-subtle btn-sm">Cerrar</button>
+        </div>
+
+        <div class="secret-layout">
+          <aside class="secret-sidebar">
+            <div class="secret-sidebar-controls">
+              <select id="secret-filter-theme" aria-label="Filtrar por tema"></select>
+              <label class="inline-check" style="font-size:12px; color:var(--ink-secondary)">
+                <input id="chk-secret-only-assigned" type="checkbox" />
+                Solo con palabra secreta
+              </label>
+            </div>
+            <div id="secret-puzzle-list" class="secret-puzzle-list"></div>
+          </aside>
+
+          <section id="secret-editor-pane" class="secret-editor-pane"></section>
+        </div>
+      </div>
+    </dialog>
+
     <div id="toast" class="toast hidden"></div>
-    <script type="module" src="/static/app.js?v=20261230-1"></script>
+    <script type="module" src="/static/app.js?v=20261230-2"></script>
   </body>
 </html>

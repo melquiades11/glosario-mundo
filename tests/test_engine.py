@@ -411,3 +411,100 @@ def test_cloudflare_tunnel_requires_session_and_allows_direct_invite(
     assert r_me_auth.status_code == 200
     assert r_me_auth.json()["authenticated"] is True
     assert r_me_auth.json()["has_session_cookie"] is True
+
+
+def test_secret_word_from_reserve_and_manual_hidden_everywhere(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from sopa_editorial import web
+    from sopa_editorial.solver import DIRECTIONS_ALL, _count_occurrences_in_grid
+    from sopa_editorial.svg_renderer import render_full_puzzle_page_svg, render_grid_only_svg
+
+    issue = create_empty_issue("test-secret", 1, "Glosario secreto")
+    theme = issue.themes[0]
+    wl = theme.lists[0]
+    wl.words = list(SAMPLE_WORDS_20)
+
+    # 1. Por defecto ninguna sopa tiene palabra secreta
+    assert wl.secret_word == ""
+    puz_default = generate_puzzle(wl, theme, global_index=1, base_seed=500)
+    assert puz_default.secret_placement is None
+    assert len(puz_default.placements) == 15
+
+    # 2. Palabra secreta tomada de la reserva (índice 17 -> palabra R3)
+    reserve_pick = SAMPLE_WORDS_20[17]
+    wl.secret_word = reserve_pick
+    puz_res = generate_puzzle(wl, theme, global_index=1, base_seed=500, difficulty="atenta")
+    assert puz_res.secret_placement is not None
+    sp = puz_res.secret_placement
+    assert sp.display_word == reserve_pick
+    assert len(puz_res.placements) == 15
+    assert all(p.grid_word != sp.grid_word for p in puz_res.placements)
+    # Aparece exactamente 1 vez en la rejilla en las coordenadas reportadas
+    extracted = "".join(
+        puz_res.grid[sp.row + sp.dr * i][sp.col + sp.dc * i]
+        for i in range(len(sp.grid_word))
+    )
+    assert extracted == sp.grid_word
+    assert _count_occurrences_in_grid(puz_res.grid, sp.grid_word, DIRECTIONS_ALL) == 1
+
+    # No aparece en el banco de palabras ni en los resaltados de solución del SVG
+    svg_page = render_full_puzzle_page_svg(puz_res, issue, show_solution=False)
+    word_bank_section = svg_page.split('<g id="word-bank">')[1].split("</g>")[0]
+    assert reserve_pick not in word_bank_section
+
+    svg_sol = render_grid_only_svg(puz_res, size_mm=56.0, show_solution=True)
+    highlights_block = svg_sol.split('<g id="solution-highlights">')[1].split("</g>")[0]
+    # 15 palabras visibles * 2 líneas por cápsula = exactamente 30 líneas (0 para la secreta)
+    assert highlights_block.count("<line ") == 30
+
+    # 3. Palabra secreta manual con Ñ en los 4 niveles de dificultad
+    wl.secret_word = "ensoñación"
+    for level in ("suave", "natural", "atenta", "laberinto"):
+        puz_m = generate_puzzle(wl, theme, global_index=1, base_seed=501, difficulty=level)
+        assert puz_m.secret_placement is not None
+        assert puz_m.secret_placement.grid_word == "ENSOÑACION"
+        assert _count_occurrences_in_grid(puz_m.grid, "ENSOÑACION", DIRECTIONS_ALL) == 1
+        assert all(p.grid_word != "ENSOÑACION" for p in puz_m.placements)
+
+    # 4. Endpoint web dedicado + vista previa con metadatos
+    test_store = IssueStore(tmp_path)
+    monkeypatch.setattr(web, "store", test_store)
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+    client = TestClient(app)
+
+    r_new = client.post("/api/issues", json={"number": 1, "title": "Secreto API"})
+    issue_id = r_new.json()["id"]
+    client.patch(
+        f"/api/issues/{issue_id}/themes/1/lists/1",
+        json={"words": list(SAMPLE_WORDS_20)},
+    )
+
+    # Inválida -> 400
+    r_bad = client.patch(
+        f"/api/issues/{issue_id}/themes/1/lists/1/secret-word",
+        json={"secret_word": "dos palabras"},
+    )
+    assert r_bad.status_code == 400
+
+    # Válida -> 200 y aparece en secret_placement del preview pero no en placed_words
+    r_ok = client.patch(
+        f"/api/issues/{issue_id}/themes/1/lists/1/secret-word",
+        json={"secret_word": "otoño"},
+    )
+    assert r_ok.status_code == 200
+    assert r_ok.json()["grid_word"] == "OTOÑO"
+
+    r_pv = client.get(f"/api/issues/{issue_id}/preview-list/1/1?solution=true")
+    assert r_pv.status_code == 200
+    pv = r_pv.json()
+    assert pv["secret_placement"]["grid_word"] == "OTOÑO"
+    assert "otoño" not in pv["placed_words"]
+
+    # Quitar palabra secreta vuelve al estado por defecto
+    r_clear = client.patch(
+        f"/api/issues/{issue_id}/themes/1/lists/1/secret-word",
+        json={"secret_word": ""},
+    )
+    assert r_clear.status_code == 200
+    assert r_clear.json()["secret_word"] == ""

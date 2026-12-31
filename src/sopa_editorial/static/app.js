@@ -13,6 +13,14 @@ const state = {
   editingThemes: new Set(),
   openThemeMenu: null,
   epigraphCtx: { themeIndex: 1, seed: 0 },
+  secretCtx: {
+    themeIndex: 1,
+    listIndex: 1,
+    filterTheme: "all",
+    onlyAssigned: false,
+    previewData: null,
+    previewSolution: false,
+  },
   promptContext: null, // { type: 'large' | 'small', themeIndex }
   viewerAsset: "cover-main",
 };
@@ -344,40 +352,7 @@ async function bootstrapApp() {
             }),
           });
           window.history.replaceState({}, "", "/");
-          await $("#btn-close-epigraphs").addEventListener("click", () => $("#modal-epigraphs").close());
-$("#chk-epigraph-wikiquote").addEventListener("change", loadEpigraphOptions);
-$("#btn-epigraph-shuffle").addEventListener("click", () => {
-  state.epigraphCtx.seed += 1;
-  loadEpigraphOptions();
-});
-$("#btn-epigraph-ai").addEventListener("click", async () => {
-  const btn = $("#btn-epigraph-ai");
-  btn.disabled = true;
-  btn.textContent = "Redactando con agy...";
-  try {
-    const data = await api(
-      `/api/issues/${state.currentIssueId}/themes/${state.epigraphCtx.themeIndex}/epigraph-ai`,
-      { method: "POST" }
-    );
-    renderEpigraphOptions(data.options || []);
-    toast("3 epígrafes originales generados con agy CLI");
-  } catch (err) {
-    toast(err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Redactar 3 con agy CLI";
-  }
-});
-
-// Cerrar popover ⋯ al hacer clic fuera
-document.addEventListener("click", () => {
-  if (state.openThemeMenu !== null) {
-    state.openThemeMenu = null;
-    if (state.activeTab === "themes" && state.issueData) renderThemesTab();
-  }
-});
-
-bootstrapApp();
+          await bootstrapApp();
           toast("Cuenta activada. ¡Bienvenido!");
         } catch (err) {
           toast(err.message);
@@ -794,6 +769,12 @@ function renderListsTab() {
   $("#validation-summary").textContent = ` · ${validation.ready_lists} válidas · ${validation.errors_count} errores · ${validation.warnings_count} avisos`;
   $("#approval-bar").style.width = `${pct}%`;
 
+  const secretCount = countIssueSecretWords(issue);
+  const btnSecret = $("#btn-open-secret-words");
+  if (btnSecret) {
+    btnSecret.textContent = secretCount > 0 ? `✦ Palabras secretas (${secretCount})` : "✦ Palabras secretas";
+  }
+
   const sidebar = $("#lists-sidebar");
   const filterHtml = `
     <div class="sidebar-filter-row">
@@ -824,10 +805,14 @@ function renderListsTab() {
                         t.index === state.selectedTheme && wl.index === state.selectedList;
                       const globalNum =
                         (t.index - 1) * issue.specs.puzzles_per_theme + wl.index;
+                      const hasSecret = Boolean(wl.secret_word && wl.secret_word.trim());
                       return `
-                        <button class="sidebar-item ${active ? "active" : ""}" data-select-list="${t.index}:${wl.index}" title="${escapeHtml(wl.title || `Lista ${wl.index}`)}">
+                        <button class="sidebar-item ${active ? "active" : ""}" data-select-list="${t.index}:${wl.index}" title="${escapeHtml(wl.title || `Lista ${wl.index}`)}${hasSecret ? ` · Secreta: ${wl.secret_word}` : ""}">
                           <span class="sidebar-item-label">${String(globalNum).padStart(2, "0")}. ${escapeHtml(wl.title || `Lista ${wl.index}`)}</span>
-                          <span class="dot-status dot-${wl.status}" title="${statusLabel(wl.status)}"></span>
+                          <span style="display:inline-flex; align-items:center">
+                            ${hasSecret ? `<span class="secret-star" title="Palabra secreta: ${escapeHtml(wl.secret_word)}">✦</span>` : ""}
+                            <span class="dot-status dot-${wl.status}" title="${statusLabel(wl.status)}"></span>
+                          </span>
                         </button>
                       `;
                     })
@@ -901,14 +886,21 @@ function renderSelectedListEditor() {
     (a) => a.theme_index === theme.index && a.list_index === wl.index
   );
 
+  const hasSecret = Boolean(wl.secret_word && wl.secret_word.trim());
+  const secretGrid = hasSecret ? normalizeGridWord(wl.secret_word) : "";
   const editor = $("#list-editor");
   editor.innerHTML = `
-    <div class="actions-between" style="margin-bottom:12px">
+    <div class="actions-between" style="margin-bottom:12px; flex-wrap:wrap">
       <div>
         <div class="issue-num">Sopa Nº ${String(globalNum).padStart(2, "0")} · Tema ${String(theme.index).padStart(2, "0")}: ${escapeHtml(theme.title)}</div>
         <h2 style="margin:2px 0 0">${escapeHtml(wl.title || "Sin título")}</h2>
       </div>
-      <span class="status-badge status-${wl.status}">${statusLabel(wl.status)}</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+        <button type="button" id="btn-edit-wl-secret" class="secret-pill ${hasSecret ? "active" : ""}" data-tip="${hasSecret ? "Editar o quitar la palabra secreta oculta en esta sopa" : "Agregar una palabra secreta oculta en esta sopa (no aparece en lista ni respuestas)"}">
+          ${hasSecret ? `✦ Secreta: ${escapeHtml(secretGrid)}` : "✦ Palabra secreta"}
+        </button>
+        <span class="status-badge status-${wl.status}">${statusLabel(wl.status)}</span>
+      </div>
     </div>
 
     <div class="form-row two-col">
@@ -977,6 +969,9 @@ function renderSelectedListEditor() {
   $("#btn-save-wl").addEventListener("click", () => saveCurrentList(null, false));
   $("#btn-approve-next").addEventListener("click", () => saveCurrentList("aprobada", true));
   $("#btn-preview-wl").addEventListener("click", () => previewCurrentList(false));
+  $("#btn-edit-wl-secret").addEventListener("click", () =>
+    openSecretWordsModal(theme.index, wl.index)
+  );
 }
 
 async function saveCurrentList(forceStatus = null, advance = false) {
@@ -1022,11 +1017,15 @@ async function previewCurrentList(showSolution = false, customSeed = null) {
     const reserveText = data.reserve_words.map((r) => `${r.display_word} (${r.reason})`).join(", ");
     const ds = data.decoy_stats || {};
     const diffLabel = (data.difficulty || "natural").replace(/^./, (c) => c.toUpperCase());
+    const sp = data.secret_placement;
+    const secretInfo = sp
+      ? ` · ✦ Secreta: <strong>${escapeHtml(sp.grid_word)}</strong> (F${sp.row + 1}, C${sp.col + 1} ${escapeHtml(sp.direction)} — oculta en lista y respuestas)`
+      : "";
     panel.innerHTML = `
       <div class="actions-between" style="margin-bottom:10px; flex-wrap:wrap">
         <div>
           <strong>Vista previa (15×15)</strong>
-          <span class="muted"> · Dificultad: <strong>${escapeHtml(diffLabel)}</strong> · Señuelos: ${ds.prefix3 ?? 0} (3+) / ${ds.prefix4 ?? 0} (4+) / ${ds.near_matches ?? 0} casi-palabras · Semilla ${data.seed} · ${data.intersections} cruces · Reserva: ${escapeHtml(reserveText || "ninguna")}</span>
+          <span class="muted"> · Dificultad: <strong>${escapeHtml(diffLabel)}</strong> · Señuelos: ${ds.prefix3 ?? 0} (3+) / ${ds.prefix4 ?? 0} (4+) / ${ds.near_matches ?? 0} casi-palabras · Semilla ${data.seed} · ${data.intersections} cruces${secretInfo} · Reserva: ${escapeHtml(reserveText || "ninguna")}</span>
         </div>
         <div style="display:flex; gap:8px">
           <button id="btn-live-toggle-sol" class="btn-subtle btn-sm">${showSolution ? "Ocultar solución" : "Ver solución"}</button>
@@ -1043,6 +1042,278 @@ async function previewCurrentList(showSolution = false, customSeed = null) {
     );
   } catch (err) {
     toast(err.message);
+  }
+}
+
+/* ---------- Interfaz especial: Palabras secretas ---------- */
+function countIssueSecretWords(issue) {
+  let count = 0;
+  for (const t of issue.themes || []) {
+    for (const wl of t.lists || []) {
+      if (wl.secret_word && wl.secret_word.trim()) count += 1;
+    }
+  }
+  return count;
+}
+
+function openSecretWordsModal(themeIndex = null, listIndex = null) {
+  if (!state.issueData?.issue) return;
+  const issue = state.issueData.issue;
+  state.secretCtx.themeIndex = themeIndex || state.selectedTheme || 1;
+  state.secretCtx.listIndex = listIndex || state.selectedList || 1;
+  state.secretCtx.previewData = null;
+  state.secretCtx.previewSolution = false;
+
+  const sel = $("#secret-filter-theme");
+  sel.innerHTML = [
+    `<option value="all">Todos los temas (80 sopas)</option>`,
+    ...issue.themes.map(
+      (t) =>
+        `<option value="${t.index}">Tema ${String(t.index).padStart(2, "0")} · ${escapeHtml(t.title)}</option>`
+    ),
+  ].join("");
+  sel.value = state.secretCtx.filterTheme;
+  $("#chk-secret-only-assigned").checked = state.secretCtx.onlyAssigned;
+
+  renderSecretWordsModal();
+  if (!$("#modal-secret-words").open) $("#modal-secret-words").showModal();
+}
+
+function renderSecretWordsModal() {
+  const issue = state.issueData.issue;
+  const total = issue.themes.reduce((acc, t) => acc + t.lists.length, 0);
+  const activeCount = countIssueSecretWords(issue);
+  const badge = $("#secret-modal-count");
+  badge.textContent = `${activeCount} / ${total} activas`;
+  badge.className = `status-badge ${activeCount > 0 ? "status-aprobada" : "status-borrador"}`;
+
+  const filterTheme = state.secretCtx.filterTheme;
+  const onlyAssigned = state.secretCtx.onlyAssigned;
+
+  const items = [];
+  for (const t of issue.themes) {
+    if (filterTheme !== "all" && Number(filterTheme) !== t.index) continue;
+    for (const wl of t.lists) {
+      const hasSecret = Boolean(wl.secret_word && wl.secret_word.trim());
+      if (onlyAssigned && !hasSecret) continue;
+      const gNum = (t.index - 1) * issue.specs.puzzles_per_theme + wl.index;
+      const isSelected =
+        t.index === state.secretCtx.themeIndex && wl.index === state.secretCtx.listIndex;
+      items.push(`
+        <button type="button" class="secret-puzzle-item ${isSelected ? "active" : ""}" data-secret-pick="${t.index}:${wl.index}">
+          <span class="secret-puzzle-item-name">${String(gNum).padStart(2, "0")}. ${escapeHtml(wl.title || `Lista ${wl.index}`)}</span>
+          ${hasSecret ? `<span class="secret-mini-tag">✦ ${escapeHtml(normalizeGridWord(wl.secret_word))}</span>` : ""}
+        </button>
+      `);
+    }
+  }
+
+  $("#secret-puzzle-list").innerHTML = items.length
+    ? items.join("")
+    : `<p class="hint" style="margin:8px">Ninguna sopa coincide con el filtro actual.</p>`;
+
+  $$("[data-secret-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [tIdx, lIdx] = btn.dataset.secretPick.split(":").map(Number);
+      state.secretCtx.themeIndex = tIdx;
+      state.secretCtx.listIndex = lIdx;
+      state.secretCtx.previewData = null;
+      state.secretCtx.previewSolution = false;
+      renderSecretWordsModal();
+    });
+  });
+
+  renderSecretEditorPane();
+}
+
+function renderSecretEditorPane() {
+  const issue = state.issueData.issue;
+  const theme = issue.themes.find((t) => t.index === state.secretCtx.themeIndex);
+  const wl = theme?.lists.find((l) => l.index === state.secretCtx.listIndex);
+  const pane = $("#secret-editor-pane");
+  if (!theme || !wl) {
+    pane.innerHTML = `<p class="muted">Selecciona una sopa de la columna izquierda.</p>`;
+    return;
+  }
+
+  const gNum = (theme.index - 1) * issue.specs.puzzles_per_theme + wl.index;
+  const currentSecret = (wl.secret_word || "").trim();
+  const currentGrid = currentSecret ? normalizeGridWord(currentSecret) : "";
+  const reserveWords = (wl.words || []).slice(issue.specs.words_per_puzzle || 15);
+  const mainGridSet = new Set(
+    (wl.words || []).slice(0, issue.specs.words_per_puzzle || 15).map((w) => normalizeGridWord(w))
+  );
+
+  const reserveHtml = reserveWords.length
+    ? `<div class="secret-reserve-grid">${reserveWords
+        .map((w, idx) => {
+          const gw = normalizeGridWord(w);
+          const isSel = currentGrid && currentGrid === gw;
+          return `
+            <button type="button" class="secret-reserve-pill ${isSel ? "selected" : ""}" data-secret-from-reserve="${escapeHtml(w)}">
+              <span><strong>R${idx + 1}</strong> ${escapeHtml(w)}</span>
+              <small>${escapeHtml(gw)} (${gw.length})</small>
+            </button>
+          `;
+        })
+        .join("")}</div>`
+    : `<p class="hint" style="margin:0">Esta lista tiene ${wl.words.length} palabras (sin margen de reserva). Puedes escribir una palabra manual abajo.</p>`;
+
+  const pv = state.secretCtx.previewData;
+  const sp = pv?.secret_placement;
+  const verifyHtml = pv
+    ? `<div class="secret-verify-stage">
+        <div class="actions-between" style="width:100%; flex-wrap:wrap; gap:8px">
+          <div style="font-size:12.5px">
+            ${
+              sp
+                ? `<span class="status-badge status-aprobada">✓ Incrustada en rejilla</span> <strong>${escapeHtml(sp.grid_word)}</strong> · Fila ${sp.row + 1}, Col ${sp.col + 1} (${escapeHtml(sp.direction)}) · <em>oculta en lista y respuestas</em>`
+                : `<span class="status-badge status-borrador">Sin palabra secreta</span> Solo las 15 palabras visibles`
+            }
+          </div>
+          <label class="inline-check" style="font-size:12px">
+            <input id="chk-secret-verify-sol" type="checkbox" ${state.secretCtx.previewSolution ? "checked" : ""} />
+            Ver solución impresa (confirmar que NO se resalta)
+          </label>
+        </div>
+        ${pv.svg}
+      </div>`
+    : "";
+
+  pane.innerHTML = `
+    <div class="actions-between" style="flex-wrap:wrap">
+      <div>
+        <div class="issue-num">Sopa Nº ${String(gNum).padStart(2, "0")} · Tema ${String(theme.index).padStart(2, "0")}: ${escapeHtml(theme.title)}</div>
+        <h3 style="margin:2px 0 0; font-size:16px">${escapeHtml(wl.title || `Lista ${wl.index}`)}</h3>
+      </div>
+      ${
+        currentSecret
+          ? `<span class="secret-mini-tag" style="font-size:12px; padding:3px 10px">✦ Activa: ${escapeHtml(currentSecret)} (${escapeHtml(currentGrid)})</span>`
+          : `<span class="status-badge status-borrador">Sin palabra secreta</span>`
+      }
+    </div>
+
+    <div class="secret-section-box">
+      <span class="theme-field-label">Opción 1 · Elegir de las palabras de reserva (1 clic)</span>
+      <p class="hint" style="margin:0">Son las palabras 16–20 de esta sopa. Al elegir una, se incrusta oculta en la rejilla y queda fuera de la lista a buscar y de las respuestas.</p>
+      ${reserveHtml}
+    </div>
+
+    <div class="secret-section-box">
+      <span class="theme-field-label">Opción 2 · Escribir palabra secreta manual</span>
+      <div class="form-row" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+        <input id="secret-manual-input" type="text" style="flex:1; min-width:200px" value="${escapeHtml(currentSecret)}" placeholder="Ej. susurro, dedicatoria o guiño (3 a 15 letras)" />
+        <button type="button" id="btn-secret-save" class="btn-primary btn-sm">Guardar</button>
+        <button type="button" id="btn-secret-clear" class="btn-subtle btn-sm" ${currentSecret ? "" : "disabled"}>Quitar</button>
+      </div>
+      <div id="secret-manual-feedback" class="hint" style="margin:0"></div>
+    </div>
+
+    <div class="actions-between" style="flex-wrap:wrap">
+      <span class="hint" style="margin:0">Puedes probar cómo queda la rejilla 15×15 y comprobar que no sale en las soluciones.</span>
+      <button type="button" id="btn-secret-verify" class="btn-subtle btn-sm">Verificar en rejilla 15×15</button>
+    </div>
+
+    ${verifyHtml}
+  `;
+
+  const updateFeedback = () => {
+    const val = $("#secret-manual-input").value.trim();
+    const fb = $("#secret-manual-feedback");
+    if (!val) {
+      fb.textContent = "Vacío = esta sopa no tendrá palabra secreta (comportamiento por defecto).";
+      fb.style.color = "var(--ink-muted)";
+      return;
+    }
+    const gw = normalizeGridWord(val);
+    if (!/^[A-ZÑ]{3,15}$/.test(gw)) {
+      fb.textContent = `Inválida («${gw}»): debe tener entre 3 y 15 letras en español, sin espacios ni números (conserva Ñ).`;
+      fb.style.color = "var(--strawberry)";
+      return;
+    }
+    if (mainGridSet.has(gw)) {
+      fb.textContent = `En rejilla: ${gw} (${gw.length} letras) · Nota: está entre las primeras 15 palabras; el motor la sacará de la lista visible y usará una de reserva.`;
+      fb.style.color = "var(--banana)";
+      return;
+    }
+    fb.textContent = `Válida ✓ · Se incrustará como «${gw}» (${gw.length} letras), oculta en lista y respuestas.`;
+    fb.style.color = "var(--mint)";
+  };
+  updateFeedback();
+  $("#secret-manual-input").addEventListener("input", updateFeedback);
+  $("#secret-manual-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      saveSecretWordFor(theme.index, wl.index, $("#secret-manual-input").value.trim());
+    }
+  });
+
+  $$("[data-secret-from-reserve]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      saveSecretWordFor(theme.index, wl.index, btn.dataset.secretFromReserve);
+    });
+  });
+
+  $("#btn-secret-save").addEventListener("click", () => {
+    saveSecretWordFor(theme.index, wl.index, $("#secret-manual-input").value.trim());
+  });
+
+  $("#btn-secret-clear").addEventListener("click", () => {
+    saveSecretWordFor(theme.index, wl.index, "");
+  });
+
+  $("#btn-secret-verify").addEventListener("click", () => {
+    verifySecretWordGrid(state.secretCtx.previewSolution);
+  });
+
+  $("#chk-secret-verify-sol")?.addEventListener("change", (e) => {
+    verifySecretWordGrid(e.target.checked);
+  });
+}
+
+async function saveSecretWordFor(themeIndex, listIndex, word) {
+  try {
+    const res = await api(
+      `/api/issues/${state.currentIssueId}/themes/${themeIndex}/lists/${listIndex}/secret-word`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({ secret_word: word }),
+      }
+    );
+    state.secretCtx.previewData = null;
+    toast(
+      res.secret_word
+        ? `Palabra secreta guardada: ${res.grid_word}`
+        : "Palabra secreta quitada de esta sopa"
+    );
+    await openIssue(state.currentIssueId, true);
+    renderSecretWordsModal();
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+async function verifySecretWordGrid(showSolution = false) {
+  const { themeIndex, listIndex } = state.secretCtx;
+  state.secretCtx.previewSolution = showSolution;
+  const btn = $("#btn-secret-verify");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Verificando...";
+  }
+  try {
+    const data = await api(
+      `/api/issues/${state.currentIssueId}/preview-list/${themeIndex}/${listIndex}?solution=${showSolution}`
+    );
+    state.secretCtx.previewData = data;
+    renderSecretEditorPane();
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Verificar en rejilla 15×15";
+    }
   }
 }
 
@@ -1103,6 +1374,15 @@ async function refreshAnecdotePreview() {
 function renderExportTab() {
   const { issue, puzzles_count, output_dir, pdfs_ready } = state.issueData;
   $("#export-path-info").textContent = `Carpeta de salida: ${output_dir} (subcarpetas media-carta/ y a5/)`;
+  const secretCount = countIssueSecretWords(issue);
+  const secEl = $("#export-secret-summary");
+  if (secEl) {
+    secEl.innerHTML = `
+      <span>✦ <strong>${secretCount}</strong> ${secretCount === 1 ? "sopa lleva" : "sopas llevan"} palabra secreta (oculta en lista y respuestas)</span>
+      <button type="button" id="btn-export-open-secrets" class="btn-subtle btn-sm">Definir palabras secretas</button>
+    `;
+    $("#btn-export-open-secrets").addEventListener("click", () => openSecretWordsModal());
+  }
   const pdfMcBtn = $("#btn-open-pdf-mc");
   const pdfA5Btn = $("#btn-open-pdf-a5");
   if (pdfs_ready?.["media-carta"]) {
@@ -1259,6 +1539,19 @@ $("#form-new-issue").addEventListener("submit", async (e) => {
   }
 });
 
+$("#btn-open-secret-words").addEventListener("click", () =>
+  openSecretWordsModal(state.selectedTheme, state.selectedList)
+);
+$("#btn-close-secret-words").addEventListener("click", () => $("#modal-secret-words").close());
+$("#secret-filter-theme").addEventListener("change", (e) => {
+  state.secretCtx.filterTheme = e.target.value;
+  renderSecretWordsModal();
+});
+$("#chk-secret-only-assigned").addEventListener("change", (e) => {
+  state.secretCtx.onlyAssigned = e.target.checked;
+  renderSecretWordsModal();
+});
+
 $("#btn-small-prompt").addEventListener("click", openSmallPromptModal);
 $("#btn-run-small-api").addEventListener("click", async () => {
   const btn = $("#btn-run-small-api");
@@ -1401,40 +1694,7 @@ $("#form-login").addEventListener("submit", async (e) => {
       }),
     });
     window.history.replaceState({}, "", "/");
-    await $("#btn-close-epigraphs").addEventListener("click", () => $("#modal-epigraphs").close());
-$("#chk-epigraph-wikiquote").addEventListener("change", loadEpigraphOptions);
-$("#btn-epigraph-shuffle").addEventListener("click", () => {
-  state.epigraphCtx.seed += 1;
-  loadEpigraphOptions();
-});
-$("#btn-epigraph-ai").addEventListener("click", async () => {
-  const btn = $("#btn-epigraph-ai");
-  btn.disabled = true;
-  btn.textContent = "Redactando con agy...";
-  try {
-    const data = await api(
-      `/api/issues/${state.currentIssueId}/themes/${state.epigraphCtx.themeIndex}/epigraph-ai`,
-      { method: "POST" }
-    );
-    renderEpigraphOptions(data.options || []);
-    toast("3 epígrafes originales generados con agy CLI");
-  } catch (err) {
-    toast(err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Redactar 3 con agy CLI";
-  }
-});
-
-// Cerrar popover ⋯ al hacer clic fuera
-document.addEventListener("click", () => {
-  if (state.openThemeMenu !== null) {
-    state.openThemeMenu = null;
-    if (state.activeTab === "themes" && state.issueData) renderThemesTab();
-  }
-});
-
-bootstrapApp();
+    await bootstrapApp();
   } catch (err) {
     toast(err.message);
   }

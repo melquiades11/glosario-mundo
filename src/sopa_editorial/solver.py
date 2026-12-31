@@ -345,11 +345,12 @@ def _suppress_accidental_decoys(
     rng: random.Random,
     max_prefix3: int = 1,
     suppress_near: bool = True,
+    protected_words: Optional[list[str]] = None,
 ) -> None:
     """Suprime falsos inicios accidentales (>= 3 letras) y casi-palabras mutando celdas libres."""
     size = len(grid)
     real_starts = {(p.row, p.col, p.dr, p.dc, p.grid_word) for p in placements}
-    placed_words = [p.grid_word for p in placements]
+    check_words = protected_words if protected_words is not None else [p.grid_word for p in placements]
 
     for _ in range(6):
         stats = measure_decoy_stats(grid, placements, directions)
@@ -390,7 +391,7 @@ def _suppress_accidental_decoys(
                                             grid[fr][fc] = cand
                                             if not any(
                                                 _count_occurrences_in_grid(grid, pw, directions) > 1
-                                                for pw in placed_words
+                                                for pw in check_words
                                             ):
                                                 changed_any = True
                                                 break
@@ -431,7 +432,7 @@ def _suppress_accidental_decoys(
                                             grid[fr][fc] = cand
                                             if not any(
                                                 _count_occurrences_in_grid(grid, pw, directions) > 1
-                                                for pw in placed_words
+                                                for pw in check_words
                                             ):
                                                 changed_any = True
                                                 break
@@ -448,17 +449,23 @@ def _fill_grid_with_difficulty(
     directions: list[tuple[str, int, int]],
     difficulty: str,
     rng: random.Random,
+    secret_placement: Optional[WordPlacement] = None,
 ) -> None:
     """Aplica la estrategia de relleno y señuelos según la dificultad y elimina duplicados reales."""
     size = len(grid)
     placed_words = [p.grid_word for p in placements]
-    placed_set = set(placed_words)
+    protected_words = (
+        placed_words + [secret_placement.grid_word]
+        if secret_placement is not None
+        else placed_words
+    )
+    placed_set = set(protected_words)
     decoy_mask = [[False for _ in range(size)] for _ in range(size)]
 
     spanish_letters = [ch for ch, _ in SPANISH_FILLER_WEIGHTS]
     spanish_weights = [w for _, w in SPANISH_FILLER_WEIGHTS]
 
-    # Para Laberinto: distribución de letras extraída de las 15 palabras de esta misma sopa
+    # Para Laberinto: distribución de letras extraída de las 15 palabras visibles de esta sopa
     if difficulty == DifficultyLevel.LABERINTO.value:
         counts = Counter("".join(placed_words))
         fill_letters = list(counts.keys())
@@ -467,7 +474,7 @@ def _fill_grid_with_difficulty(
         fill_letters = spanish_letters
         fill_weights = spanish_weights
 
-    # 1. Sembrado deliberado de señuelos en niveles Atenta y Laberinto
+    # 1. Sembrado deliberado de señuelos en niveles Atenta y Laberinto (solo sobre palabras visibles)
     if difficulty == DifficultyLevel.ATENTA.value:
         words_pool = list(placed_words)
         rng.shuffle(words_pool)
@@ -479,7 +486,7 @@ def _fill_grid_with_difficulty(
             if 4 <= len(w) <= 8:
                 nm = _make_near_match_word(w, placed_set, spanish_letters, spanish_weights, rng)
                 if nm and _try_plant_decoy(
-                    grid, placed_mask, decoy_mask, nm, placed_words, directions, rng
+                    grid, placed_mask, decoy_mask, nm, protected_words, directions, rng
                 ):
                     planted_near += 1
 
@@ -492,7 +499,7 @@ def _fill_grid_with_difficulty(
                     break
                 frag = w[:4] if len(w) >= 5 else w[:3]
                 if _try_plant_decoy(
-                    grid, placed_mask, decoy_mask, frag, placed_words, directions, rng
+                    grid, placed_mask, decoy_mask, frag, protected_words, directions, rng
                 ):
                     planted_pref += 1
 
@@ -508,7 +515,7 @@ def _fill_grid_with_difficulty(
                 if 4 <= len(w) <= 9:
                     nm = _make_near_match_word(w, placed_set, fill_letters, fill_weights, rng)
                     if nm and _try_plant_decoy(
-                        grid, placed_mask, decoy_mask, nm, placed_words, directions, rng
+                        grid, placed_mask, decoy_mask, nm, protected_words, directions, rng
                     ):
                         planted_near += 1
 
@@ -522,7 +529,7 @@ def _fill_grid_with_difficulty(
                 frag_len = min(len(w) - 1, max(4, len(w) - 1)) if len(w) >= 5 else 3
                 frag = w[:frag_len]
                 if _try_plant_decoy(
-                    grid, placed_mask, decoy_mask, frag, placed_words, directions, rng
+                    grid, placed_mask, decoy_mask, frag, protected_words, directions, rng
                 ):
                     planted_frag += 1
 
@@ -544,6 +551,7 @@ def _fill_grid_with_difficulty(
             rng,
             max_prefix3=1,
             suppress_near=True,
+            protected_words=protected_words,
         )
     elif difficulty == DifficultyLevel.NATURAL.value:
         # Acotar extremos aleatorios para mantener consistencia en 6–10 falsos inicios
@@ -559,12 +567,13 @@ def _fill_grid_with_difficulty(
                 rng,
                 max_prefix3=9,
                 suppress_near=False,
+                protected_words=protected_words,
             )
 
-    # 4. Garantía final: ninguna palabra real aparece duplicada por accidente
+    # 4. Garantía final: ninguna palabra real ni secreta aparece duplicada por accidente
     for _ in range(14):
         fixed_any = False
-        for gw in placed_words:
+        for gw in protected_words:
             if _count_occurrences_in_grid(grid, gw, directions) <= 1:
                 continue
             wlen = len(gw)
@@ -615,10 +624,23 @@ def generate_puzzle(
     directions = _get_allowed_directions(allow_diagonals, allow_backwards)
     valid_pool, rejected = _prepare_word_pool(word_list.words, grid_size)
 
+    secret_display = clean_display_word(word_list.secret_word) if word_list.secret_word else ""
+    secret_grid = normalize_for_grid(secret_display) if secret_display else ""
+    if secret_grid:
+        if not is_valid_grid_word(secret_grid, min_len=3, max_len=grid_size):
+            raise ValueError(
+                f"Palabra secreta inválida '{secret_display}' en T{theme.index}-L{word_list.index:02d}: "
+                f"debe tener entre 3 y {grid_size} letras en español (sin espacios ni números)."
+            )
+        # Si la palabra secreta salió de las palabras de reserva (o de la propia lista),
+        # la excluimos del pool visible para que nunca aparezca en la lista a buscar.
+        valid_pool = [(d, g) for d, g in valid_pool if g != secret_grid]
+
     if len(valid_pool) < words_per_puzzle:
+        extra = f" (excluyendo la palabra secreta '{secret_display}')" if secret_grid else ""
         raise ValueError(
             f"Lista T{theme.index}-L{word_list.index:02d} ('{word_list.title}') "
-            f"solo tiene {len(valid_pool)} palabras válidas; se requieren {words_per_puzzle}."
+            f"solo tiene {len(valid_pool)} palabras válidas{extra}; se requieren {words_per_puzzle}."
         )
 
     best_layout: Optional[tuple] = None
@@ -644,7 +666,10 @@ def generate_puzzle(
         selected_candidates: list[tuple[str, str]] = []
         deferred_substrings: list[tuple[str, str]] = []
         for item in ordered_pool:
-            if not _conflicts_with_substrings(item[1], selected_candidates):
+            secret_conflict = bool(
+                secret_grid and (secret_grid in item[1] or item[1] in secret_grid)
+            )
+            if not secret_conflict and not _conflicts_with_substrings(item[1], selected_candidates):
                 selected_candidates.append(item)
             else:
                 deferred_substrings.append(item)
@@ -694,6 +719,33 @@ def generate_puzzle(
         if len(placements) < words_per_puzzle:
             continue
 
+        secret_placement: Optional[WordPlacement] = None
+        if secret_grid:
+            s_pos = _find_best_placement(grid, secret_grid, directions, direction_counts, rng)
+            if s_pos is None:
+                continue
+            sr, sc, sdr, sdc, sd_name, sinter = s_pos
+            for i, ch in enumerate(secret_grid):
+                nr = sr + sdr * i
+                nc = sc + sdc * i
+                grid[nr][nc] = ch
+                placed_mask[nr][nc] = True
+            secret_placement = WordPlacement(
+                display_word=secret_display,
+                grid_word=secret_grid,
+                row=sr,
+                col=sc,
+                end_row=sr + sdr * (len(secret_grid) - 1),
+                end_col=sc + sdc * (len(secret_grid) - 1),
+                dr=sdr,
+                dc=sdc,
+                direction=sd_name,
+            )
+            # Evitar que la palabra secreta se cruce creando un duplicado fijo de otra palabra
+            check_placed = [p.grid_word for p in placements] + [secret_grid]
+            if any(_count_occurrences_in_grid(grid, gw, directions) != 1 for gw in check_placed):
+                continue
+
         top15_set = {gw for _, gw in valid_pool[:words_per_puzzle]}
         kept_primary = sum(1 for p in placements if p.grid_word in top15_set)
         quality_score = (
@@ -708,6 +760,7 @@ def generate_puzzle(
                 grid,
                 placed_mask,
                 placements,
+                secret_placement,
                 failed_fit,
                 deferred_substrings,
                 total_intersections,
@@ -718,14 +771,29 @@ def generate_puzzle(
 
     if best_layout is None:
         raise RuntimeError(
-            f"No fue posible encajar {words_per_puzzle} palabras en {grid_size}x{grid_size} "
-            f"para T{theme.index}-L{word_list.index:02d} ('{word_list.title}')."
+            f"No fue posible encajar {words_per_puzzle} palabras"
+            + (f" + palabra secreta '{secret_display}'" if secret_grid else "")
+            + f" en {grid_size}x{grid_size} para T{theme.index}-L{word_list.index:02d} ('{word_list.title}')."
         )
 
-    grid, placed_mask, placements, failed_fit, deferred_substrings, total_intersections = best_layout
+    (
+        grid,
+        placed_mask,
+        placements,
+        secret_placement,
+        failed_fit,
+        deferred_substrings,
+        total_intersections,
+    ) = best_layout
     fill_rng = random.Random(seed + 104729)
     _fill_grid_with_difficulty(
-        grid, placed_mask, placements, directions, effective_diff, fill_rng
+        grid,
+        placed_mask,
+        placements,
+        directions,
+        effective_diff,
+        fill_rng,
+        secret_placement=secret_placement,
     )
     decoy_stats = measure_decoy_stats(grid, placements, directions)
 
@@ -762,6 +830,7 @@ def generate_puzzle(
         difficulty=effective_diff,
         grid=grid,
         placements=placements_sorted,
+        secret_placement=secret_placement,
         reserve_words=reserve_records,
         intersections=total_intersections,
         decoy_stats=decoy_stats,

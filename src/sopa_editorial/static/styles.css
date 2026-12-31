@@ -1159,10 +1159,216 @@ input[type="password"] {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Interfaz especial: Palabras secretas */
+.modal-secret {
+  width: min(980px, 95vw);
+  max-width: 980px;
+}
+
+.secret-layout {
+  display: grid;
+  grid-template-columns: 295px 1fr;
+  gap: 16px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.secret-sidebar {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.secret-sidebar-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.secret-puzzle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.secret-puzzle-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.secret-puzzle-item:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.secret-puzzle-item.active {
+  background: #e9f2fd;
+  border-color: #b7d5f8;
+  color: #1659a8;
+  font-weight: 600;
+}
+
+.secret-puzzle-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.secret-mini-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1ebfe;
+  color: #5b32a8;
+  border: 1px solid #d9c8fb;
+  flex-shrink: 0;
+}
+
+.secret-editor-pane {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 67vh;
+  overflow-y: auto;
+}
+
+.secret-section-box {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.secret-reserve-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secret-reserve-pill {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.secret-reserve-pill:hover {
+  border-color: #7c4dff;
+  background: #faf7ff;
+  color: #4f2899;
+}
+
+.secret-reserve-pill.selected {
+  background: #f1ebfe;
+  border-color: #7c4dff;
+  color: #4f2899;
+  font-weight: 600;
+}
+
+.secret-reserve-pill small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.secret-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+}
+
+.secret-pill:hover {
+  border-color: #7c4dff;
+  color: #4f2899;
+  background: #faf7ff;
+}
+
+.secret-pill.active {
+  border-style: solid;
+  border-color: #c8b0fa;
+  background: #f1ebfe;
+  color: #4f2899;
+  font-weight: 600;
+}
+
+.secret-star {
+  color: #6b3fd1;
+  font-size: 11px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.export-secret-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.secret-verify-stage {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.secret-verify-stage svg {
+  max-width: 100%;
+  max-height: 46vh;
+  height: auto;
+  box-shadow: var(--shadow-page);
+  border-radius: 3px;
+}
+
 @media (max-width: 960px) {
   .meta-grid,
   .review-layout,
-  .viewer-layout {
+  .viewer-layout,
+  .secret-layout {
     grid-template-columns: 1fr;
   }
 }

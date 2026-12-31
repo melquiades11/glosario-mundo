@@ -113,6 +113,7 @@ class WordList(BaseModel):
     title: str = ""
     subtitle: str = ""
     words: list[str] = Field(default_factory=list)
+    secret_word: str = ""
     status: ListApprovalStatus = ListApprovalStatus.PENDIENTE
     reviewer_note: str = ""
     seed: Optional[int] = None
@@ -198,6 +199,7 @@ class GeneratedPuzzle(BaseModel):
     difficulty: str = "natural"
     grid: list[list[str]]
     placements: list[WordPlacement]
+    secret_placement: Optional[WordPlacement] = None
     reserve_words: list[ReserveWord] = Field(default_factory=list)
     intersections: int = 0
     decoy_stats: DecoyStats = Field(default_factory=DecoyStats)

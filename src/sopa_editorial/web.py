@@ -41,7 +41,7 @@ from .models import (
 )
 from .settings import EditorialSettings, SettingsStore
 from .solver import generate_issue_puzzles, generate_puzzle
-from .spanish import clean_display_word, normalize_for_grid, slugify
+from .spanish import clean_display_word, is_valid_grid_word, normalize_for_grid, slugify
 from .storage import IssueStore
 from .svg_renderer import (
     paginate_anecdote_text,
@@ -108,9 +108,14 @@ class UpdateListRequest(BaseModel):
     title: Optional[str] = None
     subtitle: Optional[str] = None
     words: Optional[list[str]] = None
+    secret_word: Optional[str] = None
     status: Optional[ListApprovalStatus] = None
     reviewer_note: Optional[str] = None
     seed: Optional[int] = None
+
+
+class UpdateSecretWordRequest(BaseModel):
+    secret_word: str = ""
 
 
 class ImportJsonRequest(BaseModel):
@@ -550,6 +555,8 @@ def api_update_list(
         wl.subtitle = req.subtitle.strip()
     if req.words is not None:
         wl.words = [clean_display_word(w) for w in req.words if clean_display_word(w)]
+    if req.secret_word is not None:
+        wl.secret_word = clean_display_word(req.secret_word)
     if req.status is not None:
         wl.status = req.status
     if req.reviewer_note is not None:
@@ -572,6 +579,49 @@ def api_update_list(
             {"display": w, "grid": normalize_for_grid(w), "length": len(normalize_for_grid(w))}
             for w in wl.words
         ],
+    }
+
+
+@app.patch("/api/issues/{issue_id}/themes/{theme_index}/lists/{list_index}/secret-word")
+def api_update_secret_word(
+    issue_id: str,
+    theme_index: int,
+    list_index: int,
+    req: UpdateSecretWordRequest,
+    _: UserRecord = Depends(require_user),
+) -> dict:
+    issue = _load_or_404(issue_id)
+    theme = next((t for t in issue.themes if t.index == theme_index), None)
+    if not theme:
+        raise HTTPException(status_code=404, detail="Tema no encontrado.")
+    wl = next((l for l in theme.lists if l.index == list_index), None)
+    if not wl:
+        raise HTTPException(status_code=404, detail="Lista no encontrada.")
+
+    cleaned = clean_display_word(req.secret_word)
+    if cleaned:
+        gw = normalize_for_grid(cleaned)
+        if not is_valid_grid_word(gw, min_len=3, max_len=issue.specs.grid_size):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"La palabra secreta '{cleaned}' no es válida: debe tener entre 3 y "
+                    f"{issue.specs.grid_size} letras en español (sin espacios ni números; conserva Ñ)."
+                ),
+            )
+    wl.secret_word = cleaned
+    store.save_issue(issue)
+    alerts = validate_word_list(
+        wl,
+        theme_index=theme.index,
+        grid_size=issue.specs.grid_size,
+        words_per_list=issue.specs.words_per_list,
+        words_per_puzzle=issue.specs.words_per_puzzle,
+    )
+    return {
+        "secret_word": wl.secret_word,
+        "grid_word": normalize_for_grid(wl.secret_word) if wl.secret_word else "",
+        "alerts": [a.model_dump() for a in alerts],
     }
 
 
@@ -758,6 +808,9 @@ def api_preview_single_list(
         "intersections": puzzle.intersections,
         "decoy_stats": puzzle.decoy_stats.model_dump(),
         "placed_words": [p.display_word for p in puzzle.placements],
+        "secret_placement": (
+            puzzle.secret_placement.model_dump() if puzzle.secret_placement else None
+        ),
         "reserve_words": [r.model_dump() for r in puzzle.reserve_words],
     }
 
