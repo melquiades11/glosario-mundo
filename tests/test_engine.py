@@ -327,6 +327,38 @@ def test_anecdote_pagination_contact_email_and_export(tmp_path: Path, monkeypatc
     assert "anecdotas@glosario.mx" in pages[-1]
 
 
+def test_difficulty_levels_monotonic_and_no_duplicate_words() -> None:
+    from sopa_editorial.solver import (
+        DIRECTIONS_ALL,
+        _count_occurrences_in_grid,
+        resolve_effective_difficulty,
+    )
+
+    issue = create_empty_issue("test-diff", 1, "Dificultad")
+    theme = issue.themes[0]
+    wl = theme.lists[0]
+    wl.words = list(SAMPLE_WORDS_20)
+
+    results = {}
+    for level in ("suave", "natural", "atenta", "laberinto"):
+        puz = generate_puzzle(wl, theme, global_index=1, base_seed=777, difficulty=level)
+        assert puz.difficulty == level
+        for pl in puz.placements:
+            assert _count_occurrences_in_grid(puz.grid, pl.grid_word, DIRECTIONS_ALL) == 1
+        results[level] = puz.decoy_stats
+
+    assert results["suave"].prefix3 <= results["natural"].prefix3
+    assert results["natural"].prefix3 < results["atenta"].prefix3
+    assert results["atenta"].prefix3 < results["laberinto"].prefix3
+    assert results["suave"].near_matches <= results["atenta"].near_matches
+    assert results["atenta"].near_matches < results["laberinto"].near_matches
+
+    assert resolve_effective_difficulty("progresiva", 1) == "suave"
+    assert resolve_effective_difficulty("progresiva", 4) == "natural"
+    assert resolve_effective_difficulty("progresiva", 7) == "atenta"
+    assert resolve_effective_difficulty("progresiva", 8) == "laberinto"
+
+
 def test_cloudflare_tunnel_requires_session_and_allows_direct_invite(
     tmp_path: Path, monkeypatch
 ) -> None:
