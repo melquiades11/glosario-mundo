@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/static/styles.css?v=20261224-1" />
+    <link rel="stylesheet" href="/static/styles.css?v=20261230-1" />
   </head>
   <body>
     <header class="headerbar">
@@ -241,6 +241,16 @@
                     <option value="A5">A5 — Internacional (148 × 210 mm)</option>
                   </select>
                 </label>
+                <label>Nivel de dificultad (secuencias similares / señuelos)
+                  <select id="meta-difficulty" data-tip="Define cuántos falsos inicios y casi-palabras se suprimen o siembran en las celdas libres">
+                    <option value="suave">1. Suave — suprime falsos inicios de 3+ letras y casi-palabras</option>
+                    <option value="natural">2. Natural — relleno español calibrado (6–10 falsos inicios)</option>
+                    <option value="atenta">3. Atenta — siembra prefijos de 3–4 letras y casi-palabras</option>
+                    <option value="laberinto">4. Laberinto — fragmentos largos (N−1), casi-palabras y alfabeto local</option>
+                    <option value="progresiva">Progresiva — escala de Suave (T1–2) → Natural (T3–5) → Atenta (T6–7) → Laberinto (T8)</option>
+                  </select>
+                </label>
+                <p id="meta-difficulty-desc" class="hint" style="margin:-6px 0 12px"></p>
                 <div class="form-row two-col">
                   <label>Rebase exterior (3–5 mm) <input id="meta-bleed" type="number" min="3" max="10" step="0.5" /></label>
                   <label>Margen seguro interno (mm) <input id="meta-safety" type="number" min="3" max="15" step="0.5" /></label>
@@ -487,6 +497,6 @@
     </dialog>
 
     <div id="toast" class="toast hidden"></div>
-    <script type="module" src="/static/app.js?v=20261224-1"></script>
+    <script type="module" src="/static/app.js?v=20261230-1"></script>
   </body>
 </html>

@@ -14,7 +14,7 @@ from .curation import (
 )
 from .exporter import export_issue_formats
 from .llm_runners import run_large_model_via_agy, run_small_model_via_api
-from .models import IssueStatus, ListApprovalStatus, create_empty_issue
+from .models import DifficultyLevel, IssueStatus, ListApprovalStatus, create_empty_issue
 from .prepress import check_image_prepress, inspect_pdf_prepress
 from .solver import generate_issue_puzzles
 from .spanish import slugify
@@ -89,6 +89,9 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 def _cmd_generate(args: argparse.Namespace) -> int:
     store = IssueStore()
     issue = store.load_issue(args.issue_id)
+    if args.difficulty:
+        issue.specs.difficulty = DifficultyLevel(args.difficulty)
+        store.save_issue(issue)
     bundle = generate_issue_puzzles(issue, only_approved=args.only_approved)
     store.save_puzzles(bundle)
     fmt_map = {
@@ -234,6 +237,12 @@ def main() -> None:
         choices=["both", "media-carta", "a5"],
         default="both",
         help="Formato físico a exportar: both (Media Carta + A5), media-carta o a5",
+    )
+    p_gen.add_argument(
+        "--difficulty",
+        choices=["suave", "natural", "atenta", "laberinto", "progresiva"],
+        default=None,
+        help="Opcional: fija la dificultad de señuelos del número antes de generar",
     )
     p_gen.set_defaults(func=_cmd_generate)
 

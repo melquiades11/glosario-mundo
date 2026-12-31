@@ -441,6 +441,20 @@ function switchTab(tab) {
   if (tab === "anecdote") refreshAnecdotePreview();
 }
 
+const DIFFICULTY_INFO = {
+  suave: "Suave (Baja): 0–2 falsos inicios de 3 letras, 0 de 4+ y 0 casi-palabras.",
+  natural: "Natural (Media): 6–10 falsos inicios de 3 letras, 1–2 de 4+ y 1–2 casi-palabras.",
+  atenta: "Atenta (Alta): ~18–25 falsos inicios de 3 letras, 6–10 de 4+ y 4–6 casi-palabras.",
+  laberinto: "Laberinto (Experta): 30+ falsos inicios, 12–18 de 4+, 8–12 casi-palabras y alfabeto local.",
+  progresiva: "Progresiva: Temas 1–2 Suave · Temas 3–5 Natural · Temas 6–7 Atenta · Tema 8 Laberinto.",
+};
+
+function updateDifficultyHint() {
+  const val = $("#meta-difficulty")?.value || "natural";
+  const el = $("#meta-difficulty-desc");
+  if (el) el.textContent = DIFFICULTY_INFO[val] || "";
+}
+
 /* ---------- Ficha y ventas ---------- */
 function renderMetaForm() {
   const i = state.issueData.issue;
@@ -459,6 +473,8 @@ function renderMetaForm() {
   $("#meta-link-website").value = i.links?.website || "";
   $("#meta-link-other").value = i.links?.other || "";
   $("#meta-pagesize").value = i.specs?.page_size || "A5";
+  $("#meta-difficulty").value = i.specs?.difficulty || "natural";
+  updateDifficultyHint();
   $("#meta-bleed").value = i.specs?.bleed_mm ?? 3.0;
   $("#meta-safety").value = i.specs?.safety_margin_mm ?? 5.0;
   $("#meta-cropmarks").checked = i.specs?.include_crop_marks ?? true;
@@ -493,6 +509,7 @@ async function saveMetaForm() {
       page_size: $("#meta-pagesize").value,
       page_width_mm: $("#meta-pagesize").value === "MEDIA_CARTA" ? 139.7 : 148.0,
       page_height_mm: $("#meta-pagesize").value === "MEDIA_CARTA" ? 215.9 : 210.0,
+      difficulty: $("#meta-difficulty").value || "natural",
       bleed_mm: Number($("#meta-bleed").value) || 3.0,
       safety_margin_mm: Number($("#meta-safety").value) || 5.0,
       include_crop_marks: $("#meta-cropmarks").checked,
@@ -1003,11 +1020,13 @@ async function previewCurrentList(showSolution = false, customSeed = null) {
     const panel = $("#list-live-preview");
     panel.classList.remove("hidden");
     const reserveText = data.reserve_words.map((r) => `${r.display_word} (${r.reason})`).join(", ");
+    const ds = data.decoy_stats || {};
+    const diffLabel = (data.difficulty || "natural").replace(/^./, (c) => c.toUpperCase());
     panel.innerHTML = `
       <div class="actions-between" style="margin-bottom:10px; flex-wrap:wrap">
         <div>
-          <strong>Vista previa A5 (15×15)</strong>
-          <span class="muted"> · Semilla ${data.seed} · ${data.intersections} cruces · Reserva: ${escapeHtml(reserveText || "ninguna")}</span>
+          <strong>Vista previa (15×15)</strong>
+          <span class="muted"> · Dificultad: <strong>${escapeHtml(diffLabel)}</strong> · Señuelos: ${ds.prefix3 ?? 0} (3+) / ${ds.prefix4 ?? 0} (4+) / ${ds.near_matches ?? 0} casi-palabras · Semilla ${data.seed} · ${data.intersections} cruces · Reserva: ${escapeHtml(reserveText || "ninguna")}</span>
         </div>
         <div style="display:flex; gap:8px">
           <button id="btn-live-toggle-sol" class="btn-subtle btn-sm">${showSolution ? "Ocultar solución" : "Ver solución"}</button>
@@ -1207,6 +1226,7 @@ $$("#issue-tabs .seg-btn").forEach((btn) => {
 });
 
 $("#btn-save-meta").addEventListener("click", saveMetaForm);
+$("#meta-difficulty").addEventListener("change", updateDifficultyHint);
 
 $("#btn-new-issue").addEventListener("click", () => {
   const nextNum = state.issues.length ? Math.max(...state.issues.map((i) => i.number)) + 1 : 1;

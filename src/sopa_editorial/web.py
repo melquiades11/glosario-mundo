@@ -745,6 +745,7 @@ def api_preview_single_list(
             allow_diagonals=issue.specs.allow_diagonals,
             allow_backwards=issue.specs.allow_backwards,
             base_seed=issue.specs.seed,
+            difficulty=issue.specs.difficulty,
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -753,7 +754,9 @@ def api_preview_single_list(
     return {
         "svg": svg,
         "seed": puzzle.seed,
+        "difficulty": puzzle.difficulty,
         "intersections": puzzle.intersections,
+        "decoy_stats": puzzle.decoy_stats.model_dump(),
         "placed_words": [p.display_word for p in puzzle.placements],
         "reserve_words": [r.model_dump() for r in puzzle.reserve_words],
     }

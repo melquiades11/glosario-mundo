@@ -25,6 +25,14 @@ class ListApprovalStatus(str, Enum):
     APROBADA = "aprobada"
 
 
+class DifficultyLevel(str, Enum):
+    SUAVE = "suave"
+    NATURAL = "natural"
+    ATENTA = "atenta"
+    LABERINTO = "laberinto"
+    PROGRESIVA = "progresiva"
+
+
 class IssueLinks(BaseModel):
     amazon: str = ""
     tiktok_shop: str = ""
@@ -93,6 +101,7 @@ class IssueSpecs(BaseModel):
     themes_count: int = 8
     puzzles_per_theme: int = 10
     dotted_pages_count: int = 9
+    difficulty: DifficultyLevel = DifficultyLevel.NATURAL
     allow_diagonals: bool = True
     allow_backwards: bool = True
     seed: int = 1001
@@ -171,6 +180,12 @@ class ReserveWord(BaseModel):
     reason: str = "reserva"
 
 
+class DecoyStats(BaseModel):
+    prefix3: int = 0
+    prefix4: int = 0
+    near_matches: int = 0
+
+
 class GeneratedPuzzle(BaseModel):
     global_index: int
     theme_index: int
@@ -180,10 +195,12 @@ class GeneratedPuzzle(BaseModel):
     puzzle_subtitle: str = ""
     grid_size: int
     seed: int
+    difficulty: str = "natural"
     grid: list[list[str]]
     placements: list[WordPlacement]
     reserve_words: list[ReserveWord] = Field(default_factory=list)
     intersections: int = 0
+    decoy_stats: DecoyStats = Field(default_factory=DecoyStats)
 
 
 class GeneratedIssueBundle(BaseModel):

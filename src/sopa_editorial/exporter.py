@@ -244,7 +244,11 @@ def export_issue_package(
             "col3_words": col3,
             "words_inline": " · ".join(words),
             "seed": puzzle.seed,
+            "difficulty": puzzle.difficulty,
             "intersections": puzzle.intersections,
+            "decoys_prefix3": puzzle.decoy_stats.prefix3,
+            "decoys_prefix4": puzzle.decoy_stats.prefix4,
+            "decoys_near": puzzle.decoy_stats.near_matches,
         }
         for i in range(15):
             row[f"word_{i + 1:02d}"] = words[i] if i < len(words) else ""
